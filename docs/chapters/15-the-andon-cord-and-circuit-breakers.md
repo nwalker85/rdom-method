@@ -120,7 +120,7 @@ flowchart TD
     subgraph RDOM["The RDOM Andon, Circuit Breaker & Momentum Protocol (DP-5, DP-12, DP-22)"]
         direction TB
         P_DET["Anomaly Detected OR Slice State Questioned"] --> P_SWEEP["1. EXHAUSTIVE MOMENTUM & TRANSCRIPT SWEEP\nRun `doom momentum --quiet`, check `git status`/`git diff` across ALL worktrees,\ngrep `~/.claude/projects/-Users-nate/*.jsonl`"]
-        P_SWEEP --> P_PULL["2. PULL ANDON CORD (DP-12)\nTransition Linear issue to `Blocked (Andon)`\nEmit structured diagnostic receipt"]
+        P_SWEEP --> P_PULL["2. PULL ANDON CORD (DP-12)\nTransition tracked issue to `Blocked (Andon)`\nEmit structured diagnostic receipt"]
         P_PULL --> P_CB["3. TRIP UPSTREAM-JUMP CIRCUIT BREAKER (DP-5)\nForbid downstream mocking or out-of-blast-radius edits\nLock dependent leases in Wave W_k"]
         P_CB --> P_QUAR["4. QUARANTINE & WIP CHECKPOINT (DP-22)\n`git switch -c wip/<issue>-<slug> && git commit -m 'WIP: andon'`\nZero uncommitted silicon left dark"]
         P_QUAR --> P_FIX["5. ROOT-CAUSE REPAIR IN ORIGINATING SLICE (DP-8, DP-10)\nReproduce with failing test on live silicon, fix origin, merge PR (DP-23),\nrebase downstream worktree cleanly"]
@@ -196,7 +196,7 @@ When a worker slice encounters an upstream defect or contract mismatch during Wa
 [ Step 1: Detect Upstream Anomaly ]
                │
                ▼
-[ Step 2: Pull the Andon Cord ] ──► Linear issue -> Blocked; Court Card emitted
+[ Step 2: Pull the Andon Cord ] ──► tracked issue -> Blocked; Court Card emitted
                │
                ▼
 [ Step 3: Quarantine Slice State ] ──► git commit -m "WIP: andon [RAV-ID]" (DP-22)
@@ -220,7 +220,7 @@ An Andon stop is mandatory the instant any of six conditions appear:
 
 ##### Step 2: Pull the Cord (Structured Escalation)
 
-The worker immediately stops typing implementation code, marks its Linear issue `Blocked`, and raises a high-priority court card to `Doomcourt`:
+The worker immediately stops typing implementation code, marks its tracked issue `Blocked`, and raises a high-priority court card to `Doomcourt`:
 
 ```yaml
 andon_event:

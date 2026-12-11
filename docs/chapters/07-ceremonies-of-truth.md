@@ -198,7 +198,7 @@ The Ceremonies of Truth serve as the synchronization gears linking **RLOM** (Int
 1. **Upstream Integration (RLOM $\to$ RDOM)**:
    - Strategic initiatives from RLOM enter the **Quarterly Invariant Review** only when they carry falsifiable acceptance criteria and an explicit dependency outline.
    - During the **Monthly Architecture & Wave Review**, RLOM issues (`RAV-<id>`) are compiled into topological wave nodes with explicit blast radius contracts.
-   - During the **Daily Fleet Sweep**, merged commits and Triad of Proof receipts (**DP-11**) synchronize back to Linear automatically, ensuring no issue transitions to `Done` without a live verification receipt.
+   - During the **Daily Fleet Sweep**, merged commits and Triad of Proof receipts (**DP-11**) synchronize back to the tracker automatically, ensuring no issue transitions to `Done` without a live verification receipt.
 2. **Downstream Integration (RDOM $\to$ RROM)**:
    - When a wave clears the **Doom Verification Gate**, the merged `main` commit triggers RROM's immutable build pipeline (`.forgejo/workflows/build.yml`), producing a monotonic `:b<N>` OCI artifact pinned by `sha256` digest in `Harbor`.
    - When the operator approves a release or deployment card during the **Daily Fleet Sweep**, the supervisor executes the release promotion across Rail A (`norns-gitops` / Argo CD) and Rail B (`nate/tools` Homebrew tap) in the same turn and proves the new digest running on live silicon.

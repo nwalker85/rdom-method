@@ -269,7 +269,7 @@ The EAT substrate is the shared memory spine across **RLOM**, **RDOM**, and **RR
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
 │ UPSTREAM: Ravenhelm Linear Operating Methodology (RLOM)                │
-│ Linear Work Graph & Topological Work Hierarchy                         │
+│ Work Graph & Topological Work Hierarchy                                │
 │ - Issues (`RAV-<id>`) pin exact EAT target entity IDs (`symbol:...`).  │
 │ - Pre-compiled `<800` token `eat digest` attached at intake.           │
 └────────────────────────────────────┬───────────────────────────────────┘
@@ -295,7 +295,7 @@ The EAT substrate is the shared memory spine across **RLOM**, **RDOM**, and **RR
 
 #### Upstream RLOM Interface: Entity-Pinned Work Items
 
-When `Doomcourt` or an architect intakes a Linear issue (`RAV-<id>`), the issue specification names the exact EAT entity identifiers (`symbol:...`, `doc:adr-...`) and blast radius paths $\mathcal{B}(v)$. When a `Bounded Implementer` slice launches, it does not search for where to start; it calls `eat read` on the pinned entity ID on turn 1.
+When `Doomcourt` or an architect intakes a tracked issue (`RAV-<id>`), the issue specification names the exact EAT entity identifiers (`symbol:...`, `doc:adr-...`) and blast radius paths $\mathcal{B}(v)$. When a `Bounded Implementer` slice launches, it does not search for where to start; it calls `eat read` on the pinned entity ID on turn 1.
 
 #### Downstream RROM Interface: Post-Merge Silicon Re-Indexing
 

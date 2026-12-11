@@ -214,7 +214,7 @@ When the PoC concludes:
 ┌────────────────────────────────────────────────────────────────────────┐
 │ UPSTREAM: Ravenhelm Linear Operating Methodology (RLOM)                │
 │ Commercial Intake, Topological Hierarchy & Showcase-as-UAT             │
-│  - Presales RFQs & field gaps enter Linear Triage (`RAV-<id>`).        │
+│  - Presales RFQs & field gaps enter tracker Triage (`RAV-<id>`).       │
 │  - Multi-prospect needs hoist into Quarterly Engineering Contracts.    │
 │  - Internal UAT Showcase Receipt (DP-11) = Certified Demo Script.      │
 └───────────────────────────────────┬────────────────────────────────────┘

@@ -201,7 +201,7 @@ The DRY Hoisting Protocol prevents four classic architectural defects.
 The DRY Hoisting Protocol links **RLOM** portfolio hygiene to **RROM** artifact distribution:
 
 1. **Upstream Integration (RLOM $\to$ RDOM)**:
-   - When a **Planning-Time Hoist** or **Scheduled Extraction** is added to an Ehwaz plan, a corresponding tracked issue (`RAV-<id>`) is created in Linear with explicit `blocks` edges to every downstream consumer issue.
+   - When a **Planning-Time Hoist** or **Scheduled Extraction** is added to an Ehwaz plan, a corresponding tracked issue (`RAV-<id>`) is created in the tracker with explicit `blocks` edges to every downstream consumer issue.
    - During the **Monthly Architecture & Wave Boundary Review** (Chapter 7), the architect audits the DAG specifically to verify that every $\kappa \ge 2$ repeat has passed the Hoist-vs-Defer Test.
 2. **Downstream Integration (RDOM $\to$ RROM)**:
    - When a hoisted substrate crate or `Project Factory` template passes its wave exit gate and merges to `main`, RROM packages and publishes the immutable versioned artifact so all downstream repositories and worktrees pull the exact same verified dependency digest.
