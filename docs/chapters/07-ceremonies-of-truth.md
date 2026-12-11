@@ -62,7 +62,7 @@ The **Quarterly Invariant Review** convenes at the boundary of every 13-week eng
 - **Cadence**: Once per 13-week cycle, prior to Wave 0 of the new quarter.
 - **Required Inputs**:
   1. Trailing 13-week measurements across the Four-Dimensional Scorecard: cycle time and build latency (*Faster*), workload scale and repository coverage (*Bigger*), unit compute and token cache efficiency (*Cheaper*), and defect escape rate plus restore-proof pass rate (*Effective*).
-  2. Candidate **Strategic Invariants** and **Program Initiatives** from the **Ravenhelm Operations Method for Demand & Intent (RLOM)** that have passed the Definition of Ready.
+  2. Candidate **Strategic Invariants** and **Program Initiatives** from the **Ravenhelm Linear Operating Method (RLOM)** that have passed the Definition of Ready.
   3.Measured infrastructure ceilings: `Norns` cluster allocatable CPU/RAM, `Forgejo` runner slot capacity, and LLM token quota burn rates.
 - **Concrete Outputs**:
   1. A ratified **Quarterly Engineering Contract** locking the committed initiatives and their Critical Chain floor (**DP-4**).
@@ -198,7 +198,7 @@ The Ceremonies of Truth serve as the synchronization gears linking **RLOM** (Int
 1. **Upstream Integration (RLOM $\to$ RDOM)**:
    - Strategic initiatives from RLOM enter the **Quarterly Invariant Review** only when they carry falsifiable acceptance criteria and an explicit dependency outline.
    - During the **Monthly Architecture & Wave Review**, RLOM issues (`RAV-<id>`) are compiled into topological wave nodes with explicit blast radius contracts.
-   - During the **Daily Fleet Sweep**, merged commits and Triad of Proof receipts (**DP-11**) synchronize back to `ytask` automatically, ensuring no issue transitions to `Done` without a live verification receipt.
+   - During the **Daily Fleet Sweep**, merged commits and Triad of Proof receipts (**DP-11**) synchronize back to the tracker automatically, ensuring no issue transitions to `Done` without a live verification receipt.
 2. **Downstream Integration (RDOM $\to$ RROM)**:
    - When a wave clears the **Doom Verification Gate**, the merged `main` commit triggers RROM's immutable build pipeline (`.forgejo/workflows/build.yml`), producing a monotonic `:b<N>` OCI artifact pinned by `sha256` digest in `Harbor`.
    - When the operator approves a release or deployment card during the **Daily Fleet Sweep**, the supervisor executes the release promotion across Rail A (`norns-gitops` / Argo CD) and Rail B (`nate/tools` Homebrew tap) in the same turn and proves the new digest running on live silicon.

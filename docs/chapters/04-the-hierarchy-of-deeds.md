@@ -7,7 +7,7 @@ In the middle of a live architecture session on the Ravenhelm bench, we opened a
 
 If you are a seed thinker or a systems architect, that failure mode is in your blood (`watch-nates-blindspots`). Every problem you touch is legitimately connected to the foundation underneath it and the platform beside it; it is all one work at different altitudes (`it-is-all-one-work-at-different-altitudes.md`). When a human architect branches down into PKI and sideways into memory layouts without an external altitude lock, an afternoon vanishes. When you hand that same unlayered workspace to twenty concurrent AI coding agents, the estate explodes.
 
-We saw the corpse of that v1 when we audited Ravenhelm's own `ytask` workspace after months of high-velocity building (`designs-systems-not-operations.md`): **14 workflow states, ~160 ad-hoc labels, and 0 of 45 projects with a health status set.** Issues sat in flat queues with no parent project; PRs merged to `main` with titles like `fix: update handler` and no `RAV-<id>` reference; worker slices spawned child tasks that drifted three architectural layers away from the quarterly goal they were hired to close. Everyone was working at full throttle. Nobody could prove which commits were moving the needle on the quarter's critical path and which commits were rewiring the house to change a lightbulb.
+We saw the corpse of that v1 when we audited Ravenhelm's own tracker workspace after months of high-velocity building (`designs-systems-not-operations.md`): **14 workflow states, ~160 ad-hoc labels, and 0 of 45 projects with a health status set.** Issues sat in flat queues with no parent project; PRs merged to `main` with titles like `fix: update handler` and no `RAV-<id>` reference; worker slices spawned child tasks that drifted three architectural layers away from the quarterly goal they were hired to close. Everyone was working at full throttle. Nobody could prove which commits were moving the needle on the quarter's critical path and which commits were rewiring the house to change a lightbulb.
 
 The **Topological Work Hierarchy** is the structural antidote to altitude drift. It replaces flat ticket bags, bottomless epics, and unanchored commits with a strict six-level chain of custody from a multi-year **Strategic Invariant** down to an **Atomic Commit & PR**. When you discover a lower-level PKI defect while working a supervisor-seat issue, you do not silently descend the ladder and lose your thread; you stamp a typed issue at the appropriate level, wire the causal `blocks` edge in the Ehwaz DAG, and stay at your assigned altitude until the gate requires a replan.
 
@@ -25,19 +25,19 @@ Intent flows down the ladder as bounded scope; proof flows up the ladder as veri
 
 ```
    LEVEL 1: [ STRATEGIC INVARIANT ]          Multi-Year Existential Moat & Non-Negotiable Law
-                             │                          Horizon: 3-5 Years | ytask: Initiative
+                  │                          Horizon: 3-5 Years | Tracker: Top-Level Initiative
                   ▼
    LEVEL 2: [ PROGRAM INITIATIVE ]           Annual Platform & Architecture Spine
-                   │                          Horizon: 12 Months | ytask: Program Initiative
+                  │                          Horizon: 12 Months | Tracker: Program Initiative
                   ▼
    LEVEL 3: [ QUARTERLY CONTRACT ]           13-Week Binding Commitment (Faster/Bigger/Cheaper/Effective)
-                                   │                          Horizon: 13 Weeks  | ytask: Quarterly Objective
+                  │                          Horizon: 13 Weeks  | Tracker: Quarterly Initiative / Cycle Target
                   ▼
    LEVEL 4: [ PROJECT & WAVE MILESTONE ]     Ehwaz DAG (G = V,E) Partitioned into Waves W_0..W_m
-                   │                          Horizon: 1-4 Weeks | ytask: Project + Wave Milestones
+                  │                          Horizon: 1-4 Weeks | Tracker: Project + Wave Milestones
                   ▼
    LEVEL 5: [ DELIVERABLE / ISSUE ]          Single-Owner Work Unit (RAV-<id>) in Isolated Worktree
-                     │                          Horizon: 2-8 Hours | ytask: Task / Sub-Task (RAV-<id>)
+                  │                          Horizon: 2-8 Hours | Tracker: Issue / Sub-Issue (RAV-<id>)
                   ▼
    LEVEL 6: [ ATOMIC COMMIT & PR ]           Squash-Merged Commit Carrying the Triad of Proof
                                              Horizon: <2 Hours  | Git: Worktree Branch + Forgejo/GH PR
@@ -100,7 +100,7 @@ Before a Quarterly Engineering Contract is ratified, its dependency graph is com
 
 #### Level 4: Project & Wave Milestone (1-to-4-Week Horizon)
 
-Inside a quarter, work is organized into finite **Projects**, and each Project's deliverables are partitioned into **Ehwaz Topological Waves** ($W_0, W_1, \dots, W_m$) mapped to `ytask` milestones (**DP-2**):
+Inside a quarter, work is organized into finite **Projects**, and each Project's deliverables are partitioned into **Ehwaz Topological Waves** ($W_0, W_1, \dots, W_m$) mapped to tracker milestones (**DP-2**):
 
 $$W_k = \{ v \in V \mid \forall (u, v) \in E, u \in W_j \text{ where } j < k \text{ and } \text{status}(u) = \text{VerifiedGreen} \}$$
 
@@ -108,7 +108,7 @@ A Project is never an ongoing department or a permanent bucket (`0 of 45 project
 
 #### Level 5: Deliverable / Issue (`RAV-<id>`, 2-to-8-Hour Horizon)
 
-The **Deliverable** (tracked as a `ytask` Task or Sub-Issue `RAV-<id>`) is the unit of dispatch for a human engineer or a bounded Doom worker slice. A valid Deliverable fits within a single day's execution window (2 to 8 hours), touches a bounded file manifest disjoint from every sibling Deliverable in the same open wave (**DP-3**), and executes inside its own dedicated `.bare/` git worktree (**DP-19**).
+The **Deliverable** (tracked as an Issue or Sub-Issue `RAV-<id>`) is the unit of dispatch for a human engineer or a bounded Doom worker slice. A valid Deliverable fits within a single day's execution window (2 to 8 hours), touches a bounded file manifest disjoint from every sibling Deliverable in the same open wave (**DP-3**), and executes inside its own dedicated `.bare/` git worktree (**DP-19**).
 
 When an issue requires multiple sequential or component pull requests, child sub-issues (`RAV-<id>`) are minted so that each PR binds 1-to-1 with an atomic worktree and never triggers GitHub's premature parent-issue auto-close trap (`linear-auto-closes-the-issue-when-any-github-pr-titled-with-its-id-merges.md`).
 
@@ -190,7 +190,7 @@ Here is how a concrete piece of work travels down and back up the six levels wit
 | **Altitude Drift (The PKI Rabbit Hole)** | A session starts on supervisor routing, dives into PKI, identity, and memory layouts, and never answers the root question. | **Invariant 2 (Branch-Capture):** Mint `RAV-<id>` for the lower-level discovery, wire the `blocks` edge if required, and stay at the current worktree's altitude. |
 | **The Reuse-After-Merge Stranding** | Keep coding Phase 2 inside a worktree whose Phase 1 PR already merged (`yager/rav-1541-dashboard` stranding 277 lines of `TurnPhase` code on 2026-08-31). | **1-to-1 Worktree-to-Issue Binding (DP-19, DP-24):** One Deliverable (`RAV-<id>`) = one PR = one disposable worktree. Phase 2 gets a fresh issue and a fresh worktree off updated `main`. |
 | **The Multi-PR Premature Auto-Close** | An issue needs 3 PRs across 2 repos; merging PR #1 titled `feat: RAV-1800 part 1` causes the GitHub webhook to auto-close `RAV-1800` while parts 2 and 3 are unbuilt. | **Component Sub-Issues:** Decompose multi-PR work into 1-PR sub-issues (`RAV-1801`, `RAV-1802`, `RAV-1803`) under parent `RAV-1800`, or use non-closing `Refs: RAV-1800` until the final wave PR. |
-| **The Immortal Epic Trash Can** | 45 open `ytask` projects with 0 health updates where unrelated bugs and ideas pile up for a year. | **Wave-Bounded Projects:** Every Level 4 Project is a finite Ehwaz DAG ($G=(V,E)$) with weekly health checks that closes permanently when Wave $W_m$ validates. |
+| **The Immortal Epic Trash Can** | 45 open tracker projects with 0 health updates where unrelated bugs and ideas pile up for a year. | **Wave-Bounded Projects:** Every Level 4 Project is a finite Ehwaz DAG ($G=(V,E)$) with weekly health checks that closes permanently when Wave $W_m$ validates. |
 
 ---
 
@@ -215,7 +215,7 @@ The Topological Work Hierarchy is the spine that threads all three books togethe
        RLOM (Validation -> Done)
 ```
 
-- **Upstream (RLOM):** Levels 1 through 5 live as structured objects in `ytask` under RLOM governance. RLOM enforces the 9 canonical workflow states (`Triage`, `Backlog`, `Ready`, `In Progress`, `In Review`, `Validation`, `Done`, `Canceled`, `Duplicate`) and guarantees that no issue enters `Ready` without parent lineage and falsifiable acceptance criteria.
+- **Upstream (RLOM):** Levels 1 through 5 live as structured objects in the tracker under RLOM governance. RLOM enforces the 9 canonical workflow states (`Triage`, `Backlog`, `Ready`, `In Progress`, `In Review`, `Validation`, `Done`, `Canceled`, `Duplicate`) and guarantees that no issue enters `Ready` without parent lineage and falsifiable acceptance criteria.
 - **Downstream (RROM):** When a Level 6 Pull Request merges to `main`, RROM stamps the git commit SHA and `RAV-<id>` lineage into the immutable Harbor OCI image metadata, promotes `:b<N>` to production, and returns the runtime verification receipt that closes Level 5 (`Validation -> Done`) and advances the Level 4 Wave Milestone.
 
 > **Augmentation Surface - Automated Lineage & Altitude Guards**

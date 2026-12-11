@@ -264,12 +264,12 @@ git -C "$(dirname "${WT_PATH}")" worktree prune
 
 ### Upstream & Downstream Integration (The Sovereign Triad)
 
-Workspace custody connects the `ytask` Work Graph (**RLOM**), the Factory Floor (**RDOM**), and the Custody Gate (**RROM**):
+Workspace custody connects the Work Graph (**RLOM**), the Factory Floor (**RDOM**), and the Custody Gate (**RROM**):
 
 ```text
 ┌─────────────────────────────────────────────────────────────┐
-│          RLOM (Ravenhelm Operations Methodology for Demand & Intent)│
-│  `ytask` Work Graph, Strategic Invariants & Issue `RAV-<id>`│
+│          RLOM (Ravenhelm Linear Operating Methodology)      │
+│  Work Graph, Strategic Invariants & Issue `RAV-<id>`        │
 └──────────────────────────────┬──────────────────────────────┘
                                │
                       1:1 Issue-to-Worktree Binding
@@ -298,7 +298,7 @@ Workspace custody connects the `ytask` Work Graph (**RLOM**), the Factory Floor 
 
 | Lifecycle Stage | Upstream Contract (RLOM $\to$ RDOM) | Core RDOM Custody Discipline | Downstream Contract (RDOM $\to$ RROM) |
 |:---|:---|:---|:---|
-| **Placement** | `ytask` Task `RAV-<id>` enters active wave $W_k$ (**DP-1**, **DP-2**). | Launcher creates sibling worktree from verified `.bare` `origin/main` (**DP-19**). | Clean 1:1 branch ref (`feat/rav-<id>`); disjoint blast radius (**DP-3**). |
+| **Placement** | Tracked Issue `RAV-<id>` enters active wave $W_k$ (**DP-1**, **DP-2**). | Launcher creates sibling worktree from verified `.bare` `origin/main` (**DP-19**). | Clean 1:1 branch ref (`feat/rav-<id>`); disjoint blast radius (**DP-3**). |
 | **Execution** | Bounded scope & `eat digest` packet attached (**DP-6**, **DP-20**). | Hermetic shell (**DP-21**) + `WIP:` commits (**DP-22**); zero `git stash`. | Zero untracked host bleed into CI build context. |
 | **Rescue & Disposal** | Issue moves to `Validation` on merge, then `Done` after live proof. | Custody proof checks 0 dirty lines + remote SHA before `worktree remove` (**DP-24**). | Squash merge triggers immutable Harbor `:b<N>` build; worktree pruned immediately. |
 

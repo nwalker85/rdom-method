@@ -12,7 +12,7 @@ A human engineer who has worked in a codebase for six months carries an unwritte
 RDOM replaces unwritten tribal lore with **The Four Operational Contracts**:
 
 1. **Repository Law (`AGENTS.md`):** The local constitution at the root of every repository, platform, and product (**DP-18**, **DP-20**).
-2. **The Cadence & Docket Ledger:** The live Ehwaz wave graph ($G = (V, E)$), `ytask` docket, and `doom momentum` state (**DP-1**, **DP-2**, **DP-4**, **DP-22**).
+2. **The Cadence & Docket Ledger:** The live Ehwaz wave graph ($G = (V, E)$), the docket, and `doom momentum` state (**DP-1**, **DP-2**, **DP-4**, **DP-22**).
 3. **The Architecture Record (ADRs & Runbooks):** Immutable Architecture Decision Records (such as ADR-0007 and ADR-011), wire schemas, and tested operational runbooks (**DP-9**, **DP-13**, **DP-16**, **DP-17**).
 4. **Fleet Custody & Role Routing (`dispatch` Matrix):** The strict role-routing table, `.bare/` worktree custody standard, and PR merge gate (**DP-7**, **DP-11**, **DP-19**, **DP-23**, **DP-24**).
 
@@ -101,7 +101,7 @@ When a pull request changes how a repo builds, tests, or deploys, updating `AGEN
 The second contract governs time, dependency order, and in-flight state across the floor:
 
 - **The Ehwaz Implementation Plan (`G = (V, E)`):** Every multi-slice effort has a written Ehwaz plan opening with the full dependency DAG (**DP-1**), the named Critical Chain (**DP-4**), the Hoist-vs-Defer scan table (**DP-13**, **DP-14**), and the partition into Wave $W_0, W_1, \dots, W_m$ (**DP-2**). Only the currently open wave carries bite-sized TDD detail (**DP-6**).
-- **The RLOM Issue & Docket Spine:** Every task in the open wave binds to a `ytask` deliverable (`RAV-<id>`) in the 9-state workflow canon. When a worker slice hits an architectural question or a gate boundary, it raises a **Doomcourt Card** on the docket rather than guessing. And per our 2026-10-01 lesson (`act-on-card-answers-the-turn-they-arrive.md`, when 12 answered court cards sat unacted on for 16 hours), the supervisor acts on card answers the very turn they arrive.
+- **The RLOM Issue & Docket Spine:** Every task in the open wave binds to a tracked Deliverable (`RAV-<id>`) in the 9-state workflow canon. When a worker slice hits an architectural question or a gate boundary, it raises a **Doomcourt Card** on the docket rather than guessing. And per our 2026-10-01 lesson (`act-on-card-answers-the-turn-they-arrive.md`, when 12 answered court cards sat unacted on for 16 hours), the supervisor acts on card answers the very turn they arrive.
 - **Session Momentum & Checkpoints (`doom` & `/quicksave`):** In-flight slice reality is tracked by `doom` (`doom momentum --quiet`, `doom checkpoint <slice> --message "<state + next action>"`) and `/quicksave` snapshots in `~/var/quicksaves/` (**DP-22**). Before any session resumes or prunes a branch, it reconciles the ledger against all worktrees (`git worktree list`) and live running services.
 
 #### 3. Contract III: The Architecture Record (ADRs & Runbooks)

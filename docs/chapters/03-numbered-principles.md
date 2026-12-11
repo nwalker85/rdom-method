@@ -85,7 +85,7 @@ Ratified on 2026-09-16 (`ehwaz-doctrine.md`), Pillar I governs how plans are str
 #### DP-2: Topological Wave Partitioning
 
 - **Canonical Axiom:** Given DAG $G = (V, E)$, group all tasks into topological generations $W_0, W_1, \dots, W_K$ where $(u, v) \in E \implies k(u) < k(v)$. Wave $W_0$ has zero unmet dependencies; Wave $W_k$ opens only when every task it depends on in $\bigcup_{j < k} W_j$ has passed its exit gate.
-- **Bench Mechanism:** `Doomcourt` reads the plan's currently open wave to determine what is launchable right now. Tasks in closed future waves remain locked in `ytask` (`Backlog` / `Ready`) and cannot be assigned an active worktree lease.
+- **Bench Mechanism:** `Doomcourt` reads the plan's currently open wave to determine what is launchable right now. Tasks in closed future waves remain locked in the tracker (`Backlog` / `Ready`) and cannot be assigned an active worktree lease.
 - **The Estate Receipt:** When two Yggdrasil ADRs flipped to `Done` on 2026-09-21, naive status polling tried to launch the next wave before the runtime substrate was built. Grouping waves by verified physical artifacts rather than paper checkboxes prevents premature wave launch.
 
 #### DP-3: Zero Collision by Construction
