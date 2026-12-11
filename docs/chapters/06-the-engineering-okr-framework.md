@@ -181,7 +181,7 @@ Once a month, the **Monthly Architecture Review** inspects empirical distributio
 
 #### 3. The Daily Fleet Sweep / Morning Muster (Daily Bench Check)
 
-Every day on the floor begins with the **Daily Fleet Sweep (Morning Muster)** using `doom momentum --quiet`, the `Doomcourt` docket, and `ytask` health views:
+Every day on the floor begins with the **Daily Fleet Sweep (Morning Muster)** using `doom momentum --quiet`, the `Doomcourt` docket, and Linear health views:
 
 - **Flush the Docket First:** Answer and act on every pending court decision card on the current turn so zero worker slices idle waiting on human rulings.
 - **Inspect Live Panes and Uncommitted Diffs:** Before parking or pruning any stalled slice, inspect its attached tmux windows (`zero-sessions-is-not-unused-check-attached-windows.md`) and read its uncommitted `git diff` so an in-flight hardware fix like the 2026-09-07 owl `PIXFORMAT_JPEG` patch is never thrown away.

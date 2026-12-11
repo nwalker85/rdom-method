@@ -24,7 +24,7 @@ The **Ravenhelm Development Operations Methodology (RDOM)** is the second *dōmb
              (The Sovereign Engineering Trilogy: RLOM · RDOM · RROM)
 
    ┌────────────────────────────────────────────────────────────────────────┐
-   │ Book I: RLOM - Ravenhelm Operations Method for Demand & Intent (The Work Graph)│
+   │ Book I: RLOM - Ravenhelm Linear Operating Method (The Work Graph)      │
    │    Governs: The Work Graph, Demand Intake, Validation Gates, Reporting │
    │    Axiom: "Merged != Built != Running; evidence beats assertion."      │
    │    Status: v1.0.3 · 29 Principles (P-1..P-29)                          │

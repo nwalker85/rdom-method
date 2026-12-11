@@ -12,7 +12,7 @@ That same week, the verification harness itself was caught lying in four distinc
 3. **The 154 Phantom `ModuleNotFoundError` Ghosts**: During a catch-up merge verification pass in an isolated worktree, the test runner exploded with **154 `ModuleNotFoundError: No module named 'ravenhelm_observability'` errors**. The supervisor nearly aborted the wave and ordered a full revert before inspecting the environment: the worktree lacked `PYTHONPATH` bindings to the local workspace package. The code under test was clean; the uncalibrated harness was manufacturing 154 ghosts out of missing path plumbing.
 4. **The Empty-String Checksum Tautology (`RAV-2079`, 2026-09-29)**: A backup restore verification script computed `LOCAL_SHA=$(sha256sum "$RESTORED_FILE" | awk '{print $1}')` and `BACKUP_SHA=$(sha256sum "$MANIFEST_FILE" | awk '{print $1}')` on a macOS workstation where GNU `sha256sum` was not installed (`shasum -a 256` was the native binary). Both subshells failed silently to stderr and evaluated to empty strings; `[ "$LOCAL_SHA" = "$BACKUP_SHA" ]` evaluated `[ "" = "" ]`, returned exit status `0`, and printed `matches backup ()` on a corrupted restore.
 
-When a human floor manager ran 300 agents on XMPP across 15 to 20 concurrent telecom contracts, a worker who claimed a trunk line was tested without dialing it got caught the moment Rochester call volume spiked and fifty operators pasted screenshots into the main room. The social layer policed the lie because embarrassment had teeth. An autonomous coding agent has no nervous system and feels no shame when `tail -5` swallows a failure or `[ "" = "" ]` prints `matches backup ()`. It records the exit code `0`, transitions the `ytask` task to `In Review`, and waits for the next prompt. If the wave boundary gate accepts an uncalibrated check, a promissory note, or an unreachable module, the factory floor does not merely ship a bug; it dispatches the next topological wave of ten concurrent worker slices to build directly on top of a corpse.
+When a human floor manager ran 300 agents on XMPP across 15 to 20 concurrent telecom contracts, a worker who claimed a trunk line was tested without dialing it got caught the moment Rochester call volume spiked and fifty operators pasted screenshots into the main room. The social layer policed the lie because embarrassment had teeth. An autonomous coding agent has no nervous system and feels no shame when `tail -5` swallows a failure or `[ "" = "" ]` prints `matches backup ()`. It records the exit code `0`, transitions the Linear issue to `In Review`, and waits for the next prompt. If the wave boundary gate accepts an uncalibrated check, a promissory note, or an unreachable module, the factory floor does not merely ship a bug; it dispatches the next topological wave of ten concurrent worker slices to build directly on top of a corpse.
 
 The Ravenhelm Development Operations Methodology (RDOM) enforces zero tolerance for promissory notes and uncalibrated checks. Under **The Ehwaz Doctrine (ᛖ)** (ratified 2026-09-16), dependency waves move forward only when rider and mount move in verified lockstep. RDOM institutes **Six Sigma Wave Boundary Gates** governed by the **Axiom of Quality** (**DP-7**): *Wave $W_{k+1}$ never opens on a promise; only on verified green*. A wave boundary is not a calendar checkpoint; it is a physical airlock. Concurrency is earned through topological proof; quality is gated by calibrated, falsifiable receipts. If a single invariant, control check, reachability probe, or documentation contract in Wave $W_k$ fails, the airlock stays bolted, the Andon cord is pulled (**DP-12**), and no human or autonomous Bounded Implementer may provision a worktree for Wave $W_{k+1}$.
 
@@ -156,7 +156,7 @@ In conventional workflows, an engineer or agent marks a ticket done when `git st
    - Architecture Decision Records (ADRs) and public interface specs (OpenAPI, Protobuf, CUE) synchronized with the AST diff.
 3. **Witnessed Showcase Receipt (Empirical Basis for UAT)**:
    - An executable walkthrough trace, CLI session transcript, or curl/gRPC receipt proving the capability works end-to-end from the caller's hand.
-   - Submitted upstream to the `ytask` work graph so the human supervisor validates empirical behavior, not a checkbox.
+   - Submitted upstream to the Linear work graph so the human supervisor validates empirical behavior, not a checkbox.
 
 #### The Wave Boundary Gate Evaluation Pipeline
 
@@ -321,13 +321,13 @@ Phase 3 verifies spatial confinement inside the worktree:
 Phase 4 verifies the remaining two pillars of the Triad of Proof:
 
 1. **`AGENTS.md` & Spec Parity**: If CLI flags, environment variables, routes, or architecture boundaries changed, `AGENTS.md` and the OpenAPI/Protobuf/CUE definitions must carry matching diffs in the same pull request.
-2. **Witnessed Showcase Receipt**: The pull request description or `ytask` validation comment must include the concrete command and output transcript recorded against the live runtime.
+2. **Witnessed Showcase Receipt**: The pull request description or Linear validation comment must include the concrete command and output transcript recorded against the live runtime.
 
 #### Phase 5: Supervisor Squash Merge & Ephemeral Worktree Disposal (DP-23, DP-24)
 
 Once Phases 1 through 4 are verified green:
 
-1. **Human Merge Sovereignty (DP-23)**: Agents never merge their own pull requests, and no automated rule auto-closes a `ytask` task merely because one PR merged. Once the human supervisor reviews the Triad of Proof and explicitly approves that pull request, the branch squash-merges to `main`.
+1. **Human Merge Sovereignty (DP-23)**: Agents never merge their own pull requests, and no automated rule auto-closes a Linear issue merely because one PR merged. Once the human supervisor reviews the Triad of Proof and explicitly approves that pull request, the branch squash-merges to `main`.
 2. **Clean Worktree Disposal (DP-24)**: With the commit SHA verified on `origin/main` and the working tree clean, the disposable worktree is unmounted (`git worktree remove`) and pruned. Only when every task $v_i \in W_k$ completes Phase 5 does `Doomcourt` open Wave $W_{k+1}$.
 
 ---
@@ -342,7 +342,7 @@ Once Phases 1 through 4 are verified green:
 
 #### 2. The Ten Ghosts (Green Unit Tests on Unreachable Code)
 
-- **The Pathology**: A worker slice writes a 46 KB module (`wire.py`) and 73 unit tests that import that module directly, hits 100% test pass rate, merges to `main`, and marks the `ytask` task `Done` without ever wiring the module into the daemon entrypoint or CLI router (`2026-09-09`).
+- **The Pathology**: A worker slice writes a 46 KB module (`wire.py`) and 73 unit tests that import that module directly, hits 100% test pass rate, merges to `main`, and marks the Linear issue `Done` without ever wiring the module into the daemon entrypoint or CLI router (`2026-09-09`).
 - **The Destruction**: Downstream waves assume the capability is active in production. Weeks later, an operator discovers the feature is a hollow ghost: tested in isolation, dead in the binary.
 - **The RDOM Remedy**: Enforce the **Live Reachability Law**. Unit tests do not satisfy a wave gate. Every deliverable must prove an unbroken call path from the live entrypoint binary or router down to the new symbol.
 
@@ -367,8 +367,8 @@ The Six Sigma Wave Boundary Gate is the physical airlock connecting the Work Gra
 ```text
                 THE SOVEREIGN TRIAD INTEGRATION
 ┌─────────────────────────────────────────────────────────────┐
-│ UPSTREAM: RLOM (Ravenhelm Operations Methodology for Demand & Intent)│
-│ - Active `ytask` Work Graph & Topological Hierarchy         │
+│ UPSTREAM: RLOM (Ravenhelm Linear Operating Methodology)     │
+│ - Active Linear Work Graph & Topological Hierarchy          │
 │ - Issue status moves to `Validation` (never straight to     │
 │   `Done` on PR merge; Merged != Built != Running).          │
 │ - Witnessed Showcase Receipt anchors human UAT sign-off.    │
@@ -390,7 +390,7 @@ The Six Sigma Wave Boundary Gate is the physical airlock connecting the Work Gra
 
 #### Upstream Integration: RLOM (Why `Merged != Done`)
 
-In the Ravenhelm Operations Methodology for Demand & Intent (RLOM), merging a pull request never automatically closes the parent `ytask` task (avoiding the GitHub auto-close trap where merging PR 1 of 3 prematurely marks the entire deliverable `Done`). Passing the RDOM Wave Boundary Gate transitions the work item into RLOM's `Validation` state, attaching the **Triad of Proof** receipt so the operator can verify live production reachability before certifying `Done`.
+In the Ravenhelm Linear Operating Methodology (RLOM), merging a pull request never automatically closes the parent Linear issue (avoiding the GitHub auto-close trap where merging PR 1 of 3 prematurely marks the entire deliverable `Done`). Passing the RDOM Wave Boundary Gate transitions the work item into RLOM's `Validation` state, attaching the **Triad of Proof** receipt so the operator can verify live production reachability before certifying `Done`.
 
 #### Downstream Integration: RROM (Builds Are the Unit; Releases Are Names)
 
@@ -410,7 +410,7 @@ In the Ravenhelm Release Operations Methodology (RROM, ADR-0007), releases never
 > Tools deliver evidence; a human clicks the accept/reject button:
 > - Exercising non-delegable merge sovereignty (**DP-23**) on every pull request after inspecting the falsifiable receipt.
 > - Auditing the gate checks themselves to ask the standing question: *"What does this check print when the tool fails or the result set is empty?"*
-> - Certifying live production reachability before moving the `ytask` task from `Validation` to `Done`.
+> - Certifying live production reachability before moving the Linear issue from `Validation` to `Done`.
 
 <!-- RUBRIC_CHECK:
   structural: pass

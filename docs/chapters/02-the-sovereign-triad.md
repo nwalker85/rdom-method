@@ -3,7 +3,7 @@
 
 ## Chapter 2 - The Sovereign Triad (RLOM, RDOM, RROM)
 
-On 2026-09-21, two Yggdrasil Architecture Decision Records and the second round of the `WALKER` specification flipped to `Done` in `ytask`. Reading those green status badges at face value, the fleet supervisor announced that the foundational gate had cleared and prepared to dispatch downstream implementation waves across the estate. The gate had not cleared by a long shot. A ratified markdown file in a repository is a decision, not a running substrate; the runtime binaries those downstream slices needed to import did not exist yet. Less than two weeks earlier, on 2026-09-09, an audit of the opposite boundary exposed ten merged features across the estate - including a 46 KB `wire.py` protocol module, `vodozemac-bridge`, and an `ensure_receiver()` lifecycle hook bypassed by `doom new --launch` - that boasted 73 passing unit tests in CI and zero callers in the production binary. And on 2026-09-13, three merged pull requests were reported up the chain as finished operational tools while `the-work` masthead had never been redeployed and a Matrix hotfix sat unverified on disk. Every one had green tests. None of them ran.
+On 2026-09-21, two Yggdrasil Architecture Decision Records and the second round of the `WALKER` specification flipped to `Done` in Linear. Reading those green status badges at face value, the fleet supervisor announced that the foundational gate had cleared and prepared to dispatch downstream implementation waves across the estate. The gate had not cleared by a long shot. A ratified markdown file in a repository is a decision, not a running substrate; the runtime binaries those downstream slices needed to import did not exist yet. Less than two weeks earlier, on 2026-09-09, an audit of the opposite boundary exposed ten merged features across the estate - including a 46 KB `wire.py` protocol module, `vodozemac-bridge`, and an `ensure_receiver()` lifecycle hook bypassed by `doom new --launch` - that boasted 73 passing unit tests in CI and zero callers in the production binary. And on 2026-09-13, three merged pull requests were reported up the chain as finished operational tools while `the-work` masthead had never been redeployed and a Matrix hotfix sat unverified on disk. Every one had green tests. None of them ran.
 
 Those three failures happened at three different seams of the engineering lifecycle, and each one poisoned the other two:
 
@@ -11,7 +11,7 @@ Those three failures happened at three different seams of the engineering lifecy
 2. When the **factory floor** certifies unit tests in an isolated worktree without wiring the symbol into the live entrypoint, the release pipeline packages dead bytes into immutable containers.
 3. When the **release pipeline** stops at `git merge` and fails to prove runtime reachability in production, the intent ledger marks the customer promise `Done` while the cluster still runs last week's binary.
 
-Most organizations try to paper over these seams with standup rituals, release-train spreadsheets, and post-mortem action items nobody reads twice. When you introduce autonomous AI coding slices into that gap, the failure rate goes vertical. An agent has no intuition for whether a feature is actually reachable by a user; it optimizes for the literal boundary you gave it. Give it an unverified `ytask` task and it will write code against a fantasy. Give it a unit-test gate without a reachability gate and it will ship 46 KB of dead weight with 100% test coverage.
+Most organizations try to paper over these seams with standup rituals, release-train spreadsheets, and post-mortem action items nobody reads twice. When you introduce autonomous AI coding slices into that gap, the failure rate goes vertical. An agent has no intuition for whether a feature is actually reachable by a user; it optimizes for the literal boundary you gave it. Give it an unverified Linear ticket and it will write code against a fantasy. Give it a unit-test gate without a reachability gate and it will ship 46 KB of dead weight with 100% test coverage.
 
 The **Sovereign Triad** closes those seams by treating intent, execution, and release custody as three interlocking law codes - three *dōmbócs*. Old Norse *dómr* and Old English *dōm* (doom) are the exact same word: *"what is laid down; the judgment."* When King Alfred compiled the laws of Wessex, he called the book the *dōmbōc*. In the Ravenhelm estate, a Doom worker slice is literally a bounded container of judgment, and the three books of this trilogy are the three *dōmbócs* that govern the work from the first intake ticket to the live production pod:
 
@@ -19,7 +19,7 @@ The **Sovereign Triad** closes those seams by treating intent, execution, and re
        BOOK I: INTENT                  BOOK II: EXECUTION                 BOOK III: CUSTODY
   +------------------------+        +------------------------+        +------------------------+
   |          RLOM          |        |          RDOM          |        |          RROM          |
-  | Ravenhelm Demand       | =====> | Ravenhelm Development  | =====> | Ravenhelm Release      |
+  | Ravenhelm Linear       | =====> | Ravenhelm Development  | =====> | Ravenhelm Release      |
   | Operating Method       |        | Operations Method      |        | Operations Method      |
   +------------------------+        +------------------------+        +------------------------+
   The Work Graph                    The Factory Floor                 The Custody Gate
@@ -83,7 +83,7 @@ flowchart TD
 
 #### 1. Book I: RLOM - Demand, Intent, and the Work Graph
 
-Governed by twenty-nine principles (`P-1` through `P-29`), the **Ravenhelm Operations Method for Demand & Intent (RLOM)** owns the ledger of intent. We learned the hard way (`designs-systems-not-operations.md`) that if you design a clean `ytask` taxonomy and look away for six months without mechanizing its maintenance, the workspace rots into 14 workflow states, ~160 ad-hoc labels, and 0 of 45 projects reporting a health status.
+Governed by twenty-nine principles (`P-1` through `P-29`), the **Ravenhelm Linear Operating Method (RLOM)** owns the ledger of intent. We learned the hard way (`designs-systems-not-operations.md`) that if you design a clean Linear taxonomy and look away for six months without mechanizing its maintenance, the workspace rots into 14 workflow states, ~160 ad-hoc labels, and 0 of 45 projects reporting a health status.
 
 - **The Core Axiom:** *"If it isn't witnessed by a receipt, it didn't happen."* (`P-11` / **DP-11**)
 - **Jurisdiction & Boundary:** RLOM owns *what* is being built, *why* it matters, and *what constitutes proof that it works*. It structures every piece of work from a multi-year Strategic Invariant down to an atomic Deliverable (`RAV-<id>`), and holds the `Validation` state open between `In Review` and `Done` because `Merged != Built != Running`. RLOM never dictates how a trait is factored or how a worktree is branched.
@@ -120,11 +120,11 @@ A handoff without a machine-checkable receipt is a rumor. Four explicit protocol
 
 #### Protocol 1: The RLOM $\to$ RDOM Handshake (Intake to Wavefront)
 
-An issue in `ytask` cannot be pulled onto the RDOM floor while it sits in `Triage` or `Backlog`. To cross into execution, it must pass the **Definition of Ready (DoR)**:
+An issue in Linear cannot be pulled onto the RDOM floor while it sits in `Triage` or `Backlog`. To cross into execution, it must pass the **Definition of Ready (DoR)**:
 
 1. **Unbroken Lineage:** The issue links to an active Project and traces up to a Quarterly Engineering Contract and Strategic Invariant.
 2. **Falsifiable Acceptance Criteria:** Concrete conditions that can fail in a test harness (not *"improve dashboard UX"*, but *"render `TurnPhase` transitions under 16ms with zero dropped frames"*).
-3. **Declared Causal Edges:** Every upstream blocker is recorded as an explicit `ytask depend` edge, distinguishing documentary decisions (an ADR merged) from runtime preconditions (a crate published or a table migrated).
+3. **Declared Causal Edges:** Every upstream blocker is recorded as an explicit Linear `blocks` / `is blocked by` edge, distinguishing documentary decisions (an ADR merged) from runtime preconditions (a crate published or a table migrated).
 
 Once a set of issues clears DoR, RDOM compiles the Ehwaz DAG ($G = (V, E)$) (**DP-1**), runs the Hoist-vs-Defer scan across the graph (**DP-13**, **DP-14**), calculates the Critical Chain floor (**DP-4**), and opens Wave $W_0$ (**DP-2**).
 
@@ -140,17 +140,17 @@ Inside RDOM, a worker slice cannot claim a task is ready for review simply becau
 
 Direct pushes to `main` are blocked across all 217 repositories (**DP-23**). Crossing from RDOM into RROM happens at the Pull Request merge gate:
 
-1. **The Inline Reference Guard:** Every PR title and body must bind to a live `RAV-<id>` issue (`prs-require-linear-issue.md`). Note the mechanical trap we hit in production: the tracker reference guard reads inline JSON payloads only (`linear-ref-guard-reads-inline-json-only.md`), and GitHub's default integration will prematurely auto-close a multi-PR `ytask` task the moment the *first* PR titled with `RAV-<id>` merges (`linear-auto-closes-the-issue-when-any-github-pr-titled-with-its-id-merges.md`). RDOM binds component PRs cleanly so the parent issue stays open until every wave slice lands.
+1. **The Inline Reference Guard:** Every PR title and body must bind to a live `RAV-<id>` issue (`prs-require-linear-issue.md`). Note the mechanical trap we hit in production: the Linear reference guard reads inline JSON payloads only (`linear-ref-guard-reads-inline-json-only.md`), and GitHub's default integration will prematurely auto-close a multi-PR Linear issue the moment the *first* PR titled with `RAV-<id>` merges (`linear-auto-closes-the-issue-when-any-github-pr-titled-with-its-id-merges.md`). RDOM binds component PRs cleanly so the parent issue stays open until every wave slice lands.
 2. **Supervisor Merge Authority:** A worker slice may open a PR, attach the Triad of Proof, and request advisory review from **Snotra**, but a worker never merges its own PR. Only the human supervisor - or the session that received explicit human approval first-hand for that specific PR - executes the squash merge.
 3. **Build-Once Custody Transfer:** The squash merge on `main` triggers RROM's `build.yml`, minting `:b<N>@sha256:...` in Harbor. From that millisecond forward, source code is no longer touched; RROM handles only immutable digests.
 
 #### Protocol 4: The RROM $\to$ RLOM Closed Loop (Validation to Done)
 
-A merged PR is not a deployed service. When the PR merges, the `ytask` task moves to `Validation` - never directly to `Done`.
+A merged PR is not a deployed service. When the PR merges, the Linear issue moves to `Validation` - never directly to `Done`.
 
 1. **Rail Promotion:** RROM promotes `:b<N>` to `norns-gitops` (Rail A), updates the Homebrew formula in `nate/tools` and runs `brew reinstall` (Rail B), or publishes the signed `Idunn` bundle (Rail C). Dual-surface repos like **Ullr/Yager** execute Rail A and Rail B together so the workstation CLI and the Norns cluster pods never drift out of version lockstep.
 2. **Live Reachability Verification:** The operator or validation harness proves the new digest is running and reachable - checking `kubectl get pods` image digests on Norns, hitting the live endpoint, and verifying that `which <tool>` on the workstation resolves to `/opt/homebrew/bin/<tool>` rather than a stale `~/.local/bin` shim.
-3. **Receipt Attachment & Closure:** The Harbor digest, release tag, and live verification output are posted to the `ytask` task. Only then does RLOM transition the issue from `Validation` to `Done`.
+3. **Receipt Attachment & Closure:** The Harbor digest, release tag, and live verification output are posted to the Linear issue. Only then does RLOM transition the issue from `Validation` to `Done`.
 
 ---
 
@@ -160,7 +160,7 @@ When any one of the three *dōmbócs* is missing or bypassed, the remaining two 
 
 #### Forensic Case 1: The Premature Gate (RLOM Corrupting RDOM)
 
-- **The Incident (2026-09-21):** Two Yggdrasil ADRs and the round-two `WALKER` design issues were marked `Done` in `ytask`. The supervisor treated `Done` on the design tickets as proof that the upstream substrate existed, and prepared to launch the dependent implementation wave in RDOM.
+- **The Incident (2026-09-21):** Two Yggdrasil ADRs and the round-two `WALKER` design issues were marked `Done` in Linear. The supervisor treated `Done` on the design tickets as proof that the upstream substrate existed, and prepared to launch the dependent implementation wave in RDOM.
 - **The Mechanism of Corruption:** RLOM failed to separate *Decision Ratified* (an ADR merged to markdown) from *Substrate Running* (a crate compiled and serving). Because RDOM trusts upstream `Done` edges to unlock Wave $W_{k+1}$, a lie in the RLOM graph tricks RDOM into dispatching workers into a void where they either stall or invent fake stubs.
 - **The Structural Fix:** RLOM issues that produce paper decisions cannot sit as the sole blocker on a code consumer; an explicit implementation issue must sit between the ADR and the downstream wave, and `Doomcourt` verifies the artifact exists before opening Wave $W_{k+1}$.
 
@@ -192,10 +192,10 @@ Running three rigorous *dōmbócs* by hand across 217 repositories would drown a
 >
 > Where an agent layer transforms this practice:
 >
-> 1. **RLOM $\to$ RDOM Compilation:** `Doomcourt` inspects `ytask` tasks in `Ready`, verifies that upstream dependencies are genuinely running (not merely merged on paper), synthesizes the Ehwaz wave DAG ($G = (V, E)$), and flags duplicate capabilities for planning-time DRY hoisting (**DP-1**, **DP-13**).
+> 1. **RLOM $\to$ RDOM Compilation:** `Doomcourt` inspects Linear issues in `Ready`, verifies that upstream dependencies are genuinely running (not merely merged on paper), synthesizes the Ehwaz wave DAG ($G = (V, E)$), and flags duplicate capabilities for planning-time DRY hoisting (**DP-1**, **DP-13**).
 > 2. **RDOM Worktree & Context Provisioning:** For every task in the open wave $W_k$, `Doom` creates an isolated worktree off `.bare/` (**DP-19**) and injects an `<800`-token `eat prime` topological digest so the worker slice starts coding in seconds without directory crawling (**DP-20**).
 > 3. **Six Sigma Gate & Caller Parity:** Before a PR can be marked ready for human merge approval, CI and **Snotra** verify live-system tests (**DP-10**), check that new symbols have real callers outside `tests/`, and confirm the Triad of Proof (**DP-11**).
-> 4. **RROM Promotion & RLOM Closure:** Once the human supervisor merges the PR, Forgejo Actions builds `:b<N>@sha256:...` in Harbor, promotes the digest across Rail A (`norns-gitops`) and Rail B (`nate/tools`), executes the live reachability probe, and posts the receipt back to `ytask` so the task can close from `Validation` to `Done`.
+> 4. **RROM Promotion & RLOM Closure:** Once the human supervisor merges the PR, Forgejo Actions builds `:b<N>@sha256:...` in Harbor, promotes the digest across Rail A (`norns-gitops`) and Rail B (`nate/tools`), executes the live reachability probe, and posts the receipt back to Linear so the issue can close from `Validation` to `Done`.
 >
 > What the human architect keeps:
 >

@@ -7,7 +7,7 @@ On a hybrid human-agent factory floor, the two-week calendar sprint fails basic 
 
 Yet conventional software organizations still run their factories by the phase of the moon. Every second Monday, a team dumps twenty-eight heterogeneous issues into a two-week bucket called `"Sprint 42"`: a PostgreSQL schema migration, a Rust domain crate, an API gateway route, and a client dashboard view. Because the calendar sprint treats all twenty-eight tickets as peers within the same ten-day window, engineers start all of them on Monday morning. Since the database schema does not exist yet, the API engineer writes handlers against hand-rolled in-memory stubs, and the frontend engineer builds forms against a JSON payload copied from a Slack message. When the real schema migration finally lands on the second Thursday with different column names and stricter foreign-key constraints, the mocked downstream branches detonate on Friday afternoon. Five engineers push conflicting branches at 4:15 PM, CI turns solid red, tests are skipped to protect sprint velocity metrics, and unfinished tickets quietly roll over into `"Sprint 43"`.
 
-Our v1 attempt at multi-agent dispatch discarded the two-week calendar sprint, only to step into a faster trap: **supervisor guessing over a flat backlog**. Instead of a two-week bucket, we had a `ytask` project backlog and a supervisor session that picked whichever five unstarted issues looked independent and launched five `Doom` slices at once. Within an hour, Slice 3 was attempting to import a module that Slice 1 was still writing in another worktree, while Slice 4 and Slice 5 both edited the same central router table. Removing the calendar box without locking the causal generations simply compressed a two-week sprint collision into a twenty-minute worktree wreck.
+Our v1 attempt at multi-agent dispatch discarded the two-week calendar sprint, only to step into a faster trap: **supervisor guessing over a flat backlog**. Instead of a two-week bucket, we had a Linear project backlog and a supervisor session that picked whichever five unstarted issues looked independent and launched five `Doom` slices at once. Within an hour, Slice 3 was attempting to import a module that Slice 1 was still writing in another worktree, while Slice 4 and Slice 5 both edited the same central router table. Removing the calendar box without locking the causal generations simply compressed a two-week sprint collision into a twenty-minute worktree wreck.
 
 The **Ravenhelm Development Operations Methodology (RDOM)** replaces both the calendar sprint and ad-hoc backlog picking with **Topological Wave Execution** (**DP-2**), the second operational pillar of **The Ehwaz Doctrine (ᛖ)**. Work is never batched by calendar dates. It is partitioned by mathematical graph height into discrete topological generations: **Wave 0, Wave 1, ..., Wave $K$**.
 
@@ -206,7 +206,7 @@ stateDiagram-v2
 
 ##### Phase 1: Selecting the Open Wave from the Plan Header
 
-`Doomcourt` inspects the plan's wave breakdown and identifies the lowest wave index $k$ containing tasks where $S(v) = 0$. Before launching any task in $W_k$, `Doomcourt` checks the git commit graph on `main` and the `ytask` task states for every node in $W_0 \dots W_{k-1}$. If even one task in $W_{k-1}$ is still in review or failing CI, Wave $W_k$ remains sealed.
+`Doomcourt` inspects the plan's wave breakdown and identifies the lowest wave index $k$ containing tasks where $S(v) = 0$. Before launching any task in $W_k$, `Doomcourt` checks the git commit graph on `main` and the Linear issue states for every node in $W_0 \dots W_{k-1}$. If even one task in $W_{k-1}$ is still in review or failing CI, Wave $W_k$ remains sealed.
 
 ##### Phase 2: Capacity-Gated Worktree Provisioning & EAT Priming
 
@@ -247,7 +247,7 @@ While a DAG may contain any number of waves $K$, most multi-service feature init
 | **Wave 0: Foundations & Hoisted Substrates** | In-degree $0$ prerequisites and DRY-hoisted shared contracts (**DP-13**). | SQL DDL migrations, Protobuf/OpenAPI specs, hoisted authz/routing scaffolds, shared types crates. | Migrations apply and roll back cleanly on a live ephemeral database (**DP-10**); shared crates compile and pass contract tests on `main`. |
 | **Wave 1: Disjoint Core Engines** | Parallel domain services consuming Wave 0 contracts with $\mathcal{B}(u) \cap \mathcal{B}(v) = \emptyset$ (**DP-3**). | Domain state machines, storage repositories, cryptographic signers, background workers. | 100% unit and integration tests green against live Wave 0 tables/crates; zero file or schema collisions across sibling PRs. |
 | **Wave 2: Composite Wiring & Consumers** | End-to-end ingress routing, cross-service callers, and UI bindings. | `Bifrost` MCP/HTTP routes, `Traefik` ingress rules, CLI commands, frontend views. | Every Wave 1 engine has an active, verified caller on the live execution path (`reachability-is-not-correctness`); end-to-end integration tests green. |
-| **Wave 3: Hardening, Docs & Showcase** | Adversarial verification, living documentation, and release readiness. | Chaos/boundary tests, updated `AGENTS.md` and runbooks, and the witnessed showcase artifact (**DP-11**). | Full Triad of Proof attached to `ytask` tasks; zero dirty worktrees (**DP-24**); `main` ready for RROM `:b<N>` artifact promotion. |
+| **Wave 3: Hardening, Docs & Showcase** | Adversarial verification, living documentation, and release readiness. | Chaos/boundary tests, updated `AGENTS.md` and runbooks, and the witnessed showcase artifact (**DP-11**). | Full Triad of Proof attached to Linear issues; zero dirty worktrees (**DP-24**); `main` ready for RROM `:b<N>` artifact promotion. |
 
 ---
 
@@ -287,7 +287,7 @@ Topological waves bind **RLOM** (Intent) and **RROM** (Custody) into a continuou
 
 1. **Upstream Integration (RLOM $\to$ RDOM)**:
    - RLOM governs **Quarterly Engineering Contracts**, **Program Initiatives**, and **Issues** (`RAV-<id>`), maintaining the 13-week strategic cadence for executive reporting while completely eliminating two-week sprint buckets at the execution layer.
-   - When an RLOM initiative is pulled into execution, its issues compile into Wave $W_0 \dots W_K$ in the implementation plan. `ytask` task states update automatically as each wave's PRs merge and verify.
+   - When an RLOM initiative is pulled into execution, its issues compile into Wave $W_0 \dots W_K$ in the implementation plan. Linear issue states update automatically as each wave's PRs merge and verify.
 2. **Downstream Integration (RDOM $\to$ RROM)**:
    - Every completed wave leaves `main` in a deterministic, deployable state.
    - Under ADR-0007 (*"Builds are the unit; releases are names"*), each wave merge to `main` triggers `.forgejo/workflows/build.yml` to publish an immutable `:b<N>` OCI image in `Harbor`. When the final wave of an initiative passes the Doom Verification Gate (**DP-7**, **DP-11**), RROM promotes that exact verified `:b<N>` digest to production without rebuilding a single byte.

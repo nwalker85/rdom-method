@@ -276,7 +276,7 @@ The Dependency DAG and Critical Chain connect strategic planning in **RLOM** to 
 
 1. **Upstream Integration (RLOM $\to$ RDOM)**:
    - An initiative in RLOM cannot be committed to a **Quarterly Engineering Contract** until its top-level Dependency DAG $G=(V,E)$ is compiled and its Critical Chain Floor $T_{\text{floor}}$ (**DP-4**) is measured against real runner and reviewer capacity.
-   - Issue `blocked_by` and `blocks` relations in `ytask` are synchronized directly from the ratified plan DAG so the work graph and the execution plan never diverge.
+   - Issue `blocked_by` and `blocks` relations in Linear are synchronized directly from the ratified plan DAG so the work graph and the execution plan never diverge.
 2. **Downstream Integration (RDOM $\to$ RROM)**:
    - The terminal Wave Convergence Buffer and Project Buffer feed directly into RROM's release gate.
    - Once the final Critical Chain node merges to `main` and passes live verification (**DP-7**, **DP-10**), `.forgejo/workflows/build.yml` compiles the immutable `:b<N>` OCI image in `Harbor`, and RROM promotes that exact digest across `norns-gitops` and Homebrew without rebuilding.

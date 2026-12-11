@@ -263,7 +263,7 @@ Poka-Yoke Interface Design and the Live System Rule lock the three books of the 
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
-│ UPSTREAM: Ravenhelm Operations Methodology for Demand & Intent (RLOM)  │
+│ UPSTREAM: Ravenhelm Linear Operating Methodology (RLOM)                │
 │ - Template & View Ergonomics: Lower the price of filing clean issues.  │
 │ - Definition of Ready (DoR): Names the live services & schemas touched │
 │   (e.g., Vidar + Mjolnir) so slices never orient on one repo blind.    │
