@@ -96,7 +96,7 @@ Compare what sits inside the plan document for a task in the **currently open wa
 
 | Specification Element | Open Wave ($W_k$ - Executing Now) | Future Wave ($W_{k+1 \dots K}$ - Locked Behind Gate) |
 |:---|:---|:---|
-| **Task ID & Linear Binding** | Required (`Task 0.1 / RAV-2201`). | Required (`Task 2.1 / RAV-2206`). |
+| **Task ID & `ytask` Binding** | Required (`Task 0.1 / RAV-2201`). | Required (`Task 2.1 / RAV-2206`). |
 | **Topological Edges** | Explicit `Consumes: (none)` / `Produces: crates/valkyrie-core/src/token.rs`. | Explicit `Consumes: Task 1.1 (valkyrie-signer), Task 1.2 (approle)` / `Produces: bifrost/src/mfaa.rs`. |
 | **Spatial Blast Radius ($\mathcal{B}(v)$)** | Exact file allowlist (`crates/valkyrie-core/**`). | Exact file allowlist (`services/bifrost/src/middleware/mfaa.rs`, `services/bifrost/tests/mfaa_test.rs`). |
 | **Falsifiable Acceptance Criteria** | Exact test command and expected live behavior. | Exact test command (`cargo test --test mfaa_test`) and exact boundary assertions that must hold. |
