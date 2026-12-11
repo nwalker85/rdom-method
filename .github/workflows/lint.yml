@@ -38,8 +38,8 @@ jobs:
       - name: Run compile.sh
         run: |
           mkdir -p build
-          ./scripts/compile.sh > build/rlom.md
-          test -s build/rlom.md
+          ./scripts/compile.sh > build/rdom.md
+          test -s build/rdom.md
 
   rubric-check:
     name: chapter rubric self-checks present
