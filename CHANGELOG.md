@@ -8,10 +8,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
-- Rewrote and expanded all 18 core chapters and Appendix A as Book II of *The Ravenhelm Operations Methodology* (*The Sovereign Engineering Trilogy: RLOM · RDOM · RROM*) grounded in real production receipts (64,107 total words).
+- Rewrote and expanded all 18 core chapters and Appendix A as Book II of *The Ravenhelm Operations Methodology* (*The Sovereign Engineering Trilogy: RLOM · RDOM · RROM*) grounded in real production receipts (64,114 total words).
 - Standardized operational terminology across all chapters: The Topological Work Hierarchy (Chapter 04), The Four Operational Contracts (Chapter 05), The Four-Dimensional Engineering Scorecard (Chapter 06), and Ceremonies of Truth: Quarterly Invariant Review, Monthly Architecture Review, and the Daily Fleet Sweep (Chapter 07).
 - Built publication-grade PDF editions in both light (`RDOM-v1.0.0.pdf`) and dark (`RDOM-v1.0.0-dark.pdf`) modes using Typst and Pandoc.
 - Added automated compilation script `scripts/build-pdf.py` conforming to Ravenhelm digest typography (Source Serif 4 + IBM Plex Mono).
+
+### Fixed
+
+- The license surface is consistent again: README and `CITATION.cff` now describe the RDOM Community License 1.0 that `LICENSE` actually grants, instead of claiming Apache-2.0.
+- `CODEOWNERS` names RDOM and its real paths instead of RLOM's.
+- Added the `docs/architecture/decisions/` ADR template that `AGENTS.md` and `docs/README.md` already referenced.
+- The CI compile check writes and tests `build/rdom.md`, not `build/rlom.md`.
+- README no longer inlines the twenty-four-principle table; the canon is linked from Chapter 3, and a start-here path was added.
 
 ## [v1.0.0-draft] - 2026-11-17
 

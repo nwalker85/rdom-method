@@ -61,7 +61,7 @@ Read in order on first pass. Cross-references between chapters use the canonical
 
 The 24 numbered principles (`DP-1`..`DP-24`) are the spine. Every chapter cites them. The canonical list with one-line rules lives in [`_shared/PRINCIPLES.md`](_shared/PRINCIPLES.md); the full chapter-3 expansion lives in [`chapters/03-numbered-principles.md`](chapters/03-numbered-principles.md).
 
-To propose a doctrine change, see [CONTRIBUTING.md](../CONTRIBUTING.md) and the ADR template at [`architecture/decisions/0000-template.md`](architecture/decisions/0000-template.md).
+To propose a doctrine change, see [CONTRIBUTING.md](../CONTRIBUTING.md) and start from the ADR template at [`architecture/decisions/0000-template.md`](architecture/decisions/0000-template.md). Adding, retiring, or renumbering a `DP-#` requires an accepted ADR.
 
 ## Authoring spec
 
