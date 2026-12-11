@@ -42,11 +42,11 @@ Wave 0 (no unmet deps) ──► [gate: verified green] ──► Wave 1 ──�
 
 ## Who This Is For
 
-Engineering leaders, staff engineers, and fleet supervisors running more than one implementer at a time — human or agent. It assumes you already ship software and have the scars to prove it. It does not assume unlimited headcount, a platform team, or a particular tracker.
+Engineering leaders, staff engineers, and fleet supervisors running more than one implementer at a time, human or agent. It assumes you already ship software and have the scars to prove it. It does not assume unlimited headcount, a platform team, or a particular tracker.
 
 ## The 24 Principles
 
-The canon is `DP-1` through `DP-24`, grouped into four pillars: planning, wave execution, verified delivery, and custody. The full text with rationales and estate receipts is [Chapter 3](docs/chapters/03-numbered-principles.md); the one-line scaffold is [`docs/_shared/PRINCIPLES.md`](docs/_shared/PRINCIPLES.md). Read those, not a table in the front door — a principle without its receipt is just a slogan.
+The canon is `DP-1` through `DP-24`, grouped into four pillars: planning, wave execution, verified delivery, and custody. The full text with rationales and estate receipts is [Chapter 3](docs/chapters/03-numbered-principles.md); the one-line scaffold is [`docs/_shared/PRINCIPLES.md`](docs/_shared/PRINCIPLES.md). Read those, not a table in the front door; a principle without its receipt is just a slogan.
 
 ## Chapters
 
