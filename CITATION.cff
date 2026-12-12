@@ -5,8 +5,8 @@ authors:
     given-names: "Nathan"
     orcid: "https://orcid.org/0009-0003-8822-1021"
 title: "Ravenhelm Development Operations Methodology (RDOM): Book II of the Ravenhelm Operations Methodology"
-version: 1.0.0
-date-released: 2026-11-17
+version: "1.0.1"
+date-released: 2026-12-11
 url: "https://github.com/nwalker85/rdom-method"
 repository-code: "https://github.com/nwalker85/rdom-method"
 keywords:
@@ -20,4 +20,4 @@ keywords:
   - "topological waves"
   - "RDOM"
   - "Ravenhelm"
-license: "LicenseRef-RDOM-Community-1.0"
+license: "Apache-2.0"

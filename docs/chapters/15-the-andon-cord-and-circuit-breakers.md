@@ -1,4 +1,4 @@
-<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed material. -->
+<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). See NOTICE and TRADEMARK.md. -->
 <!-- All rights reserved except as granted in LICENSE. Inquiries: nate@ravenhelm.co -->
 
 ## Chapter 15 - The Andon Cord Protocol & Upstream-Jump Circuit Breakers
@@ -164,7 +164,7 @@ set -euo pipefail
 QUERY="${1:?Usage: rdom-absence-sweep.sh <pattern> [repo_bare_root]}"
 REPO_ROOT="${2:-$(pwd)}"
 
-echo "==> [Tier 1] Sweeping live Doom slice momentum & dirty worktrees..."
+echo "==> [Tier 1] Sweeping live the agent runner slice momentum & dirty worktrees..."
 doom momentum --quiet || true
 
 for wt in $(git -C "${REPO_ROOT}" worktree list --porcelain | awk '/^worktree /{print $2}'); do
@@ -216,25 +216,25 @@ An Andon stop is mandatory the instant any of six conditions appear:
 3. **Blast Radius Collision**: Fixing the issue requires editing a file outside the worker's declared spatial blast radius $\mathcal{B}(v)$ (**DP-3**).
 4. **Harness or Environment Starvation**: Required workspace packages (`PYTHONPATH`), container sockets, or `OpenBao` leases are unreachable.
 5. **Contradictory Specification**: Two ADRs or interface specs demand incompatible behavior.
-6. **Uncommitted State Conflict**: A worktree contains dirty lines from a previous task (`RAV-1541`).
+6. **Uncommitted State Conflict**: A worktree contains dirty lines from a previous task.
 
 ##### Step 2: Pull the Cord (Structured Escalation)
 
-The worker immediately stops typing implementation code, marks its tracked issue `Blocked`, and raises a high-priority court card to `Doomcourt`:
+The worker immediately stops typing implementation code, marks its tracked issue `Blocked`, and raises a high-priority court card to `the fleet court`:
 
 ```yaml
 andon_event:
   timestamp: "2026-09-07T16:40:12Z"
   slice_id: "owl-stream-consumer"
-  active_issue: "RAV-1812"
+  active_issue: "the work item"
   active_wave: 2
-  blocked_by_issue: "RAV-1804"
+  blocked_by_issue: "the work item"
   upstream_wave: 1
   upstream_component: "firmware/owl/main/camera_pipeline.c"
   failure_taxonomy: "upstream_sensor_overflow"
   observed_behavior: "cam_hal EV-VSYNC-OVF under software H.264 @ 32KB stack"
   required_upstream_fix: "Land uncommitted PIXFORMAT_JPEG + FRAMESIZE_SVGA hardware encoder diff from parked owl slice"
-  worktree_path: "/Users/nate/src/hrafngud.ravenmask.net/nate/owl/feat-rav-1812"
+  worktree_path: "/Users/nate/src/build.ravenhelm.dev/nate/owl/feat-rav-1812"
 ```
 
 ##### Step 3: Immediate Slice Quarantine (Crash-Safe WIP Checkpoint - DP-22)
@@ -243,13 +243,13 @@ Before the worker slice pauses its turn, it checkpoints its exact working tree t
 
 ```bash
 git add -A
-git commit -m "WIP: andon checkpoint [RAV-1812] blocked by upstream RAV-1804 camera_pipeline"
+git commit -m "WIP: andon checkpoint [the work item] blocked by upstream the work item camera_pipeline"
 git push origin HEAD:wip/rav-1812-andon-quarantine
 ```
 
 ##### Step 4: Root-Cause Repair at Origin (Never Jump Upstream - DP-5)
 
-The supervisor routes the repair to the **upstream originating slice** (`RAV-1804`), never the blocked downstream worker:
+The supervisor routes the repair to the **upstream originating slice**, never the blocked downstream worker:
 - The upstream slice writes a failing test reproducing the defect (**DP-8 Red**), implements the fix inside its rightful blast radius $\mathcal{B}(u)$, verifies it against live hardware or containers (**DP-10 Green**), and merges through the PR gate (**DP-23**).
 
 ##### Step 5: Clean Rebase & Line Restart
@@ -260,7 +260,7 @@ Once the upstream fix lands on `origin/main` and clears its wave gate (**DP-7**)
 
 | Boundary Dimension | Legitimate External Boundary Stub (Permitted) | Illicit Internal Speculative Mock (Strictly Banned) |
 |:---|:---|:---|
-| **Target System** | Third-party external SaaS/carrier APIs outside the estate (e.g., Twilio CNAM Lookup, Stripe, Cloudflare API) during fast unit runs. | Any internal Ravenhelm service, crate, database schema, NATS stream, or MCP tool (`Bifrost`, `Freyr`, `Mjolnir`, `Vidar`, `Heimdall`). |
+| **Target System** | Third-party external SaaS/carrier APIs outside the estate (e.g., Twilio CNAM Lookup, Stripe, Cloudflare API) during fast unit runs. | Any internal Ravenhelm service, crate, database schema, NATS stream, or MCP tool (`mcp-gateway`, `api-service`, `build-tool`, `indexer`, `observability-stack`). |
 | **Lifecycle State** | Production-stable external specification verified nightly against live sandbox credentials. | Unfinished, broken, or in-flight upstream tasks from Wave $< k$ of the current delivery DAG. |
 | **Failure Action** | External outage triggers circuit-breaker telemetry. | Upstream defect triggers immediate **Andon Halt (DP-12)** and **Upstream-Jump Circuit Breaker (DP-5)**. |
 
@@ -276,7 +276,7 @@ Once the upstream fix lands on `origin/main` and clears its wave gate (**DP-7**)
 
 #### 2. Misreading `sessions=0` as Unused (`2026-10-08`)
 
-- **The Pathology**: Looking at a tmux or `Doomcourt` summary metric showing `sessions=0` (zero attached terminal clients) and closing two live windows that were actively holding running worker panes and context.
+- **The Pathology**: Looking at a tmux or `the fleet court` summary metric showing `sessions=0` (zero attached terminal clients) and closing two live windows that were actively holding running worker panes and context.
 - **The Destruction**: Active agent slices are killed mid-flight, severing running processes and stranding dirty worktree state.
 - **The RDOM Remedy**: Check attached windows, live pane PIDs, and worktree dirtiness before tearing down any workspace container.
 
@@ -320,7 +320,7 @@ The Andon Cord and Upstream-Jump Circuit Breakers wire directly into the upstrea
    │           Harbor Digest Pinning & GitOps Deployments        │
    │                                                             │
    │    [Harbor `:b<N>` Promotion] ──► [FROZEN BY ACTIVE ANDON]  │
-   │    [Argo CD `norns-gitops`]   ──► [HELD AT LAST VERIFIED]   │
+   │    [Argo CD `platform-gitops`]   ──► [HELD AT LAST VERIFIED]   │
    └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -330,14 +330,14 @@ In RLOM and RDOM (Chapter 7), pulling the Andon cord emits a court decision card
 
 #### Downstream Connection to RROM: Holding the Release Rail
 
-When an Andon cord is pulled on a wave in RDOM, downstream RROM promotion is frozen for the affected service: `norns-gitops` holds K3s pods at their current verified Harbor `:b<N>` digest, and the `nate/tools` Homebrew tap remains pinned to the prior verified commit until the upstream repair clears all five phases of the Wave Boundary Gate.
+When an Andon cord is pulled on a wave in RDOM, downstream RROM promotion is frozen for the affected service: `platform-gitops` holds K3s pods at their current verified Harbor `:b<N>` digest, and the `homebrew-tap` Homebrew tap remains pinned to the prior verified commit until the upstream repair clears all five phases of the Wave Boundary Gate.
 
 ---
 
 > **Augmentation Surface - AI Agent & Human Roles**
 >
 > **Where an agent layer transforms this practice**:
-> - **Automated Pre-Park Momentum Sweeps**: Before `Doomcourt` parks or recycles any worker slice, it automatically runs `doom momentum`, checks `git status --porcelain`, and commits any dirty lines to a `wip/<issue>-<slug>` branch (**DP-22**) so uncommitted fixes like the `owl` hardware JPEG encoder are never buried.
+> - **Automated Pre-Park Momentum Sweeps**: Before `the fleet court` parks or recycles any worker slice, it automatically runs `doom momentum`, checks `git status --porcelain`, and commits any dirty lines to a `wip/<issue>-<slug>` branch (**DP-22**) so uncommitted fixes like the `owl` hardware JPEG encoder are never buried.
 > - **Four-Tier Absence Search**: Research agents querying whether a capability or fix exists automatically sweep dirty worktrees, `~/.claude/projects/-Users-nate/*.jsonl` transcripts, `.bare` reflogs, and remote refs before reporting findings.
 > - **Instant Blast-Radius Circuit Breaking**: If a `Bounded Implementer` attempts to touch a file outside its declared $\mathcal{B}(v)$ or import an internal mock library across a wave boundary, the harness trips **DP-5** immediately.
 >

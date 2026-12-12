@@ -1,9 +1,9 @@
-<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed material. -->
+<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). See NOTICE and TRADEMARK.md. -->
 <!-- All rights reserved except as granted in LICENSE. Inquiries: nate@ravenhelm.co -->
 
 ## Appendix A - Presales, Solution Architecture & DemoOps Integration
 
-Look at the browser window on the projector screen: the **Doomstadt** visualization and `thework` operational cockpit are rendering a full board of green status badges, active worker lanes, and smooth telemetry curves. A naive observer looking at the UI would certify the environment healthy and walk straight into an executive customer demonstration.
+Look at the browser window on the projector screen: the **demo-app** visualization and `cockpit` operational cockpit are rendering a full board of green status badges, active worker lanes, and smooth telemetry curves. A naive observer looking at the UI would certify the environment healthy and walk straight into an executive customer demonstration.
 
 Now run `lsof -nP -iTCP -sTCP:LISTEN | grep theworkd` in the terminal underneath that browser. Nothing comes back. The backend daemon (`theworkd`) is completely dead.
 
@@ -11,7 +11,7 @@ Why was the cockpit glowing green while the engine underneath it was cold? Becau
 
 In enterprise Solutions Architecture and Presales Engineering - such as leading AI and communications automation architecture across high-volume voice, SMS, and clinical/financial intake pipelines (`intelepeer-role.md`) - **a broken demo environment is a production outage in front of the buyer.** When you sit across from a healthcare CIO or financial services VP evaluating an enterprise automation contract, two failure modes kill deals on the spot:
 1. **The Shared Staging Collision**: Running a live executive showcase against a mutable internal staging cluster where a developer merges a breaking schema migration ten minutes before the call, or where residual tenant records from Tuesday's hospital prospect bleed onto Thursday's competing healthcare prospect's screen.
-2. **The Silent Mock Fallback (The Doomstadt / `theworkd` Trap)**: Building a demo UI that silently falls back to static JSON fixtures when a backend daemon, ASR/TTS voice gateway, or MCP tool router is unreachable, hiding the broken pipe until the buyer asks an unscripted question live on the call.
+2. **The Silent Mock Fallback (The demo-app / `theworkd` Trap)**: Building a demo UI that silently falls back to static JSON fixtures when a backend daemon, ASR/TTS voice gateway, or MCP tool router is unreachable, hiding the broken pipe until the buyer asks an unscripted question live on the call.
 
 The Ravenhelm Development Operations Methodology (RDOM) eliminates both failure modes through **DemoOps**: applying the exact same engineering physics to presales reference architectures and live customer demonstrations as we apply to production clusters. By anchoring every customer showcase in **The Live System Rule** (**DP-10**), **The Witnessed Showcase Receipt** (**DP-11**), **Poka-Yoke Environment Hygiene** (**DP-18**), and **Immutable Harbor `:b<N>` Digests** (ADR-0007), RDOM guarantees that every demo runs against hermetic, daemon-verified silicon.
 
@@ -21,7 +21,7 @@ The Ravenhelm Development Operations Methodology (RDOM) eliminates both failure 
 
 Before formalizing DemoOps, presales prototypes and operational dashboards suffered from two recurring v1 antipatterns:
 
-1. **Corpse 1: The Silent Mock Fallback in Loop UIs (`Doomstadt` & `thework` Cockpit)**: To let frontend slices iterate visually before backend endpoints were finished, UI data hooks were written with `try { return await fetchDaemon() } catch { return MOCK_STATE }`. That convenience turned into an operational trap: when `theworkd` crashed or failed to start, the UI rendered plausible-looking mock data with zero visual warning. Operators and verification agents inspecting the web page reported the app "up and rendering" while the daemon was dead. We outlawed silent mock fallbacks across every operational and demo surface: **if the backend daemon (`theworkd`, `Bifrost`, `Freyr`) is unreachable, the UI must render a loud, unmistakable `DAEMON DISCONNECTED` banner, and pre-flight verification must probe the daemon socket directly (`curl /healthz` + `lsof`), never the browser DOM alone.**
+1. **Corpse 1: The Silent Mock Fallback in Loop UIs (`demo-app` & `cockpit` Cockpit)**: To let frontend slices iterate visually before backend endpoints were finished, UI data hooks were written with `try { return await fetchDaemon() } catch { return MOCK_STATE }`. That convenience turned into an operational trap: when `theworkd` crashed or failed to start, the UI rendered plausible-looking mock data with zero visual warning. Operators and verification agents inspecting the web page reported the app "up and rendering" while the daemon was dead. We outlawed silent mock fallbacks across every operational and demo surface: **if the backend daemon (`theworkd`, `mcp-gateway`, `api-service`) is unreachable, the UI must render a loud, unmistakable `DAEMON DISCONNECTED` banner, and pre-flight verification must probe the daemon socket directly (`curl /healthz` + `lsof`), never the browser DOM alone.**
 2. **Corpse 2: Bespoke "Cowboy Sales Branches" on Unpinned `:latest` Tags**: Solutions engineers tailoring a voice/comms flow for a prospect would clone a repo onto a laptop, hack custom prompt routing or webhook payloads directly into a dirty working tree, and run `docker compose up` against `:latest` container tags. Half an hour before the customer call, `docker compose pull` would grab an unverified `:latest` image that changed an environment variable name, crashing the container loop on the tarmac.
 
 ---
@@ -57,7 +57,7 @@ In most organizations, presales solutions architects and core platform engineers
 
 #### The Three Laws of Sovereign DemoOps
 
-1. **Probe the Daemon, Never the Glass (DP-10)**: A UI rendering pixels in a browser is not proof that the backend is alive (`Doomstadt` / `theworkd`). Pre-flight certification must verify the underlying daemon PID, TCP socket listener, database schema parity, and end-to-end state mutation before any human joins the call. Silent mock fallbacks in production or demo builds are forbidden.
+1. **Probe the Daemon, Never the Glass (DP-10)**: A UI rendering pixels in a browser is not proof that the backend is alive (`demo-app` / `theworkd`). Pre-flight certification must verify the underlying daemon PID, TCP socket listener, database schema parity, and end-to-end state mutation before any human joins the call. Silent mock fallbacks in production or demo builds are forbidden.
 2. **Immutable Digest Parity (ADR-0007)**: Demo sandboxes never run unpinned `:latest` containers or unmerged laptop hacks. They pull exact, cryptographically verified Harbor OCI build digests (`:b<N>`) and compose official SDK surfaces via **Project Factory Composition Profiles** (**DP-16**).
 3. **Hermetic Per-Prospect Isolation (DP-18, DP-19, DP-24)**: Every prospect engagement provisions its own isolated `.bare` sibling worktree and ephemeral container volume seeded with vertical-specific synthetic data (healthcare patient scheduling, retail order routing, financial authentication), and tears down completely when the engagement closes.
 
@@ -130,7 +130,7 @@ Provision the prospect's sandbox inside a dedicated sibling worktree pinned to a
 
 ```bash
 # Provision isolated .bare sibling worktree for the prospect engagement
-cd ~/src/hrafngud.ravenmask.net/nate/freyr
+cd ~/src/platform/api-service
 git --git-dir=.bare fetch origin
 git worktree add -b demo/regional-health-poc ./demo-regional-health v4.3.0
 cd ./demo-regional-health
@@ -140,7 +140,7 @@ Seed the database container with deterministic, sanitized vertical fixtures (`se
 
 #### Phase 3: Daemon-First Pre-Flight Certification (Closing the `theworkd` Trap)
 
-Thirty minutes before the scheduled call, run `demo-preflight-check.sh`. Notice how this script obeys the **Doomstadt / `theworkd` Lesson**: it never trusts a HTTP 200 on static frontend HTML; it probes the backend daemon socket, verifies `MOCK_FALLBACK` is disabled, and executes a real database write/read roundtrip:
+Thirty minutes before the scheduled call, run `demo-preflight-check.sh`. Notice how this script obeys the **demo-app / `theworkd` Lesson**: it never trusts a HTTP 200 on static frontend HTML; it probes the backend daemon socket, verifies `MOCK_FALLBACK` is disabled, and executes a real database write/read roundtrip:
 
 ```bash
 #!/usr/bin/env bash
@@ -200,7 +200,7 @@ When the PoC concludes:
 
 | Anti-Pattern | The Mechanical Failure | The RDOM DemoOps Remedy |
 |:---|:---|:---|
-| **1. Loop UI Silent Mock Fallback** (`Doomstadt` / `theworkd`) | UI catches daemon connection errors and renders hardcoded mock data; looks green until clicked live. | Ban silent mock fallbacks in UI code; probe the backend daemon socket (`lsof` + `/healthz` + mutation receipt) in pre-flight (**DP-10**). |
+| **1. Loop UI Silent Mock Fallback** (`demo-app` / `theworkd`) | UI catches daemon connection errors and renders hardcoded mock data; looks green until clicked live. | Ban silent mock fallbacks in UI code; probe the backend daemon socket (`lsof` + `/healthz` + mutation receipt) in pre-flight (**DP-10**). |
 | **2. The Shared Staging Demo Crash** | Running an executive demo on mutable internal staging while engineers push breaking schema migrations. | Provision a dedicated `.bare` sibling worktree and isolated container stack pinned to an immutable Harbor `:b<N>` digest (**ADR-0007**). |
 | **3. Ambient Cross-Prospect Tenant Bleed** | Reusing a persistent demo database across multiple calls, leaking Prospect A's name or data to Prospect B. | Seed sanitized vertical fixtures into an ephemeral volume per prospect and wipe with `docker compose down -v` on teardown (**DP-18**, **DP-24**). |
 | **4. The Stranded Cowboy Sales Branch** | Hacking 800 lines of unmerged custom demo code onto a local laptop clone with no path back to `main`. | Compose official SDKs in a tracked `.bare` worktree and hoist multi-tenant capabilities via the **Hoist-vs-Defer Test** (**DP-13**, **DP-14**). |
@@ -233,7 +233,7 @@ When the PoC concludes:
 │ DOWNSTREAM: Ravenhelm Release Operations Methodology (RROM)            │
 │ Build Once, Deploy Anywhere (Production & Demo Parity - ADR-0007)      │
 │  - Demo sandboxes pull the exact Harbor `:b<N>` digests running on     │
-│    Norns K3s (`norns-gitops`), zero `:latest` drift.                   │
+│    prod-cluster K3s (`platform-gitops`), zero `:latest` drift.                   │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -243,7 +243,7 @@ When the PoC concludes:
 >
 > **Where an agent layer transforms this practice**:
 > - **Automated Sandbox Spin-Up & Daemon Pre-Flight**: Before a scheduled technical showcase, a DemoOps worker slice provisions the `.bare` sibling worktree, pulls the pinned Harbor `:b<N>` containers, seeds the vertical synthetic fixture, and executes the 5-step daemon-first pre-flight probe (verifying `lsof`, `/healthz`, zero mock fallback, and a live UUID mutation receipt).
-> - **RFQ-to-DAG Feasibility Mapping**: Research agents parse incoming technical RFPs against the EAT substrate (`eat find`, `eat connections`), mapping which requirements are already satisfied by live capabilities in production and which require new candidate nodes in the delivery DAG.
+> - **RFQ-to-DAG Feasibility Mapping**: Research agents parse incoming technical RFPs against the the knowledge substrate substrate (`eat find`, `eat connections`), mapping which requirements are already satisfied by live capabilities in production and which require new candidate nodes in the delivery DAG.
 > - **Custody-Proved Teardown**: After the call, the closer archives telemetry logs to the RLOM deal record, wipes ephemeral container volumes, and prunes the worktree under **DP-24**.
 >
 > **What the human architect keeps**:

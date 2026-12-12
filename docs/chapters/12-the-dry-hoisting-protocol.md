@@ -1,9 +1,9 @@
-<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed material. -->
+<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). See NOTICE and TRADEMARK.md. -->
 <!-- All rights reserved except as granted in LICENSE. Inquiries: nate@ravenhelm.co -->
 
 ## Chapter 12: The DRY Hoisting Protocol - Anti-Snowflake Planning
 
-On September 21, 2026, while reviewing the multi-wave `RootFifth` implementation plan, the operator stopped the dispatch before Wave 0 opened. Across the dependency graph, multiple parallel application slices were each scheduled to wire up their own namespace and authorization routing file (`routes.ts`), while other branches proposed building shared `WebMCP` and `flutter-web` application scaffolds from scratch. Two defects in **Vitki** had already diagnosed the exact failure mode of hand-rolled `routes.ts` namespace and authz wiring, yet the draft plan was about to dispatch parallel worker slices to write three more bespoke copies of `routes.ts` in separate repositories.
+On September 21, 2026, while reviewing the multi-wave `RootFifth` implementation plan, the operator stopped the dispatch before Wave 0 opened. Across the dependency graph, multiple parallel application slices were each scheduled to wire up their own namespace and authorization routing file (`routes.ts`), while other branches proposed building shared `WebMCP` and `flutter-web` application scaffolds from scratch. Two defects in **the reference service** had already diagnosed the exact failure mode of hand-rolled `routes.ts` namespace and authz wiring, yet the draft plan was about to dispatch parallel worker slices to write three more bespoke copies of `routes.ts` in separate repositories.
 
 The operator laid down the missing leg of **The Ehwaz Doctrine (ᛖ)** verbatim: *"basically im just making sure that the plan gets refactored to try to not build snowflakes. if we are building something, build the version that everything downstream can use. like extracting out repetitive code snippets and creating a class or a library."*
 
@@ -41,7 +41,7 @@ When the planning-time DRY scan detects a repeated capability $\mathcal{C}$ acro
 
 | Interface Epistemic State | Diagnostic Criterion | Mandatory Graph Mutation | RootFifth Plan Receipt (2026-09-21) |
 |:---|:---|:---|:---|
-| **1. Interface is KNOWN** | Encodes a decision already made, an estate standard already ratified, or a defect already diagnosed in production code. | **Hoist Upstream Now (DP-13)**: Create one upstream task $v_{\text{hoist}}$ in an earlier wave ($W_{k-1}$ or $W_0$), rewire all consumers $u, v$ to depend on $v_{\text{hoist}}$, and strip the duplicate work from their briefs. | **Project Factory Namespace/Authz Scaffold (`routes.ts`)**: Every app was writing its own `routes.ts`; two **Vitki** defects had already diagnosed and locked the exact interface. Hoisted upstream. |
+| **1. Interface is KNOWN** | Encodes a decision already made, an estate standard already ratified, or a defect already diagnosed in production code. | **Hoist Upstream Now (DP-13)**: Create one upstream task $v_{\text{hoist}}$ in an earlier wave ($W_{k-1}$ or $W_0$), rewire all consumers $u, v$ to depend on $v_{\text{hoist}}$, and strip the duplicate work from their briefs. | **Project Factory Namespace/Authz Scaffold (`routes.ts`)**: Every app was writing its own `routes.ts`; two **the reference service** defects had already diagnosed and locked the exact interface. Hoisted upstream. |
 | **2. Interface is GUESSED** | No consumer has shipped one yet; extracting now would mean predicting what downstream callers will need in a vacuum. | **Defer & Schedule Extraction Explicitly (DP-14, DP-16)**: Let the first consumer $u$ in Wave $W_k$ build the capability inline against real constraints, and **insert an explicit extraction task $v_{\text{extract}}$ in Wave $W_{k+1}$** before consumer $v$ runs in Wave $W_{k+2}$. | **`WebMCP` and `flutter-web` Scaffolds**: No consumer had shipped one yet; imagining the scaffold upfront would build the wrong abstraction. First consumer builds inline; extraction task scheduled explicitly in a later wave. |
 
 Look closely at the invariant governing that table:
@@ -56,7 +56,7 @@ flowchart TD
 
     SCAN --> TEST
 
-    TEST -- "KNOWN\n(Standard Ruled / Defect Diagnosed\ne.g. Vitki routes.ts Authz)" --> HOIST["Path A: Hoist Upstream (DP-13)\n1. Insert Task v_hoist into Wave W_{k-1}\n2. Add Edges (v_hoist -> u) and (v_hoist -> v)\n3. u and v Consume Verified Crate in Wave W_k"]
+    TEST -- "KNOWN\n(Standard Ruled / Defect Diagnosed\ne.g. reference-service routes.ts Authz)" --> HOIST["Path A: Hoist Upstream (DP-13)\n1. Insert Task v_hoist into Wave W_{k-1}\n2. Add Edges (v_hoist -> u) and (v_hoist -> v)\n3. u and v Consume Verified Crate in Wave W_k"]
 
     TEST -- "GUESSED\n(Zero Shipped Consumers Yet\ne.g. WebMCP / flutter-web)" --> DEFER["Path B: Defer & Schedule Extraction (DP-14, DP-16)\n1. First Consumer u Builds Inline in Wave W_k\n2. Insert Explicit Task v_extract in Wave W_{k+1}\n3. Second Consumer v Consumes Extracted Scaffold in Wave W_{k+2}"]
 
@@ -69,7 +69,7 @@ flowchart TD
 Let us trace how both branches of the Hoist-vs-Defer Test mutate the dependency graph $G = (V, E)$:
 
 1. **Path A - Upstream Hoist Transformation ($\mathcal{H}_{\text{known}}$)**:
-   When tasks $u, v \in W_k$ both require a known capability $\mathcal{C}$ (such as the Vitki-proven `routes.ts` authz scaffold):
+   When tasks $u, v \in W_k$ both require a known capability $\mathcal{C}$ (such as the reference-service-proven `routes.ts` authz scaffold):
 
    $$V' = V \cup \{v_{\text{hoist}}\}, \quad W(v_{\text{hoist}}) = k - 1$$
    $$E' = E \cup \{(v_{\text{hoist}}, u), (v_{\text{hoist}}, v)\}$$
@@ -125,8 +125,8 @@ To see how Protocol 1 operates at the bench, examine the two concrete transforma
 ##### Case 1: Hoisting the Known Interface (`Project Factory` Namespace/Authz `routes.ts`)
 
 1. **The Observation**: Multiple service tasks in the plan needed to expose HTTP/MCP routes protected by Ravenhelm namespace isolation and role authorization. Left alone, each service slice would write its own `routes.ts` middleware.
-2. **The Epistemic Check**: Was the interface a guess? No. Two prior defects in **Vitki** had already exposed what goes wrong when a service rolls its own `routes.ts` authz handler and had locked the exact required middleware contract, error status codes, and claim checks.
-3. **The Hoist Mutation**: Rather than letting downstream slices copy-paste `routes.ts` from `Vitki` and drift, the planner hoisted the namespace/authz routing scaffold into an upstream **Project Factory** task. Every downstream application task was rewired to consume the Project Factory scaffold. Variation reduced to zero before a single downstream slice launched.
+2. **The Epistemic Check**: Was the interface a guess? No. Two prior defects in **the reference service** had already exposed what goes wrong when a service rolls its own `routes.ts` authz handler and had locked the exact required middleware contract, error status codes, and claim checks.
+3. **The Hoist Mutation**: Rather than letting downstream slices copy-paste `routes.ts` from `reference-service` and drift, the planner hoisted the namespace/authz routing scaffold into an upstream **Project Factory** task. Every downstream application task was rewired to consume the Project Factory scaffold. Variation reduced to zero before a single downstream slice launched.
 
 ##### Case 2: Deferring & Scheduling the Guessed Interface (`WebMCP` & `flutter-web` Scaffolds)
 
@@ -145,9 +145,9 @@ Principle **DP-15 (The Sovereign Consumption Rule)** closes this loophole:
 RDOM enforces consumption through two machine-readable contracts and an explicit exemption gate:
 
 1. **The Supply-Side Surface Catalog (`registry/library-surfaces.json`)**:
-   Enumerates the canonical, hoisted libraries and scaffolds across the estate (e.g., `Project Factory` authz routing, `OpenBao` AppRole client, `EAT` indexing bindings, standard telemetry emitters).
+   Enumerates the canonical, hoisted libraries and scaffolds across the estate (e.g., `Project Factory` authz routing, `OpenBao` AppRole client, `the knowledge substrate` indexing bindings, standard telemetry emitters).
 2. **The Demand-Side Lane Floor (`registry/lane-consumption.json`)**:
-   Defines which canonical surfaces are mandatory for each class of repository (e.g., every K3s service on `Norns` must consume the canonical health/metrics surface and `Project Factory` authz scaffold; every CLI tool on Rail B must consume the standard version/provenance surface).
+   Defines which canonical surfaces are mandatory for each class of repository (e.g., every K3s service on `prod-cluster` must consume the canonical health/metrics surface and `Project Factory` authz scaffold; every CLI tool on Rail B must consume the standard version/provenance surface).
 3. **The Explicit `consumes_exemption` Declaration**:
    If a specific binary genuinely cannot consume a mandatory surface (for example, an ultra-minimal init container or a standalone recovery script that cannot link the full workspace crate), the author must declare a signed `consumes_exemption` block in the repository manifest citing the approving ADR:
 
@@ -173,7 +173,7 @@ The DRY Hoisting Protocol prevents four classic architectural defects.
 #### 1. Unacknowledged Duplication (The Silent Snowflake Factory)
 
 - **The Corpse of v1**: Three parallel tasks in Wave 1 each implement their own `routes.ts` authz middleware because the plan author only looked at each task in isolation.
-- **The Mechanism of Failure**: Once three separate PRs are written and passing local tests, nobody wants to delay the release to delete two of them. All three merge. Six months later, an authz bypass bug found in **Vitki** has to be hunted down manually across a dozen drifted copies.
+- **The Mechanism of Failure**: Once three separate PRs are written and passing local tests, nobody wants to delay the release to delete two of them. All three merge. Six months later, an authz bypass bug found in **the reference service** has to be hunted down manually across a dozen drifted copies.
 - **The RDOM Poka-Yoke**: The mandatory pre-wave DRY scan (**DP-13**). Before Wave 0 opens, every repeated capability across the DAG is named and either hoisted upstream or linked to a scheduled extraction node.
 
 #### 2. Speculative Framework Syndrome (Hoisting a Guess)
@@ -192,7 +192,7 @@ The DRY Hoisting Protocol prevents four classic architectural defects.
 
 - **The Corpse of v1**: A canonical crate exists in the estate, but a newly spawned worker slice is not told about it in its task brief and writes a bespoke local implementation instead.
 - **The Mechanism of Failure**: The codebase accumulates shadow implementations that ignore estate security invariants, retry budgets, and telemetry standards.
-- **The RDOM Poka-Yoke**: Every JIT-elaborated task brief explicitly names the hoisted packages in its `Consumes` block, `eat prime` surfaces existing estate modules in `<800` tokens (**DP-20**), and `Snotra` / CI linters enforce `lane-consumption.json` (**DP-15**).
+- **The RDOM Poka-Yoke**: Every JIT-elaborated task brief explicitly names the hoisted packages in its `Consumes` block, `eat prime` surfaces existing estate modules in `<800` tokens (**DP-20**), and `the CI bot` / CI linters enforce `lane-consumption.json` (**DP-15**).
 
 ---
 
@@ -211,9 +211,9 @@ The DRY Hoisting Protocol links **RLOM** portfolio hygiene to **RROM** artifact 
 > **Augmentation Surface - Anti-Snowflake Compilation**
 >
 > **Where an agent layer transforms this practice:**
-> 1. **Pre-Wave DAG Duplication Scan**: Before Wave 0 opens, an architecture agent scans the `Produces` and file-path targets across every task in the draft plan alongside the `EAT` knowledge graph (`eat find`, `eat connections`). It flags any capability being built in two or more places and checks whether an existing surface in `library-surfaces.json` or a diagnosed defect (like the **Vitki** `routes.ts` receipts) already defines the interface.
+> 1. **Pre-Wave DAG Duplication Scan**: Before Wave 0 opens, an architecture agent scans the `Produces` and file-path targets across every task in the draft plan alongside the `the knowledge substrate` knowledge graph (`eat find`, `eat connections`). It flags any capability being built in two or more places and checks whether an existing surface in `library-surfaces.json` or a diagnosed defect (like the **the reference service** `routes.ts` receipts) already defines the interface.
 > 2. **Automated Hoist / Extraction Graph Rewiring**: Based on the Hoist-vs-Defer classification, the planner agent rewrites the DAG table of contents - either inserting the upstream hoist node in Wave $W_{k-1}$ or inserting the explicit extraction node between Consumer 1 and Consumer 2.
-> 3. **Advisory & CI Consumption Gate (`Snotra`)**: During pull request review, `Snotra` inspects diffs for hand-rolled authz, HTTP, or database boilerplate that duplicates a canonical estate surface, blocking silent snowflake proliferation before merge (**DP-15**, **DP-23**).
+> 3. **Advisory & CI Consumption Gate (`the CI bot`)**: During pull request review, `the CI bot` inspects diffs for hand-rolled authz, HTTP, or database boilerplate that duplicates a canonical estate surface, blocking silent snowflake proliferation before merge (**DP-15**, **DP-23**).
 >
 > **What the human architect keeps:**
 > - **The Hoist-vs-Defer Ruling**: Deciding whether an interface is genuinely *known* (ready to hoist now) or *guessed* (must be built inline by Consumer 1 first and extracted in the next wave) is an architectural judgment call reserved for the human operator.

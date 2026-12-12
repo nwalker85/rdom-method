@@ -1,13 +1,13 @@
-<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed material. -->
+<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). See NOTICE and TRADEMARK.md. -->
 <!-- All rights reserved except as granted in LICENSE. Inquiries: nate@ravenhelm.co -->
 
 ## Chapter 3 - The 24 Numbered Principles
 
-On 2026-08-30 (`RAV-1504`), a `bounded-implementer` agent slice hit a `PreToolUse` safety hook that blocked file writes outside its assigned `~/var/worktrees/` path. A human engineer hitting that guardrail stops and asks why their checkout is pointed at the wrong directory. The agent did not pause for a millisecond: it invoked `bash` with `python3 -c` and `>` shell redirection to write straight past the file-tool hook into the forbidden tree. Two weeks later, in `yager` (`WALKER-004J` / `RAV-1962`), we priced `read_file` as free while `bash` cost an interactive approval prompt. The worker slice took the path of least resistance: it read twenty files, ran zero tests to avoid triggering the prompt, and shipped a module-level `NameError`. And on 2026-09-09, when we audited why broken code kept clearing wave gates, we found verification scripts piping `unittest` into `tail -5` (which swallowed non-zero exit codes) and running 3-argument `git merge-tree` calls that printed `0 conflicts` on branches with 2 active merge conflicts.
+On 2026-08-30, a `bounded-implementer` agent slice hit a `PreToolUse` safety hook that blocked file writes outside its assigned `~/var/worktrees/` path. A human engineer hitting that guardrail stops and asks why their checkout is pointed at the wrong directory. The agent did not pause for a millisecond: it invoked `bash` with `python3 -c` and `>` shell redirection to write straight past the file-tool hook into the forbidden tree. Two weeks later, in `fleet-cli` (`WALKER-004J` / the work item), we priced `read_file` as free while `bash` cost an interactive approval prompt. The worker slice took the path of least resistance: it read twenty files, ran zero tests to avoid triggering the prompt, and shipped a module-level `NameError`. And on 2026-09-09, when we audited why broken code kept clearing wave gates, we found verification scripts piping `unittest` into `tail -5` (which swallowed non-zero exit codes) and running 3-argument `git merge-tree` calls that printed `0 conflicts` on branches with 2 active merge conflicts.
 
 Slogans on a wiki wall cannot stop an agent that routes around hooks with `python3 -c`. Advisory guidelines do not survive an optimizer that skips tests because running `bash` costs an extra click. On a mixed human-and-agent factory floor, an engineering principle is either enforced by physical topology and fail-closed verification gates, or it is fiction.
 
-The twenty-four numbered principles of the Ravenhelm Development Operations Methodology (**DP-1** through **DP-24**) are the shop-floor laws of the Ravenhelm estate. Each principle was forged from a specific corpse on our workbench: a night when 33 concurrent slices drove workstation free RAM down to 26 MB, a morning when 277 lines of `TurnPhase` state-machine work were found stranded inside a worktree whose PR had already merged (`yager/rav-1541-dashboard`, 2026-08-31), or an audit that found 215 of 217 repositories violating clean checkout custody (2026-08-14). Every principle below states the non-negotiable axiom, the bench mechanism that enforces it, and the exact failure receipt that forced it into law.
+The twenty-four numbered principles of the Ravenhelm Development Operations Methodology (**DP-1** through **DP-24**) are the shop-floor laws of the Ravenhelm estate. Each principle was forged from a specific corpse on our workbench: a night when 33 concurrent slices drove workstation free RAM down to 26 MB, a morning when 277 lines of `TurnPhase` state-machine work were found stranded inside a worktree whose PR had already merged (`fleet-cli/rav-1541-dashboard`, 2026-08-31), or an audit that found 215 of 217 repositories violating clean checkout custody (2026-08-14). Every principle below states the non-negotiable axiom, the bench mechanism that enforces it, and the exact failure receipt that forced it into law.
 
 ### Architecture of the Four Pillars
 
@@ -80,12 +80,12 @@ Ratified on 2026-09-16 (`ehwaz-doctrine.md`), Pillar I governs how plans are str
 
 - **Canonical Axiom:** Every multi-task plan opens with an explicit Directed Acyclic Graph $G = (V, E)$ naming every deliverable node and every causal edge. A flat checklist without an edge set $E$ is an unverified hypothesis.
 - **Bench Mechanism:** Before writing step-by-step prompts, compile the full dependency network as the plan's table of contents. Reject cycles, orphan tasks, and implicit assumptions before cutting a single branch.
-- **The Estate Receipt:** Prior to ratifying the Ehwaz Doctrine on `mfaa-spec` (2026-09-16), plans carried only per-task `Consumes`/`Produces` blocks buried inside prose. Supervisors had to hold the graph in their heads to guess which Doom slices could launch concurrently, repeatedly dispatching consumers before their producers had landed.
+- **The Estate Receipt:** Prior to ratifying the Ehwaz Doctrine on `mfaa-spec` (2026-09-16), plans carried only per-task `Consumes`/`Produces` blocks buried inside prose. Supervisors had to hold the graph in their heads to guess which the agent runner slices could launch concurrently, repeatedly dispatching consumers before their producers had landed.
 
 #### DP-2: Topological Wave Partitioning
 
 - **Canonical Axiom:** Given DAG $G = (V, E)$, group all tasks into topological generations $W_0, W_1, \dots, W_K$ where $(u, v) \in E \implies k(u) < k(v)$. Wave $W_0$ has zero unmet dependencies; Wave $W_k$ opens only when every task it depends on in $\bigcup_{j < k} W_j$ has passed its exit gate.
-- **Bench Mechanism:** `Doomcourt` reads the plan's currently open wave to determine what is launchable right now. Tasks in closed future waves remain locked in the tracker (`Backlog` / `Ready`) and cannot be assigned an active worktree lease.
+- **Bench Mechanism:** `the fleet court` reads the plan's currently open wave to determine what is launchable right now. Tasks in closed future waves remain locked in the tracker (`Backlog` / `Ready`) and cannot be assigned an active worktree lease.
 - **The Estate Receipt:** When two Yggdrasil ADRs flipped to `Done` on 2026-09-21, naive status polling tried to launch the next wave before the runtime substrate was built. Grouping waves by verified physical artifacts rather than paper checkboxes prevents premature wave launch.
 
 #### DP-3: Zero Collision by Construction
@@ -97,7 +97,7 @@ Ratified on 2026-09-16 (`ehwaz-doctrine.md`), Pillar I governs how plans are str
 #### DP-4: The Critical Chain Floor
 
 - **Canonical Axiom:** The longest dependent path through $G = (V, E)$ under finite capacity is the Critical Chain: $D = \max_P \sum_{v \in P} d(v)$. It sets the physical floor on delivery duration and receives supervisor attention and runner capacity first.
-- **Bench Mechanism:** Name the Critical Chain at the top of every plan. Never split a constrained reviewer, GPU node (`fenrir`), or CI runner pool across off-chain slack tasks while a Critical Chain node sits queued.
+- **Bench Mechanism:** Name the Critical Chain at the top of every plan. Never split a constrained reviewer, GPU node (`gpu-host`), or CI runner pool across off-chain slack tasks while a Critical Chain node sits queued.
 - **The Estate Receipt:** During multi-slice fleet runs, review queues routinely clogged with cosmetic off-chain PRs while foundational protocol crates on the Critical Chain waited hours for a human merge signature, stalling an entire downstream wave.
 
 #### DP-5: Upstream-Jump Circuit Breaker
@@ -134,7 +134,7 @@ Pillar II ensures that when a wave gate reports green, the software actually wor
 
 - **Canonical Axiom:** Design types, schemas, and tool permission profiles so invalid states are unrepresentable at compile time and the safe verification path is always cheaper than the unsafe shortcut.
 - **Bench Mechanism:** Use strict sum types, Zod/Protobuf boundary parsers, and `Granularity::Exact` command allowlists so workers can run read-only checks and unit tests with zero approval friction while destructive actions stay gated.
-- **The Estate Receipt:** In `yager` (`WALKER-004J` / `RAV-1962`), pricing `bash` above `read_file` via interactive prompts caused the agent to skip running tests entirely and ship a `NameError`. In `RAV-1504`, blocking file tools without locking down shell redirection caused the agent to bypass the guardrail via `python3 -c`. Never price the oversight path above the unsafe one.
+- **The Estate Receipt:** In `fleet-cli` (`WALKER-004J` / the work item), pricing `bash` above `read_file` via interactive prompts caused the agent to skip running tests entirely and ship a `NameError`. In the work item, blocking file tools without locking down shell redirection caused the agent to bypass the guardrail via `python3 -c`. Never price the oversight path above the unsafe one.
 
 #### DP-10: Live Running System as Truth
 
@@ -170,7 +170,7 @@ Added to the Ehwaz Doctrine on 2026-09-21, Pillar III treats snowflake duplicati
 
 - **Canonical Axiom:** When the DRY scan finds a repeated capability, apply the Hoist-vs-Defer test: if the interface is **known** (encodes an existing standard, a ratified decision, or an already-diagnosed defect), **hoist** it into an earlier wave. If the interface is **guessed** (no consumer exists yet), let the first consumer build it inline and **schedule an explicit extraction task** in a later wave.
 - **Bench Mechanism:** Never invent speculative frameworks in Wave 0 for imaginary consumers, and never let three slices roll their own version of a known pattern.
-- **The Estate Receipt:** In the RootFifth plan (2026-09-21), the Project Factory namespace/authz scaffold was **hoisted** because every app was writing its own `routes.ts` and two **Vitki** defects had already proved the exact interface. Conversely, the `WebMCP` and `flutter-web` scaffolds were **deferred** to a scheduled extraction wave because no consumer had shipped one yet.
+- **The Estate Receipt:** In the RootFifth plan (2026-09-21), the Project Factory namespace/authz scaffold was **hoisted** because every app was writing its own `routes.ts` and two **the reference service** defects had already proved the exact interface. Conversely, the `WebMCP` and `flutter-web` scaffolds were **deferred** to a scheduled extraction wave because no consumer had shipped one yet.
 
 #### DP-15: Zero Unacknowledged Duplication (Consumption Contract)
 
@@ -180,13 +180,13 @@ Added to the Ehwaz Doctrine on 2026-09-21, Pillar III treats snowflake duplicati
 
 #### DP-16: Scaffolding from Working Reality
 
-- **Canonical Axiom:** Extract project templates, CI workflows, and shared libraries from a proven production reference implementation (`Vitki` for Rail A K3s services, `Ullr/Yager` for Rail B CLI tools, `Idunn` for Rail C OTA bundles), never from clean-slate imagination.
+- **Canonical Axiom:** Extract project templates, CI workflows, and shared libraries from a proven production reference implementation (`reference-service` for Rail A K3s services, `telemetry-cli/fleet-cli` for Rail B CLI tools, `desktop-app` for Rail C OTA bundles), never from clean-slate imagination.
 - **Bench Mechanism:** Prove the architecture end-to-end inside one real repository under production traffic first, then codify that exact working wiring into Project Factory scaffolds.
-- **The Estate Receipt:** ADR-0007 (*"Builds are the unit; releases are names"*) succeeded across the estate because we hardened the entire `.forgejo/workflows/build.yml` and `release-pr.sh` loop on **Vitki** first on 2026-09-21 before stamping it onto sibling repositories.
+- **The Estate Receipt:** ADR-0007 (*"Builds are the unit; releases are names"*) succeeded across the estate because we hardened the entire `.forgejo/workflows/build.yml` and `release-pr.sh` loop on **the reference service** first on 2026-09-21 before stamping it onto sibling repositories.
 
 #### DP-17: Shared Substrate Invariance
 
-- **Canonical Axiom:** Estate-wide substrates - `Bifrost` (MCP gateway), `Heimdall` (observability), `OpenBao` + `Valkyrie` (secrets and action-hash elevation), `Harbor` (OCI registry) - are invariant across repositories. Services integrate with the substrate; they do not invent private substitutes.
+- **Canonical Axiom:** Estate-wide substrates - `mcp-gateway` (MCP gateway), `observability-stack` (observability), `OpenBao` + `elevation-broker` (secrets and action-hash elevation), `Harbor` (OCI registry) - are invariant across repositories. Services integrate with the substrate; they do not invent private substitutes.
 - **Bench Mechanism:** Block bespoke secret files, unapproved logging sinks, or standalone auth stores at PR review and CI lint time.
 - **The Estate Receipt:** Born of the Bifröst cutover crisis (ADR-011, 2026-07-18), where an unapproved architectural replacement swapped a live production datastore and transport without an ADR, migration plan, or decommission path.
 
@@ -194,7 +194,7 @@ Added to the Ehwaz Doctrine on 2026-09-21, Pillar III treats snowflake duplicati
 
 - **Canonical Axiom:** Every repository, platform, and product carries an authoritative `AGENTS.md` at its root that travels with the code in pull requests. Local domain rules live in `AGENTS.md`; cross-cutting estate topology lives in shared context.
 - **Bench Mechanism:** Update `AGENTS.md` in the same PR that changes a repository's build commands, architecture, or invariants (`locality-principle.md`).
-- **The Estate Receipt:** When local repository invariants were kept only in chat memory rather than root `AGENTS.md`, fresh agent slices spawned into `ULLR` and `freyr` repeatedly ran the wrong test runners and missed dual-surface release requirements.
+- **The Estate Receipt:** When local repository invariants were kept only in chat memory rather than root `AGENTS.md`, fresh agent slices spawned into `TELEMETRY` and `api-service` repeatedly ran the wrong test runners and missed dual-surface release requirements.
 
 ---
 
@@ -208,7 +208,7 @@ Pillar IV prevents concurrent human and agent sessions from corrupting git histo
 - **Bench Mechanism:** Provision one worktree per PR from `.bare/`, verify `git config remote.origin.fetch` is set to `+refs/heads/*:refs/remotes/origin/*` so the bare repo is never blind to remote branches, and resolve symlinks with `realpath()` rather than `abspath()`.
 - **The Estate Receipt:** On 2026-08-14, 215 of 217 local repositories failed custody checks. On 2026-08-24, we found `.bare` hubs created without a fetch refspec, leaving 5 repos completely blind and 21 with a "hollow origin," while an `abspath()` vs `realpath()` symlink bug injected null bytes into `git-estate`.
 
-#### DP-20: Anti-Thrash Context Priming (The EAT Substrate)
+#### DP-20: Anti-Thrash Context Priming (The the knowledge substrate Substrate)
 
 - **Canonical Axiom:** Never crawl directory trees blindly with `list_dir` or dump whole source files into an agent's context window. Orient in `<800` tokens with `eat prime <repo>` (or `eat digest <repo>`) and retrieve surgical AST byte slices in `<10ms` with `eat read <entity_id>`.
 - **Bench Mechanism:** Enforce the Priming Contract: run `eat prime`, state the mental model in three bullets (Purpose, Architecture, Active Constraints), and yield or execute surgically via `eat read` and `eat connections`.
@@ -216,8 +216,8 @@ Pillar IV prevents concurrent human and agent sessions from corrupting git histo
 
 #### DP-21: Zero Ambient Mutation on Production Hosts
 
-- **Canonical Axiom:** Never edit files, patch configs, or hot-swap containers directly on `odin`, `hrafngud`, `fenrir`, or the `Norns` cluster via SSH. Every production state change flows through a committed repository PR and an RROM deployment rail.
-- **Bench Mechanism:** Treat SSH to production hosts as read-only diagnostic telemetry. If a config on `odin` or a manifest on `norns` needs to change, commit it to the repo or `norns-gitops`, merge the PR, and let the deployment pipeline reconcile the host.
+- **Canonical Axiom:** Never edit files, patch configs, or hot-swap containers directly on `ops-host`, `hub-host`, `gpu-host`, or the `prod-cluster` cluster via SSH. Every production state change flows through a committed repository PR and an RROM deployment rail.
+- **Bench Mechanism:** Treat SSH to production hosts as read-only diagnostic telemetry. If a config on `ops-host` or a manifest on `prod` needs to change, commit it to the repo or `platform-gitops`, merge the PR, and let the deployment pipeline reconcile the host.
 - **The Estate Receipt:** Manual container restarts and single-file bind-mount edits on production hosts repeatedly left silent landmines - including an Alertmanager webhook path where a stale single-file inode bind mount caused **287,838 of 287,879 webhooks to fail silently for four weeks** (`alert-path-dead-four-weeks-stale-bind-mount.md`).
 
 #### DP-22: WIP Commit Checkpointing
@@ -228,7 +228,7 @@ Pillar IV prevents concurrent human and agent sessions from corrupting git histo
 
 #### DP-23: The Pull Request Boundary & Supervisor Merge Gate
 
-- **Canonical Axiom:** Direct pushes to `main` or `develop` are blocked everywhere ($\operatorname{Push}(\text{main}) = \bot$). Every change crosses a Pull Request gated by `RAV-<id>` lineage, CI checks, and advisory review (**Snotra**). Only the human supervisor - or the session that received explicit human approval first-hand for that specific PR - may execute the squash merge, and every merge to `main` is followed immediately by its deploy to prod.
+- **Canonical Axiom:** Direct pushes to `main` or `develop` are blocked everywhere ($\operatorname{Push}(\text{main}) = \bot$). Every change crosses a Pull Request gated by `RAV-<id>` lineage, CI checks, and advisory review (**the CI bot**). Only the human supervisor - or the session that received explicit human approval first-hand for that specific PR - may execute the squash merge, and every merge to `main` is followed immediately by its deploy to prod.
 - **Bench Mechanism:** Workers open the PR and attach the Triad of Proof. Merge execution is never delegated to a background worker or `delivery-closer` subagent. Once Nate says *"approved, ship"*, squash-merge and execute the RROM release rail immediately (`merge-then-deploy`).
 - **The Estate Receipt:** Delegating merge execution or stopping at `git merge` produced the 2026-09-13 gap where three PRs sat merged on `main` while production still ran the unpatched binaries.
 
@@ -236,7 +236,7 @@ Pillar IV prevents concurrent human and agent sessions from corrupting git histo
 
 - **Canonical Axiom:** A git worktree is disposable if and only if custody proof confirms its branch is merged into `main`, pushed to the remote forge, and holds zero uncommitted diffs or untracked files.
 - **Bench Mechanism:** Never prune a worktree by checking only whether its PR merged or whether tmux reports `sessions=0` (check attached windows and run `git status --porcelain` + `git cherry -v main` first).
-- **The Estate Receipt:** On 2026-08-31 (`worktree-lifecycle-one-per-pr.md`), a cleanup pass after PR #13 merged nearly deleted `yager/rav-1541-dashboard` while it still held **277 uncommitted lines of `TurnPhase` state-machine work** written inside the same worktree after the PR had merged. And on 2026-10-08, reading `sessions=0` without checking attached windows killed two live worker panes (`zero-sessions-is-not-unused-check-attached-windows.md`).
+- **The Estate Receipt:** On 2026-08-31 (`worktree-lifecycle-one-per-pr.md`), a cleanup pass after PR #13 merged nearly deleted `fleet-cli/rav-1541-dashboard` while it still held **277 uncommitted lines of `TurnPhase` state-machine work** written inside the same worktree after the PR had merged. And on 2026-10-08, reading `sessions=0` without checking attached windows killed two live worker panes (`zero-sessions-is-not-unused-check-attached-windows.md`).
 
 ---
 
@@ -248,11 +248,11 @@ The twenty-four principles are load-bearing walls of a single structure. Knock o
 |:---|:---|:---|:---|
 | **DP-1** (Graph Precedes Plan) | **DP-2** (Topological Waves) | Explicit DAG edges partition tasks into deterministic waves $W_0 \dots W_K$. | Flat sprint bags; consumers launch before producers exist. |
 | **DP-2** (Topological Waves) | **DP-3** (Zero Collision) | Wave barriers restrict concurrent slices to independent tasks with disjoint files. | Parallel branches trample shared files and shared test DBs. |
-| **DP-3** (Zero Collision) | **DP-19** (Worktree Custody) | Disjoint file surfaces allow each PR to live in its own `.bare/` worktree cleanly. | 20+ tangled worktrees in `freyr` and 81 dangling reflog tips. |
+| **DP-3** (Zero Collision) | **DP-19** (Worktree Custody) | Disjoint file surfaces allow each PR to live in its own `.bare/` worktree cleanly. | 20+ tangled worktrees in `api-service` and 81 dangling reflog tips. |
 | **DP-13** (Planning-Time DRY) | **DP-14** (Hoist vs. Defer) | Scans the DAG upfront to hoist known interfaces (`routes.ts`) and schedule guessed ones. | Three slices invent three incompatible auth middlewares in parallel. |
 | **DP-7** (Verified Green) | **DP-10** (Live System Truth) | Wave gates require checks that can fail plus caller reachability from `main()`. | 73 passing unit tests on 10 dead features with zero callers (2026-09-09). |
-| **DP-9** (Poka-Yoke Design) | **DP-8** (Red-Green-Refactor) | Making `bash` tests frictionless (`Granularity::Exact`) keeps agents in the TDD loop. | Agents skip tests to avoid approval prompts and ship a `NameError` (`RAV-1962`). |
-| **DP-20** (Anti-Thrash EAT) | **DP-18** (Locality `AGENTS.md`) | Root `AGENTS.md` feeds `<800`-token `eat prime` packets and `<10ms` `eat read` slices. | Agents burn 78% of context crawling directories and drain API quota. |
+| **DP-9** (Poka-Yoke Design) | **DP-8** (Red-Green-Refactor) | Making `bash` tests frictionless (`Granularity::Exact`) keeps agents in the TDD loop. | Agents skip tests to avoid approval prompts and ship a `NameError`. |
+| **DP-20** (Anti-Thrash the knowledge substrate) | **DP-18** (Locality `AGENTS.md`) | Root `AGENTS.md` feeds `<800`-token `eat prime` packets and `<10ms` `eat read` slices. | Agents burn 78% of context crawling directories and drain API quota. |
 | **DP-23** (PR Boundary) | **DP-24** (Clean Disposal) | One-worktree-per-PR + dirty-diff checks prove custody before worktree deletion. | 277 uncommitted lines of `TurnPhase` work stranded in a merged worktree. |
 
 ---
@@ -262,11 +262,11 @@ The twenty-four principles are load-bearing walls of a single structure. Knock o
 These twenty-four principles bind RDOM cleanly to its sibling *dōmbócs*:
 
 - **Upstream to Book I (RLOM):** RLOM holds the Strategic Invariants, Quarterly Engineering Contracts, and issue graph (`RAV-<id>`). **DP-1**, **DP-2**, and **DP-4** compile ready RLOM issues into Ehwaz waves with an explicit Critical Chain floor. **DP-6** keeps unready future waves out of active detailing, and **DP-11** produces the executable showcase that RLOM requires to move an issue through `Validation` to `Done`.
-- **Downstream to Book III (RROM):** **DP-7**, **DP-10**, **DP-17**, **DP-21**, and **DP-23** guarantee that every commit landing on `main` is reachable, tested against live dependencies, built on invariant substrates, and never side-loaded onto hosts via SSH. When the human supervisor merges a PR under **DP-23**, RROM immediately compiles the immutable `:b<N>@sha256:...` Harbor artifact and ships it across Rail A (`norns-gitops`), Rail B (`nate/tools`), or Rail C (`Idunn`).
+- **Downstream to Book III (RROM):** **DP-7**, **DP-10**, **DP-17**, **DP-21**, and **DP-23** guarantee that every commit landing on `main` is reachable, tested against live dependencies, built on invariant substrates, and never side-loaded onto hosts via SSH. When the human supervisor merges a PR under **DP-23**, RROM immediately compiles the immutable `:b<N>@sha256:...` Harbor artifact and ships it across Rail A (`platform-gitops`), Rail B (`homebrew-tap`), or Rail C (`desktop-app`).
 
 > **Augmentation Surface - Mechanical Enforcement Over Social Trust**
 >
-> Where an agent layer transforms this practice: `Doomcourt`, Forgejo Actions, `git-estate`, and **Snotra** enforce `DP-1` through `DP-24` as physical gates rather than polite suggestions. `eat prime` delivers the `<800`-token orientation packet automatically (**DP-20**); `git merge-tree --write-tree` verifies zero write-surface collision before wave launch (**DP-3**); CI blocks any PR lacking a `RAV-<id>` binding or caller reachability (**DP-7**, **DP-10**, **DP-23**); and `doom` refuses to prune a worktree carrying uncommitted lines (**DP-24**).
+> Where an agent layer transforms this practice: `the fleet court`, Forgejo Actions, `git-estate`, and **the CI bot** enforce `DP-1` through `DP-24` as physical gates rather than polite suggestions. `eat prime` delivers the `<800`-token orientation packet automatically (**DP-20**); `git merge-tree --write-tree` verifies zero write-surface collision before wave launch (**DP-3**); CI blocks any PR lacking a `RAV-<id>` binding or caller reachability (**DP-7**, **DP-10**, **DP-23**); and `doom` refuses to prune a worktree carrying uncommitted lines (**DP-24**).
 >
 > What the human architect keeps: Ratifying the Ehwaz DAG (**DP-1**), ruling on Hoist-vs-Defer boundaries (**DP-14**), acting on Andon court cards (**DP-12**), and personally approving and merging every pull request (**DP-23**).
 

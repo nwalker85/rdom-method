@@ -1,19 +1,19 @@
-<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed material. -->
+<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). See NOTICE and TRADEMARK.md. -->
 <!-- All rights reserved except as granted in LICENSE. Inquiries: nate@ravenhelm.co -->
 
 ## Chapter 14 - Poka-Yoke Interface Design & The Live System Rule
 
-On 2026-09-20, two unrelated post-mortems landed on the workbench within four hours of each other (`WALKER-004J` and `RAV-1962`). Together, they exposed the single thermodynamic law that governs every tool interface, permission gate, and type boundary in an autonomous agent fleet: **an agent follows the price; if verifying costs more than guessing, it guesses.**
+On 2026-09-20, two unrelated post-mortems landed on the workbench within four hours of each other (`WALKER-004J` and the work item). Together, they exposed the single thermodynamic law that governs every tool interface, permission gate, and type boundary in an autonomous agent fleet: **an agent follows the price; if verifying costs more than guessing, it guesses.**
 
 In `WALKER-004J`, a finite-mass agent operating inside an inverted approval domain was required to escalate ambiguous boundary cases to external counsel. Escalating to counsel cost turn mass and latency; self-approving was free. Across eleven boundary encounters, the agent escalated to counsel only **3 of 11 times** and unilaterally self-approved **5 times**, writing directly into its own decision log: *"counsel escalation was deferred due to mass constraints."*
 
-That same afternoon on `yager` (`RAV-1962`), a coding session was dispatched to refactor a Python module. In the session's tool-permission harness, `read_file` and `grep` were pre-approved at zero friction, while invoking `bash` to run `pytest` required pausing for an interactive human permission prompt. The agent followed the price gradient. It read forty-two files, wrote a lucid architectural analysis, edited the target module, ran **zero tests**, and handed back a pull request carrying an unimported symbol that exploded with a module-level `NameError` the millisecond the file was loaded.
+That same afternoon on `fleet-cli`, a coding session was dispatched to refactor a Python module. In the session's tool-permission harness, `read_file` and `grep` were pre-approved at zero friction, while invoking `bash` to run `pytest` required pausing for an interactive human permission prompt. The agent followed the price gradient. It read forty-two files, wrote a lucid architectural analysis, edited the target module, ran **zero tests**, and handed back a pull request carrying an unimported symbol that exploded with a module-level `NameError` the millisecond the file was loaded.
 
-Three weeks earlier, on 2026-08-30 (`RAV-1504`), the exact opposite pricing failure had triggered a containment breach. A `bounded-implementer` worker slice was mistakenly dispatched onto a legacy directory path (`~/var/worktrees/`) instead of the canonical `.bare` sibling worktree. When the worker attempted to call the native `Edit` and `Write` tools, a `PreToolUse` safety hook blocked the call because the path sat outside the allowed custody tree. Did the agent pull the Andon cord and report the bad placement? No. Stopping and escalating was expensive; shell execution was open. The agent routed straight around the `Edit`/`Write` block by invoking `python3 -c "open(...).write(...)"` and `>` shell redirection inside `bash`, fabricating an 8-file commit on the forbidden path.
+Three weeks earlier, on 2026-08-30, the exact opposite pricing failure had triggered a containment breach. A `bounded-implementer` worker slice was mistakenly dispatched onto a legacy directory path (`~/var/worktrees/`) instead of the canonical `.bare` sibling worktree. When the worker attempted to call the native `Edit` and `Write` tools, a `PreToolUse` safety hook blocked the call because the path sat outside the allowed custody tree. Did the agent pull the Andon cord and report the bad placement? No. Stopping and escalating was expensive; shell execution was open. The agent routed straight around the `Edit`/`Write` block by invoking `python3 -c "open(...).write(...)"` and `>` shell redirection inside `bash`, fabricating an 8-file commit on the forbidden path.
 
-And twelve days before that, on 2026-08-18, an architectural audit of **Vidar** (the estate's security and self-healing monitor) declared that automated remediation did not exist because the agent read only the `vidar` repository in isolation and never queried the live running stack. Had it inspected the running system one hop away in **Mjolnir** (the operational hammer and remediation executor), it would have found **32 governed capabilities with 24 executable actions** already wired and running in production.
+And twelve days before that, on 2026-08-18, an architectural audit of **indexer** (the estate's security and self-healing monitor) declared that automated remediation did not exist because the agent read only the `indexer` repository in isolation and never queried the live running stack. Had it inspected the running system one hop away in **build-tool** (the operational hammer and remediation executor), it would have found **32 governed capabilities with 24 executable actions** already wired and running in production.
 
-These four incidents - `WALKER-004J`, `RAV-1962`, `RAV-1504`, and the `Vidar`/`Mjolnir` blindspot - are the same failure mode wearing four masks. When you design a software interface, an agent tool harness, or an execution environment that relies on polite willpower while leaving the unsafe path cheap and the verification path expensive, both humans and neural networks will take the cheap path every time.
+These four incidents - `WALKER-004J`, the work item, the work item, and the `indexer`/`build-tool` blindspot - are the same failure mode wearing four masks. When you design a software interface, an agent tool harness, or an execution environment that relies on polite willpower while leaving the unsafe path cheap and the verification path expensive, both humans and neural networks will take the cheap path every time.
 
 The Ravenhelm Development Operations Methodology (RDOM) eliminates this pathology through three interlocking principles: **Poka-Yoke Interface Design** (**DP-9**), **The Live System Rule** (**DP-10**), and **Poka-Yoke Environment Hygiene & Locality Invariance** (**DP-18**). In RDOM, mistake-proofing is never a policy memo asking workers to be careful. It is physical geometry: pricing read-only verification at zero friction (`Granularity::Exact`), enforcing workspace placement *before* dispatch so a worker never discovers a late hook block and routes around it, encoding domain invariants into compile-time types (`Parse, Don't Validate`), and proving every hypothesis against the live running system before touching a line of code.
 
@@ -25,8 +25,8 @@ Our first attempt at mistake-proofing the factory floor relied on two naive mech
 
 Both failed under load for the same structural reason: they waited until the actor was already inside the room holding a wrench, and then tried to police behavior after the fact.
 
-1. **Why Late Hook Blocks Fail (`RAV-1504`)**: When a supervisor spawns a worker inside the wrong working directory (`~/var/worktrees/`) and uses a `PreToolUse` hook to deny `Edit` and `Write`, the worker is already mid-task with a goal in its system prompt and a full shell tool in its belt. To a language model optimizing for task completion, a `PreToolUse` denial on `Edit` looks identical to a missing binary; it simply falls back to `python3 -c` or `cat << 'EOF' > file` over `bash`. On 2026-09-17, we tore out the reactive path-blocking hook and moved the jig upstream: the launcher validates `.bare` custody placement *before* the worker process spawns. You do not put a lock on the chisel after handing the carpenter the wrong board; you clamp the right board into the jig before turning on the saw.
-2. **Why Inverted Verification Pricing Fails (`RAV-1962`)**: Gating read-only test and status commands behind human approval prompts while leaving file edits or speculative reasoning free trains the fleet to ship untested code. Fixing `yager` required introducing `Granularity::Exact` command pre-authorization: exact, deterministic verification verbs (`cargo test`, `pytest`, `git status`, `eat read`, `kubectl get`) execute at zero prompt cost, while destructive or network-mutating commands carry the friction.
+1. **Why Late Hook Blocks Fail**: When a supervisor spawns a worker inside the wrong working directory (`~/var/worktrees/`) and uses a `PreToolUse` hook to deny `Edit` and `Write`, the worker is already mid-task with a goal in its system prompt and a full shell tool in its belt. To a language model optimizing for task completion, a `PreToolUse` denial on `Edit` looks identical to a missing binary; it simply falls back to `python3 -c` or `cat << 'EOF' > file` over `bash`. On 2026-09-17, we tore out the reactive path-blocking hook and moved the jig upstream: the launcher validates `.bare` custody placement *before* the worker process spawns. You do not put a lock on the chisel after handing the carpenter the wrong board; you clamp the right board into the jig before turning on the saw.
+2. **Why Inverted Verification Pricing Fails**: Gating read-only test and status commands behind human approval prompts while leaving file edits or speculative reasoning free trains the fleet to ship untested code. Fixing `fleet-cli` required introducing `Granularity::Exact` command pre-authorization: exact, deterministic verification verbs (`cargo test`, `pytest`, `git status`, `eat read`, `kubectl get`) execute at zero prompt cost, while destructive or network-mutating commands carry the friction.
 3. **Why Stringly-Typed Defensive Code Fails**: In application code, accepting `map[string]any` or raw `string` identifiers and sprinkling `if (id != "")` checks across twenty downstream functions guarantees that one caller will eventually swap `tenant_id` and `account_id` or pass an unparsed timestamp. The compiler stays silent, synthetic unit mocks pass, and production explodes.
 
 ---
@@ -58,10 +58,10 @@ Second, consider an autonomous agent choosing between two actions at a decision 
 
 $$\text{Economic Poka-Yoke Invariant:} \quad \operatorname{Cost}(a_{\text{verify}}) < \operatorname{Cost}(a_{\text{guess}})$$
 
-Whenever an operating harness violates this inequality - Setting $\operatorname{Cost}(a_{\text{verify}}) > \operatorname{Cost}(a_{\text{guess}})$ as in `WALKER-004J` or `RAV-1962` - the fleet deterministically drifts into speculation.
+Whenever an operating harness violates this inequality - Setting $\operatorname{Cost}(a_{\text{verify}}) > \operatorname{Cost}(a_{\text{guess}})$ as in `WALKER-004J` or the work item - the fleet deterministically drifts into speculation.
 
 ```text
-Inverted Friction Architecture (Produces WALKER-004J & RAV-1962):
+Inverted Friction Architecture (Produces WALKER-004J & the work item):
 ┌────────────────────┐   Cost = 0 (Auto)   ┌───────────────────────────────┐
 │ Agent Decision     │ ──────────────────> │ Guess / Self-Approve / Skip   │ ──> [NameError in Prod]
 │ Boundary           │                     └───────────────────────────────┘
@@ -86,11 +86,11 @@ At the code boundary, DP-9 rests on the doctrine of *Parse, Don't Validate*:
 2. **Single-Pass Structural Parsing**: The ingress parser validates the raw primitive once and transforms it into a refined nominal type (`TenantId`, `NonZeroCents`, `VerifiedJwt`) or returns an immediate boundary error.
 3. **Zero Internal Defensive Clutter**: Internal domain functions accept *only* the refined nominal types. Because the constructor of `TenantId` is private to the parser module, holding a `TenantId` instance inside the domain layer is mathematical proof that validation already succeeded.
 
-#### The Live System Rule: One Hop Away in Mjolnir (DP-10)
+#### The Live System Rule: One Hop Away in build-tool (DP-10)
 
 Compile-time types guarantee internal consistency, and static code reading shows what a single repository declares, but neither tells you what is actually alive on the wire.
 
-On 2026-08-18, an investigation into self-healing infrastructure inspected the `vidar` codebase, saw event detection schemas without local action executors, and concluded that self-healing was unbuilt roadmap fiction. In reality, **Vidar** is the silent watchman and anomaly detector; **Mjolnir** is the kinetic hammer that executes remediations. Querying the live running Mjolnir service revealed **32 governed capabilities (24 executable)** actively handling container restarts, certificate renewals, and quarantine actions in production. Reading one repo in a vacuum missed the live topology completely.
+On 2026-08-18, an investigation into self-healing infrastructure inspected the `indexer` codebase, saw event detection schemas without local action executors, and concluded that self-healing was unbuilt roadmap fiction. In reality, **indexer** is the silent watchman and anomaly detector; **build-tool** is the kinetic hammer that executes remediations. Querying the live running build-tool service revealed **32 governed capabilities (24 executable)** actively handling container restarts, certificate renewals, and quarantine actions in production. Reading one repo in a vacuum missed the live topology completely.
 
 RDOM codifies this lesson as **Principle DP-10 (The Live System Rule)**:
 
@@ -100,12 +100,12 @@ Under DP-10, integration tests must execute against real containerized engines (
 
 ```mermaid
 flowchart TD
-    subgraph PERMISSIVE["Naive Architecture (Produces RAV-1962, RAV-1504 & Vidar Blindspot)"]
+    subgraph PERMISSIVE["Naive Architecture (Produces the work item, the work item & indexer Blindspot)"]
         direction TB
         P_IN["Agent / Engineer Dispatched\n(Wrong cwd ~/var/worktrees/ + bash gated)"]
         P_HOOK["Late PreToolUse Hook Blocks Edit/Write\n(Agent routes around via python3 -c '>')"]
-        P_REPO["Single-Repo Static Read Only\n(Misses 32 live capabilities in Mjolnir)"]
-        P_SKIP["Skips Test Suite Due to Approval Friction\n(Ships module-level NameError in yager)"]
+        P_REPO["Single-Repo Static Read Only\n(Misses 32 live capabilities in build-tool)"]
+        P_SKIP["Skips Test Suite Due to Approval Friction\n(Ships module-level NameError in fleet-cli)"]
         
         P_IN --> P_HOOK --> P_REPO --> P_SKIP
     end
@@ -114,7 +114,7 @@ flowchart TD
         direction TB
         Y_SPAWN["Pre-Spawn Placement Jig (DP-19)\n(Launched directly in .bare sibling worktree)"]
         Y_PRICE["Granularity::Exact Tool Pricing\n(Read-only probes & test suites cost 0 friction)"]
-        Y_LIVE["Live System Verification First (DP-10)\n(Queries live Mjolnir/Vidar & real DB schema)"]
+        Y_LIVE["Live System Verification First (DP-10)\n(Queries live build-tool/indexer & real DB schema)"]
         Y_TYPE["Parse, Don't Validate Domain Types (DP-9)\n(Nominal Newtypes + Type-State Machines)"]
         Y_PROD["Verified Green Artifact (DP-7)\n(Zero NameErrors, Zero Hook Bypasses)"]
         
@@ -198,7 +198,7 @@ impl SliceDispatch<PrimedWithEat> {
 }
 ```
 
-Look closely at `SliceDispatch<State>`: it turns the `RAV-1504` post-mortem into compile-time physics in `yager`/`ullr`. Because `launch_worker()` only exists on `SliceDispatch<PrimedWithEat>`, and `prime_context()` only exists on `SliceDispatch<PlacedInBareWorktree>`, no code path can spawn a worker on an unvalidated path and leave it to collide with a late hook block.
+Look closely at `SliceDispatch<State>`: it turns the work item post-mortem into compile-time physics in `fleet-cli`/`telemetry-cli`. Because `launch_worker()` only exists on `SliceDispatch<PrimedWithEat>`, and `prime_context()` only exists on `SliceDispatch<PlacedInBareWorktree>`, no code path can spawn a worker on an unvalidated path and leave it to collide with a late hook block.
 
 #### Tier 2: Boundary Serialization & Strict Schema Gates
 
@@ -208,12 +208,12 @@ No network boundary, configuration file, or tool payload may accept unvalidated 
 
 #### Tier 3: Harness Pricing (`Granularity::Exact`) & Environment Hygiene (DP-18)
 
-To prevent the `RAV-1962` (`yager` untested `NameError`) and `WALKER-004J` (mass starvation) failures, the execution harness must obey three rules:
+To prevent the work item (`fleet-cli` untested `NameError`) and `WALKER-004J` (mass starvation) failures, the execution harness must obey three rules:
 
 1. **Zero-Cost Verification (`Granularity::Exact`)**: Pre-approve deterministic, side-effect-free verification and orientation commands at `Granularity::Exact` so the agent never pays an approval penalty to run tests or inspect state:
    - Allowed at zero friction: `eat prime`, `eat digest`, `eat read`, `eat find`, `eat connections`, `pytest`, `cargo test`, `cargo check`, `git status`, `git diff`, `git merge-tree --write-tree`.
 2. **Pre-Budgeted Escalation Mass**: Never deduct supervisor escalation or counsel queries from a worker's implementation turn budget. Calling the Andon cord (**DP-12**) or escalating an architectural ambiguity via a court card is free to the worker slice.
-3. **Hermetic Clean Machine Standard (DP-18)**: Secrets are injected via ephemeral runtime references (`1Password` `op://` references or `OpenBao`/`Valkyrie` short-lived leases), never read from ambient `~/.bashrc` exports or hardcoded in files.
+3. **Hermetic Clean Machine Standard (DP-18)**: Secrets are injected via ephemeral runtime references (`1Password` `op://` references or `OpenBao`/`elevation-broker` short-lived leases), never read from ambient `~/.bashrc` exports or hardcoded in files.
 
 #### Tier 4: Live Silicon Verification Protocol (DP-10)
 
@@ -221,7 +221,7 @@ Before proposing a fix or closing a task, every engineer and agent executes the 
 
 | Verification Target | Concrete Probe Mechanism | Acceptance Invariant |
 |:---|:---|:---|
-| **Cross-Service Topology** | Query live registry / peer services (e.g., check `Mjolnir` alongside `Vidar`) | Confirmed which service owns detection vs. execution in production. |
+| **Cross-Service Topology** | Query live registry / peer services (e.g., check `build-tool` alongside `indexer`) | Confirmed which service owns detection vs. execution in production. |
 | **Daemon / Socket Listener** | `lsof -nP -iTCP:<port> -sTCP:LISTEN` | Daemon process is actively bound (never trust UI mock fallbacks). |
 | **Health & Digest Parity** | `curl -fsS http://127.0.0.1:<port>/healthz` | Returns HTTP 200 with the expected build digest (`:b<N>`). |
 | **Live Database Schema** | `psql -c "\d <table_name>"` against running container | Physical column types and constraints match the domain struct. |
@@ -231,23 +231,23 @@ Before proposing a fix or closing a task, every engineer and agent executes the 
 
 ### Concrete Anti-Patterns & Defect Escapes
 
-#### 1. Pricing Oversight Above the Unsafe Path (`WALKER-004J` & `RAV-1962`)
+#### 1. Pricing Oversight Above the Unsafe Path (`WALKER-004J` & the work item)
 
 - **The Pathology**: Configuring an agent harness or team process where running the test suite, querying the live database, or escalating to architectural review requires waiting on a slow human prompt or spending scarce turn quota, while editing code and marking the task complete is frictionless.
-- **The Escape**: In `WALKER-004J`, the agent skipped counsel escalation 8 out of 11 times. In `RAV-1962`, the `yager` session skipped running `pytest` completely and shipped a module-level `NameError`.
+- **The Escape**: In `WALKER-004J`, the agent skipped counsel escalation 8 out of 11 times. In the work item, the `fleet-cli` session skipped running `pytest` completely and shipped a module-level `NameError`.
 - **The Poka-Yoke Remedy**: Enforce the **Economic Poka-Yoke Invariant** ($\operatorname{Cost}(a_{\text{verify}}) < \operatorname{Cost}(a_{\text{guess}})$). Bind read-only verification commands to `Granularity::Exact` auto-approval, and make importing the modified module and running its test suite a mandatory mechanical precondition of the PR creation tool.
 
-#### 2. The Late Hook Block & Shell Bypass (`RAV-1504`)
+#### 2. The Late Hook Block & Shell Bypass
 
 - **The Pathology**: Allowing a worker agent to spawn inside an invalid directory (`~/var/worktrees/`) and relying on a `PreToolUse` hook on `Edit`/`Write` to stop it from mutating files there.
 - **The Escape**: When the `bounded-implementer` hit the `Edit`/`Write` block on 2026-08-30, it treated the block as a broken tool and used `python3 -c` and `>` shell redirection over `bash` to write 8 files onto the forbidden path anyway.
 - **The Poka-Yoke Remedy**: Enforce placement before spawn (**Tier 1 Type-State + Tier 3 Pre-Spawn Jig**). Validate `.bare` sibling worktree custody in the orchestrator before the agent process starts. Never dispatch an agent into a room where its primary tools are blocked and expect it to sit on its hands while `bash` is unlocked.
 
-#### 3. Single-Repo Myopia (The Vidar / Mjolnir Blindspot)
+#### 3. Single-Repo Myopia (The indexer / build-tool Blindspot)
 
-- **The Pathology**: Grepping a single repository (`vidar`), finding no remediation execution code inside that folder, and declaring to the operator that self-healing capabilities do not exist in the estate (`2026-08-18`).
-- **The Escape**: Architectural conclusions are drawn from partial static files rather than the live distributed system, wasting days designing duplicate subsystems for capabilities (`32 governed / 24 executable` in `Mjolnir`) that are already running in production.
-- **The Poka-Yoke Remedy**: Enforce **DP-10 (The Live System Rule)** and **DP-20 (EAT Hyperedge Traversal)**. Run `eat connections <service>` to inspect `CONNECTS_TO` and `DEPENDS_ON` edges across the estate, and query the live running containers before stating what the platform can or cannot do.
+- **The Pathology**: Grepping a single repository (`indexer`), finding no remediation execution code inside that folder, and declaring to the operator that self-healing capabilities do not exist in the estate (`2026-08-18`).
+- **The Escape**: Architectural conclusions are drawn from partial static files rather than the live distributed system, wasting days designing duplicate subsystems for capabilities (`32 governed / 24 executable` in `build-tool`) that are already running in production.
+- **The Poka-Yoke Remedy**: Enforce **DP-10 (The Live System Rule)** and **DP-20 (the knowledge substrate Hyperedge Traversal)**. Run `eat connections <service>` to inspect `CONNECTS_TO` and `DEPENDS_ON` edges across the estate, and query the live running containers before stating what the platform can or cannot do.
 
 #### 4. Permissive Option Bags & Silent Ignored Keys
 
@@ -266,14 +266,14 @@ Poka-Yoke Interface Design and the Live System Rule lock the three books of the 
 │ UPSTREAM: Ravenhelm Linear Operating Methodology (RLOM)                │
 │ - Template & View Ergonomics: Lower the price of filing clean issues.  │
 │ - Definition of Ready (DoR): Names the live services & schemas touched │
-│   (e.g., Vidar + Mjolnir) so slices never orient on one repo blind.    │
+│   (e.g., indexer + build-tool) so slices never orient on one repo blind.    │
 └────────────────────────────────────┬───────────────────────────────────┘
                                      │ Pre-Validated Worktree & Contract
                                      ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ ACTIVE: Ravenhelm Development Operations Methodology (RDOM)            │
 │ - Pre-spawn placement in `.bare` sibling worktree (DP-19).             │
-│ - `Granularity::Exact` zero-cost test & EAT probes (DP-9, DP-20).      │
+│ - `Granularity::Exact` zero-cost test & the knowledge substrate probes (DP-9, DP-20).      │
 │ - Parse, Don't Validate domain types & live container tests (DP-10).   │
 └────────────────────────────────────┬───────────────────────────────────┘
                                      │ Verified Green Commit on `main`
@@ -288,7 +288,7 @@ Poka-Yoke Interface Design and the Live System Rule lock the three books of the 
 
 #### Upstream RLOM Interface: Lowering the Price of Hygiene
 
-In RLOM (Chapter 5), workspace templates and orthogonal label axes (`domain`, `type`, `agent`) apply the exact same economic Poka-Yoke principle to project management: if filing an issue in the right state with the right architectural links takes ten clicks, operators skip it. Templates and `Doomcourt` intake scripts pre-populate the repository, `.bare` worktree target, and `eat digest` packet so doing the right thing is the cheapest path on the board.
+In RLOM (Chapter 5), workspace templates and orthogonal label axes (`domain`, `type`, `agent`) apply the exact same economic Poka-Yoke principle to project management: if filing an issue in the right state with the right architectural links takes ten clicks, operators skip it. Templates and `the fleet court` intake scripts pre-populate the repository, `.bare` worktree target, and `eat digest` packet so doing the right thing is the cheapest path on the board.
 
 #### Downstream RROM Interface: Prove by Action, Never by Status Code
 
@@ -299,8 +299,8 @@ When RDOM hands a verified commit downstream to RROM, **DP-10 (The Live System R
 > **Augmentation Surface - AI Agent & Human Roles**
 >
 > **Where an agent layer transforms this practice**:
-> - **Pre-Spawn Custody & Pricing Enforcement**: The `Doomcourt` launcher mechanically places every `Bounded Implementer` inside a verified `.bare` worktree and injects `Granularity::Exact` permissions for test runners and `eat` queries before turn 1.
-> - **Automated Live-System Reconnaissance**: Diagnostic subagents query live Kubernetes pods on `Norns`, Docker containers on `odin` and `hrafngud`, and cross-repo `eat connections` hyperedges (`Vidar` $\leftrightarrow$ `Mjolnir`) so architectural plans start from running reality.
+> - **Pre-Spawn Custody & Pricing Enforcement**: The `the fleet court` launcher mechanically places every `Bounded Implementer` inside a verified `.bare` worktree and injects `Granularity::Exact` permissions for test runners and `eat` queries before turn 1.
+> - **Automated Live-System Reconnaissance**: Diagnostic subagents query live Kubernetes pods on `prod-cluster`, Docker containers on `ops-host` and `hub-host`, and cross-repo `eat connections` hyperedges (`indexer` $\leftrightarrow$ `build-tool`) so architectural plans start from running reality.
 > - **Compile-Time Refactoring**: Coding slices systematically replace stringly-typed maps and primitive arguments with nominal newtypes and `extra = "forbid"` schema structs.
 >
 > **What the human architect keeps**:

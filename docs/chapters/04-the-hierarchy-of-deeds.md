@@ -1,4 +1,4 @@
-<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed material. -->
+<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). See NOTICE and TRADEMARK.md. -->
 <!-- All rights reserved except as granted in LICENSE. Inquiries: nate@ravenhelm.co -->
 
 ## Chapter 4 - The Topological Work Hierarchy: From Strategic Invariant to Atomic Commit
@@ -85,16 +85,16 @@ A **Strategic Invariant** defines the multi-year architectural boundary and comm
 
 #### Level 2: Program Initiative (Annual Horizon)
 
-A **Program Initiative** spans 12 months and translates a Strategic Invariant into a concrete platform spine across the 11-office Ravenhelm model: standing up the `Norns` 3-node HA K3s cluster (`urd`, `verdandi`, `skuld`), unifying the `Bifrost` MCP tool gateway, or dissolving the estate filesystem into the `EAT` knowledge substrate. Every Program Initiative is anchored by a ratified Architecture Decision Record (ADR) and an explicit decommission plan for whatever legacy surface it replaces (ADR-011).
+A **Program Initiative** spans 12 months and translates a Strategic Invariant into a concrete platform spine across the 11-office Ravenhelm model: standing up the `prod-cluster` 3-node HA K3s cluster (`prod-a`, `prod-b`, `prod-c`), unifying the `mcp-gateway` MCP tool gateway, or dissolving the estate filesystem into the `the knowledge substrate` knowledge substrate. Every Program Initiative is anchored by a ratified Architecture Decision Record (ADR) and an explicit decommission plan for whatever legacy surface it replaces (ADR-011).
 
 #### Level 3: Quarterly Engineering Contract (13-Week Cadence)
 
 The **Quarterly Engineering Contract** is the binding 13-week operational commitment ratified at the **Quarterly Invariant Review**. It replaces vague roadmap slides and story-point velocity theater with measurable targets across all four dimensions of the **Four-Dimensional Engineering Scorecard** (Chapter 6):
 
 - **Faster:** Lead time, PR cycle time, and Critical Chain wave latency (e.g., *Cut markdown and docs CI verification time from 9m23s to <15s via path filtering*).
-- **Bigger:** Fleet concurrency and wave width (e.g., *Sustain 12 concurrent Doom worker slices across disjoint worktrees with zero RAM swap thrash*).
+- **Bigger:** Fleet concurrency and wave width (e.g., *Sustain 12 concurrent the agent runner worker slices across disjoint worktrees with zero RAM swap thrash*).
 - **Cheaper:** Token efficiency, context scrap reduction, and compute unit cost (e.g., *Enforce `<800`-token `eat prime` orientation across 100% of coding slices, cutting fleet cache-read quota drain by 65%*).
-- **Effective:** Zero wave-boundary defect escapes, 100% caller reachability, and verified backup coverage (e.g., *Expand logical PostgreSQL backups on `hrafngud` from 1 database to all 8 live databases with automated restore hash checks*).
+- **Effective:** Zero wave-boundary defect escapes, 100% caller reachability, and verified backup coverage (e.g., *Expand logical PostgreSQL backups on `hub-host` from 1 database to all 8 live databases with automated restore hash checks*).
 
 Before a Quarterly Engineering Contract is ratified, its dependency graph is compiled (**DP-1**) and its Critical Chain floor is summed (**DP-4**). If the Critical Chain exceeds the 65 working days of the quarter, scope is cut or dependencies are hoisted before the quarter starts.
 
@@ -108,7 +108,7 @@ A Project is never an ongoing department or a permanent bucket (`0 of 45 project
 
 #### Level 5: Deliverable / Issue (`RAV-<id>`, 2-to-8-Hour Horizon)
 
-The **Deliverable** (tracked as an Issue or Sub-Issue `RAV-<id>`) is the unit of dispatch for a human engineer or a bounded Doom worker slice. A valid Deliverable fits within a single day's execution window (2 to 8 hours), touches a bounded file manifest disjoint from every sibling Deliverable in the same open wave (**DP-3**), and executes inside its own dedicated `.bare/` git worktree (**DP-19**).
+The **Deliverable** (tracked as an Issue or Sub-Issue `RAV-<id>`) is the unit of dispatch for a human engineer or a bounded the agent runner worker slice. A valid Deliverable fits within a single day's execution window (2 to 8 hours), touches a bounded file manifest disjoint from every sibling Deliverable in the same open wave (**DP-3**), and executes inside its own dedicated `.bare/` git worktree (**DP-19**).
 
 When an issue requires multiple sequential or component pull requests, child sub-issues (`RAV-<id>`) are minted so that each PR binds 1-to-1 with an atomic worktree and never triggers GitHub's premature parent-issue auto-close trap (`linear-auto-closes-the-issue-when-any-github-pr-titled-with-its-id-merges.md`).
 
@@ -126,17 +126,17 @@ How does this six-level hierarchy stop an architect or an agent slice from start
 
 $$\forall \text{PR} \in \text{Forge}, \exists \text{RAV-}k \in \mathcal{D}_{\text{issue}} \text{ such that } \text{PR} \models \text{RAV-}k$$
 
-Every pull request must bind to a live `RAV-<id>` issue in its title and inline JSON payload (`linear-ref-guard-reads-inline-json-only.md`). Unanchored commits and "drive-by refactor" PRs are rejected automatically by CI. If you stumble across a broken PKI helper while working `RAV-2100`, you cannot silently rewrite the PKI stack inside the `RAV-2100` worktree.
+Every pull request must bind to a live `RAV-<id>` issue in its title and inline JSON payload (`linear-ref-guard-reads-inline-json-only.md`). Unanchored commits and "drive-by refactor" PRs are rejected automatically by CI. If you stumble across a broken PKI helper while working the work item, you cannot silently rewrite the PKI stack inside the work item worktree.
 
 #### Invariant 2: The Branch-Capture Rule (Mint, Link, and Return)
 
-When work at Level 5 (`RAV-2100`) uncovers a missing prerequisite or an adjacent defect at another layer:
+When work at Level 5 uncovers a missing prerequisite or an adjacent defect at another layer:
 
 1. **Do not descend inline.** Never expand the current worktree's blast radius across wave boundaries (**DP-3**, **DP-5**).
-2. **Mint the node in RLOM.** Create `RAV-2101` in less than sixty seconds with the exact symptom and file receipt.
-3. **Evaluate the edge.** Ask one question: *Can `RAV-2100` pass its live verification gate without `RAV-2101`?*
-   - If **yes**, `RAV-2101` goes into `Triage` or a subsequent wave, and you return immediately to finishing `RAV-2100`.
-   - If **no**, wire `RAV-2101 --blocks--> RAV-2100`, pull the Andon cord (**DP-12**) on `RAV-2100`, checkpoint the worktree (`doom checkpoint`), and let the supervisor schedule `RAV-2101` cleanly.
+2. **Mint the node in RLOM.** Create the work item in less than sixty seconds with the exact symptom and file receipt.
+3. **Evaluate the edge.** Ask one question: *Can the work item pass its live verification gate without the work item?*
+   - If **yes**, the work item goes into `Triage` or a subsequent wave, and you return immediately to finishing the work item.
+   - If **no**, wire `the work item --blocks--> the work item`, pull the Andon cord (**DP-12**) on the work item, checkpoint the worktree (`doom checkpoint`), and let the supervisor schedule the work item cleanly.
 
 That single rule cures the seed thinker's branch trap. Every tangent is captured in the graph so nothing is forgotten, while the active worktree stays locked to its altitude.
 
@@ -155,10 +155,10 @@ As proven on 2026-09-21 when two merged Yggdrasil ADRs falsely signaled that a r
 Here is how a concrete piece of work travels down and back up the six levels without drifting:
 
 1. **Level 1 $\to$ Level 3 (Ratifying the Contract):** Under the **Strategic Invariant** of *Zero-Loss Fleet Custody*, the annual **Program Initiative** *Estate Backup Assurance* scopes a **Quarterly Engineering Contract**: bring 100% of stateful PostgreSQL instances under verified multi-database logical dumps with cryptographic restore proof.
-2. **Level 4 (Compiling the Project Waves):** Following the discovery that `hrafngud`'s nightly backup had run green for seven months while dumping only `-d ravenmaskos` out of eight live databases (`postgres-dump-covers-one-database-of-eight.md`) and that `RAV-2079` compared two empty strings (`"" == ""`) on a broken restore, the architect compiles the Ehwaz DAG (**DP-1**):
+2. **Level 4 (Compiling the Project Waves):** Following the discovery that `hub-host`'s nightly backup had run green for seven months while dumping only `-d platform` out of eight live databases (`postgres-dump-covers-one-database-of-eight.md`) and that the work item compared two empty strings (`"" == ""`) on a broken restore, the architect compiles the Ehwaz DAG (**DP-1**):
    - **Wave $W_0$:** Fix the restore verifier so empty checksums fail hard (**DP-7**), and hoist the multi-database enumeration contract (**DP-13**).
-   - **Wave $W_1$:** Roll out per-database dump lanes for `outline`, `harbor`, `keycloak_dev`, and sibling schemas across `hrafngud` and `Norns` (`bifrost-postgres-backup` with explicit `activeDeadlineSeconds` so an `ImagePullBackOff` under `concurrencyPolicy: Forbid` never wedges the lane for 17 days).
-3. **Level 5 (Provisioning the Deliverable Worktree):** When Wave $W_0$ opens, `Doomcourt` dispatches `RAV-2079` into an isolated `.bare/` worktree (**DP-19**):
+   - **Wave $W_1$:** Roll out per-database dump lanes for `outline`, `harbor`, `keycloak_dev`, and sibling schemas across `hub-host` and `prod-cluster` (`postgres-backup` with explicit `activeDeadlineSeconds` so an `ImagePullBackOff` under `concurrencyPolicy: Forbid` never wedges the lane for 17 days).
+3. **Level 5 (Provisioning the Deliverable Worktree):** When Wave $W_0$ opens, `the fleet court` dispatches the work item into an isolated `.bare/` worktree (**DP-19**):
 
    ```bash
    # Projected from the canonical .bare repository - one worktree per PR
@@ -175,11 +175,11 @@ Here is how a concrete piece of work travels down and back up the six levels wit
    checksum comparison ("" == "") and printed "matches backup ()" with exit 0.
    Assert non-empty 64-hex sha256 digests before equality comparison.
 
-   Refs: RAV-2079
+   Refs: the work item
    Wave: W0
    ```
 
-5. **Upward Attestation (Closing the Loop):** The PR opens with the `RAV-2079` reference and the Triad of Proof showing the verifier rejecting an empty archive and passing a real restore (**DP-11**). The supervisor squash-merges the PR (**DP-23**), RROM deploys the updated verifier, and RLOM marks `RAV-2079` `Done`, unlocking Wave $W_1$.
+5. **Upward Attestation (Closing the Loop):** The PR opens with the work item reference and the Triad of Proof showing the verifier rejecting an empty archive and passing a real restore (**DP-11**). The supervisor squash-merges the PR (**DP-23**), RROM deploys the updated verifier, and RLOM marks the work item `Done`, unlocking Wave $W_1$.
 
 ---
 
@@ -188,8 +188,8 @@ Here is how a concrete piece of work travels down and back up the six levels wit
 | Anti-Pattern | What It Looks Like on the Floor | How the Hierarchy Kills It |
 |:---|:---|:---|
 | **Altitude Drift (The PKI Rabbit Hole)** | A session starts on supervisor routing, dives into PKI, identity, and memory layouts, and never answers the root question. | **Invariant 2 (Branch-Capture):** Mint `RAV-<id>` for the lower-level discovery, wire the `blocks` edge if required, and stay at the current worktree's altitude. |
-| **The Reuse-After-Merge Stranding** | Keep coding Phase 2 inside a worktree whose Phase 1 PR already merged (`yager/rav-1541-dashboard` stranding 277 lines of `TurnPhase` code on 2026-08-31). | **1-to-1 Worktree-to-Issue Binding (DP-19, DP-24):** One Deliverable (`RAV-<id>`) = one PR = one disposable worktree. Phase 2 gets a fresh issue and a fresh worktree off updated `main`. |
-| **The Multi-PR Premature Auto-Close** | An issue needs 3 PRs across 2 repos; merging PR #1 titled `feat: RAV-1800 part 1` causes the GitHub webhook to auto-close `RAV-1800` while parts 2 and 3 are unbuilt. | **Component Sub-Issues:** Decompose multi-PR work into 1-PR sub-issues (`RAV-1801`, `RAV-1802`, `RAV-1803`) under parent `RAV-1800`, or use non-closing `Refs: RAV-1800` until the final wave PR. |
+| **The Reuse-After-Merge Stranding** | Keep coding Phase 2 inside a worktree whose Phase 1 PR already merged (`fleet-cli/rav-1541-dashboard` stranding 277 lines of `TurnPhase` code on 2026-08-31). | **1-to-1 Worktree-to-Issue Binding (DP-19, DP-24):** One Deliverable (`RAV-<id>`) = one PR = one disposable worktree. Phase 2 gets a fresh issue and a fresh worktree off updated `main`. |
+| **The Multi-PR Premature Auto-Close** | An issue needs 3 PRs across 2 repos; merging PR #1 titled `feat: the work item part 1` causes the GitHub webhook to auto-close the work item while parts 2 and 3 are unbuilt. | **Component Sub-Issues:** Decompose multi-PR work into 1-PR sub-issues (the work item, the work item, the work item) under parent the work item, or use non-closing `Refs: the work item` until the final wave PR. |
 | **The Immortal Epic Trash Can** | 45 open tracker projects with 0 health updates where unrelated bugs and ideas pile up for a year. | **Wave-Bounded Projects:** Every Level 4 Project is a finite Ehwaz DAG ($G=(V,E)$) with weekly health checks that closes permanently when Wave $W_m$ validates. |
 
 ---
@@ -223,7 +223,7 @@ The Topological Work Hierarchy is the spine that threads all three books togethe
 > Where an agent layer transforms this practice:
 >
 > 1. **Inline Reference Gate:** Forgejo and GitHub CI guards (`linear-ref-guard`) inspect the inline PR payload on every push, blocking any branch that lacks a valid `RAV-<id>` Deliverable key.
-> 2. **Altitude Scope Lock:** `Doomcourt` compares each active worker slice's `git diff --stat` against the file manifest declared on its `RAV-<id>` brief. If a worker begins editing PKI or auth crates outside its wave slice, `Doomcourt` flags the scope breach before the branch contaminates its PR.
+> 2. **Altitude Scope Lock:** `the fleet court` compares each active worker slice's `git diff --stat` against the file manifest declared on its `RAV-<id>` brief. If a worker begins editing PKI or auth crates outside its wave slice, `the fleet court` flags the scope breach before the branch contaminates its PR.
 > 3. **Worktree Lifecycle Hygiene:** When a PR merges, `doom` checks the corresponding worktree for uncommitted diffs (`git status --porcelain`), rescues any dirty state before pruning (**DP-24**), and provisions a clean worktree for the next wave's Deliverable.
 >
 > What the human architect keeps: Setting Level 1 Strategic Invariants, ratifying Level 3 Quarterly Engineering Contracts, deciding when an uncovered rabbit hole warrants halting the wave versus filing a deferred ticket, and personally approving every Level 6 Pull Request merge.
