@@ -196,7 +196,7 @@ done
 
 #### Step 3: One-Worktree-Per-PR Dispatch & Custody-Proved Disposal (DP-24)
 
-When a task `RAV-<id>` starts, `the fleet court` provisions a dedicated sibling worktree from freshly fetched `origin/main`. The moment that pull request merges to `main`, the worktree must be pruned so the repository never balloons to 20+ worktrees like `api-service` or 595 MB like `puter`:
+When a task `RAV-<id>` starts, the fleet court provisions a dedicated sibling worktree from freshly fetched `origin/main`. The moment that pull request merges to `main`, the worktree must be pruned so the repository never balloons to 20+ worktrees like `api-service` or 595 MB like `puter`:
 
 ```bash
 #!/usr/bin/env bash
@@ -307,7 +307,7 @@ Workspace custody connects the Work Graph (**RLOM**), the Factory Floor (**RDOM*
 > **Augmentation Surface - Automated Workspace Custody & Human Governance**
 >
 > **Where an agent layer transforms this practice**:
-> - **Pre-Spawn `.bare` Placement**: `the fleet court` provisions the sibling worktree, verifies `remote.origin.fetch` and `refs/remotes/origin/main`, and places the `Bounded Implementer` directly inside the worktree before turn 1.
+> - **Pre-Spawn `.bare` Placement**: the fleet court provisions the sibling worktree, verifies `remote.origin.fetch` and `refs/remotes/origin/main`, and places the `Bounded Implementer` directly inside the worktree before turn 1.
 > - **Automated Stranded-Work Detection (`doom momentum`)**: Sweeps all worktrees across the 222+ repo estate to flag any merged worktree still holding uncommitted lines (like `fleet-cli/rav-1541-dashboard`) before any cleanup script can touch it.
 > - **Post-Merge Custody Pruning**: Immediately after a PR merges and passes live verification, the closer verifies the Custody Proof Triple and prunes the worktree so repos never accumulate 20+ zombie directories.
 >

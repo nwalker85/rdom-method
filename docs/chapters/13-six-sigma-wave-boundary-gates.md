@@ -20,7 +20,7 @@ The Ravenhelm Development Operations Methodology (RDOM) enforces zero tolerance 
 
 ### The Corpse of v1: The Naive Exit-Code Gate
 
-The first version of the wave boundary gate we built was an uncalibrated exit-code collector. It iterated over the open wave's branches, ran the repository's default test command, checked that the shell returned `0`, and unlocked the next wave in `the fleet court`.
+The first version of the wave boundary gate we built was an uncalibrated exit-code collector. It iterated over the open wave's branches, ran the repository's default test command, checked that the shell returned `0`, and unlocked the next wave in the fleet court.
 
 It died on 2026-09-09 under three compounding failure modes:
 
@@ -80,7 +80,7 @@ Defect Cost Escalation Across Wave Boundaries:
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Autonomous coding agents amplify $b$ by an order of magnitude. Ten parallel Sonnet worker slices dispatched by `the fleet court` will consume, wrap, and solidify an upstream defect across eight repositories in thirty minutes. Without a Six Sigma boundary gate, agent speed does not ship features faster; it manufactures scrap at machine tempo.
+Autonomous coding agents amplify $b$ by an order of magnitude. Ten parallel Sonnet worker slices dispatched by the fleet court will consume, wrap, and solidify an upstream defect across eight repositories in thirty minutes. Without a Six Sigma boundary gate, agent speed does not ship features faster; it manufactures scrap at machine tempo.
 
 #### Six Sigma Rigor & The Three Laws of Falsifiable Gates
 
@@ -106,7 +106,7 @@ The **Wave Boundary Gate Function** $G(W_k) \in \{0, 1\}$ is the multiplicative 
 
 $$G(W_k) = \prod_{i=1}^m g(v_i)$$
 
-> **Invariant (Wave Boundary Gate Invariant - DP-7)**: The orchestration engine (`the fleet court`) physically bars the provisioning, branch creation, or worktree dispatch of any task in Wave $W_{k+1}$ until the Wave Boundary Gate for Wave $W_k$ evaluates to unity:
+> **Invariant (Wave Boundary Gate Invariant - DP-7)**: The orchestration engine (the fleet court) physically bars the provisioning, branch creation, or worktree dispatch of any task in Wave $W_{k+1}$ until the Wave Boundary Gate for Wave $W_k$ evaluates to unity:
 >
 > $$\operatorname{Provision}(W_{k+1}) = \begin{cases} \text{Permitted} & \iff G(W_k) = 1 \\ \text{Blocked (Andon Triggered)} & \iff G(W_k) = 0 \end{cases}$$
 
@@ -328,7 +328,7 @@ Phase 4 verifies the remaining two pillars of the Triad of Proof:
 Once Phases 1 through 4 are verified green:
 
 1. **Human Merge Sovereignty (DP-23)**: Agents never merge their own pull requests, and no automated rule auto-closes a tracked issue merely because one PR merged. Once the human supervisor reviews the Triad of Proof and explicitly approves that pull request, the branch squash-merges to `main`.
-2. **Clean Worktree Disposal (DP-24)**: With the commit SHA verified on `origin/main` and the working tree clean, the disposable worktree is unmounted (`git worktree remove`) and pruned. Only when every task $v_i \in W_k$ completes Phase 5 does `the fleet court` open Wave $W_{k+1}$.
+2. **Clean Worktree Disposal (DP-24)**: With the commit SHA verified on `origin/main` and the working tree clean, the disposable worktree is unmounted (`git worktree remove`) and pruned. Only when every task $v_i \in W_k$ completes Phase 5 does the fleet court open Wave $W_{k+1}$.
 
 ---
 
@@ -401,7 +401,7 @@ In the Ravenhelm Release Operations Methodology (RROM, ADR-0007), releases never
 > **Augmentation Surface - Autonomous Gatekeepers & Human Sovereignty**
 >
 > **Where an agent layer transforms this practice**:
-> An independent verification subagent (such as `the CI bot` and dedicated gatekeeper lanes in `the fleet court`) runs the 5-Phase Gatekeeper Protocol without fatigue:
+> An independent verification subagent (such as `the CI bot` and dedicated gatekeeper lanes in the fleet court) runs the 5-Phase Gatekeeper Protocol without fatigue:
 > - Executes 2-argument `git merge-tree --write-tree` across all open branches in the wave to detect cross-slice collisions before merge.
 > - Verifies harness calibration (`PYTHONPATH`, container sockets, non-empty tool digests) so coding slices never chase environmental ghosts.
 > - Traces call graphs from production entrypoints (`cli.py`, `main.rs`, `routes.ts`) to every new symbol in the diff, catching unreachable dead code before a human ever reviews the PR.

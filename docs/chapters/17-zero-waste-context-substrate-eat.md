@@ -9,17 +9,17 @@ Watch what happened next on the bench:
 
 1. **The Skoll Arbiter Loop Breaker Tripped**: Saturated with 156,000 tokens of unindexed file paths, protobuf boilerplate, and stale worktree listings, the model's attention distribution flattened across the middle of the window. It forgot which worktree it was standing in, re-read the same 2,400-line file twice, and tripped the Skoll Arbiter loop breaker.
 2. **Lossy Compaction Erased the Law**: Before the session halted, the harness crossed its auto-compaction threshold and summarized the first three turns. That lossy compaction preserved the conversational narrative ("investigating session validation") while silently erasing the concrete architectural constraints from `AGENTS.md` (no raw HTTP outside `mcp-gateway`, no `git stash`, strict merge-base diffs). Stripped of its guardrails mid-task, the compacted agent began hallucinating forbidden imports and rewriting working modules from memory.
-3. **Cache-Read Quota Drain Across the Fleet**: Multiplied across a concurrent fleet where Fable sits on the `the fleet court` supervisor seat and multiple Sonnet worker slices execute in parallel (`anthropic-quota-drain-is-fable-and-fleet-cache-reads.md`), carrying a 150,000-token bloated context window across forty tool turns replays 6,000,000 cached input tokens per task. Context bloat does not just make an agent stupid; it drains API rate-limit quotas across the entire estate.
+3. **Cache-Read Quota Drain Across the Fleet**: Multiplied across a concurrent fleet where Fable sits on the fleet court supervisor seat and multiple Sonnet worker slices execute in parallel (`anthropic-quota-drain-is-fable-and-fleet-cache-reads.md`), carrying a 150,000-token bloated context window across forty tool turns replays 6,000,000 cached input tokens per task. Context bloat does not just make an agent stupid; it drains API rate-limit quotas across the entire estate.
 
 Treating a codebase as an unindexed flat directory tree that every new session must crawl with `list_dir` and slurp with `read_file` is pure manufacturing scrap (*Muda*). A human engineer who opens every file in a repository before fixing one function gets fired; an autonomous agent will do it on every single ticket unless the substrate physically replaces directory crawling with surgical retrieval.
 
-The Ravenhelm Development Operations Methodology (RDOM) eliminates context thrashing through **Anti-Thrash Context Priming** (**DP-20**), powered by the **Entity-Attribute-Tag (the knowledge substrate)** silicon knowledge substrate. Instead of crawling directories or dumping whole files, an agent primes on any repository via `eat prime <repo>` or `eat digest <repo>` to receive a deterministic, **$<800$-token topological manifest**, yields its turn immediately after stating a 3-bullet mental model, retrieves exact AST byte-range slices from disk in **$<10\text{ ms}$** via `eat read <entity_id>`, and traverses cross-estate Yggdrasil hyperedges (`CONTAINS`, `DEPENDS_ON`, `CONNECTS_TO`, `GOVERNS`, `SUPERSEDES`) via `eat connections <entity_id>`. Context consumption stays below 5%. Compaction never fires.
+The Ravenhelm Development Operations Methodology (RDOM) eliminates context thrashing through **Anti-Thrash Context Priming** (**DP-20**), powered by the **Entity-Attribute-Tag (EAT)** silicon knowledge substrate. Instead of crawling directories or dumping whole files, an agent primes on any repository via `eat prime <repo>` or `eat digest <repo>` to receive a deterministic, **$<800$-token topological manifest**, yields its turn immediately after stating a 3-bullet mental model, retrieves exact AST byte-range slices from disk in **$<10\text{ ms}$** via `eat read <entity_id>`, and traverses cross-estate Yggdrasil hyperedges (`CONTAINS`, `DEPENDS_ON`, `CONNECTS_TO`, `GOVERNS`, `SUPERSEDES`) via `eat connections <entity_id>`. Context consumption stays below 5%. Compaction never fires.
 
 ---
 
 ### The Corpse of v1: Whole-File Slurping & The `git worktree list` Bomb
 
-Before we built the **Entity-Attribute-Tag (the knowledge substrate)** substrate, we gave agents standard filesystem tools (`list_dir`, `find_by_name`, `grep_search`, `read_file`) and wrote polite instructions in the system prompt asking them to "be selective when reading files."
+Before we built the **Entity-Attribute-Tag (EAT)** substrate, we gave agents standard filesystem tools (`list_dir`, `find_by_name`, `grep_search`, `read_file`) and wrote polite instructions in the system prompt asking them to "be selective when reading files."
 
 Polite instructions failed completely against three physical realities of LLM tool loops:
 
@@ -55,9 +55,9 @@ As $L$ balloons from $2{,}000$ tokens to $156{,}000$ tokens, two destructive eff
 1. **Attention Dilution & Compaction Amnesia**: The denominator swells by nearly two orders of magnitude, diluting attention to early architectural constraints until the harness triggers lossy compaction and summarizes away the exact rules that prevent defect escapes.
 2. **Quadratic/Linear Cache-Read Burn**: Across a $K$-turn tool loop, every turn re-reads the accumulated context prefix. Adding $\Delta \mathcal{T}_{\text{noise}}$ tokens on turn 2 costs $(K - 2) \cdot \Delta \mathcal{T}_{\text{noise}}$ in cumulative cache reads across the session. Keeping $L < 3{,}000$ tokens via `eat prime` and `eat read` cuts per-slice token burn by over 95%.
 
-#### The Entity-Attribute-Tag (the knowledge substrate) Hypergraph Architecture
+#### The Entity-Attribute-Tag (EAT) Hypergraph Architecture
 
-RDOM dissolves flat filesystems into a content-addressed silicon hypergraph: the **Entity-Attribute-Tag (the knowledge substrate)** substrate.
+RDOM dissolves flat filesystems into a content-addressed silicon hypergraph: the **Entity-Attribute-Tag (EAT)** substrate.
 
 ```text
 Traditional File-Centric Reality (Unindexed, High Scrap):
@@ -65,7 +65,7 @@ Traditional File-Centric Reality (Unindexed, High Scrap):
   ├── 1.2% Target Method (`ValidateSession`, 13 lines / 142 tokens)
   └── 98.8% Unrelated Methods, Imports, Boilerplate (Context Scrap)
 
-the knowledge substrate Silicon Knowledge Substrate (Surgical, Content-Addressed, <10ms):
+EAT Silicon Knowledge Substrate (Surgical, Content-Addressed, <10ms):
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Entity ID: symbol:auth.ValidateSession                                 │
 │ Subtype:   method                                                      │
@@ -82,9 +82,9 @@ the knowledge substrate Silicon Knowledge Substrate (Surgical, Content-Addressed
 └──────────────┘             └──────────────┘             └──────────────┘
 ```
 
-Formally, the the knowledge substrate substrate models the estate as a directed hypergraph:
+Formally, EAT substrate models the estate as a directed hypergraph:
 
-$$\mathcal{H}_{\text{the knowledge substrate}} = (\mathcal{E}, \mathcal{A}, \mathcal{T}, \mathcal{R})$$
+$$\mathcal{H}_{\text{EAT}} = (\mathcal{E}, \mathcal{A}, \mathcal{T}, \mathcal{R})$$
 
 Where:
 - **Entities ($\mathcal{E}$)**: Discrete silicon nodes - AST symbols (`symbol:...`), documentation and ADRs (`doc:...`), subsystems, and configuration units - each anchored by a content-addressed hash and a durable filesystem extended attribute (`dev.ravenhelm.editor.id`) that survives file renames and moves.
@@ -116,7 +116,7 @@ flowchart TD
         A5 --> A6["Hallucinated Imports & Quota Drain"]
     end
 
-    subgraph EATSubstrate["RDOM DP-20: Surgical the knowledge substrate Substrate Pipeline (<5% Context Used)"]
+    subgraph EATSubstrate["RDOM DP-20: Surgical EAT Substrate Pipeline (<5% Context Used)"]
         B1["Task Dispatched in .bare Worktree"] --> B2["eat prime <repo>\n(Reads AGENTS.md + Topology + ADRs)"]
         B2 --> B3["Deterministic <800 Token Packet"]
         B3 --> B4["State 3 Bullets (Purpose, Architecture, Constraints)\n& YIELD TURN IMMEDIATELY"]
@@ -136,7 +136,7 @@ flowchart TD
 
 ### Operational Mechanics & Step-by-Step Protocols
 
-#### The 5-Command the knowledge substrate Operator Interface
+#### The 5-Command EAT Operator Interface
 
 Every engineer and coding agent navigates the estate through five deterministic commands:
 
@@ -228,9 +228,9 @@ Dissolves any repository, notes folder (`~/notes`), or docs tree (`~/docs`) into
 eat ingest ~/src/build.ravenhelm.dev/platform/fleet-cli/main --tag runestack --stamp
 ```
 
-#### Context Budget Arithmetic: Raw Crawling vs. the knowledge substrate Substrate
+#### Context Budget Arithmetic: Raw Crawling vs. EAT Substrate
 
-| Metric / Operation | Naive Directory & File Crawling | RDOM the knowledge substrate Substrate (`DP-20`) | Measured Improvement |
+| Metric / Operation | Naive Directory & File Crawling | RDOM EAT Substrate (`DP-20`) | Measured Improvement |
 |:---|:---|:---|:---|
 | **Repo Orientation** | 45,000 - 120,000 tokens (`list_dir` + `git worktree list`) | **$<800$ tokens** (`eat prime <repo>`) | **99.3% Token Reduction** |
 | **Symbol Read** | 8,000 - 25,000 tokens (whole-file `read_file`) | **100 - 400 tokens** (`eat read <id>`) | **98.4% Token Reduction** |
@@ -264,13 +264,13 @@ eat ingest ~/src/build.ravenhelm.dev/platform/fleet-cli/main --tag runestack --s
 
 ### Upstream & Downstream Integration (The Sovereign Triad)
 
-The the knowledge substrate substrate is the shared memory spine across **RLOM**, **RDOM**, and **RROM**:
+The EAT substrate is the shared memory spine across **RLOM**, **RDOM**, and **RROM**:
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
 │ UPSTREAM: Ravenhelm Linear Operating Methodology (RLOM)                │
 │ Work Graph & Topological Work Hierarchy                                │
-│ - Issues (`RAV-<id>`) pin exact the knowledge substrate target entity IDs (`symbol:...`).  │
+│ - Issues (`RAV-<id>`) pin exact EAT target entity IDs (`symbol:...`).  │
 │ - Pre-compiled `<800` token `eat digest` attached at intake.           │
 └────────────────────────────────────┬───────────────────────────────────┘
                                      │ Surgical Context Packet
@@ -295,7 +295,7 @@ The the knowledge substrate substrate is the shared memory spine across **RLOM**
 
 #### Upstream RLOM Interface: Entity-Pinned Work Items
 
-When `the fleet court` or an architect intakes a tracked issue (`RAV-<id>`), the issue specification names the exact the knowledge substrate entity identifiers (`symbol:...`, `doc:adr-...`) and blast radius paths $\mathcal{B}(v)$. When a `Bounded Implementer` slice launches, it does not search for where to start; it calls `eat read` on the pinned entity ID on turn 1.
+When the fleet court or an architect intakes a tracked issue (`RAV-<id>`), the issue specification names the exact EAT entity identifiers (`symbol:...`, `doc:adr-...`) and blast radius paths $\mathcal{B}(v)$. When a `Bounded Implementer` slice launches, it does not search for where to start; it calls `eat read` on the pinned entity ID on turn 1.
 
 #### Downstream RROM Interface: Post-Merge Silicon Re-Indexing
 
@@ -308,7 +308,7 @@ When a pull request squash-merges to `main` (**DP-23**) and triggers the immutab
 > **Where an agent layer transforms this practice**:
 > - **Continuous AST & Hyperedge Indexing**: Background ingestion workers run `eat ingest --stamp` across all 222+ `.bare` repositories, maintaining `<10ms` byte-range maps and cross-repo Yggdrasil edges.
 > - **Disciplined Turn-Yield Orientation**: Worker slices prime in `<800` tokens, report the 3-bullet mental model, and wait for operator steering without wasting a single token on unsolicited directory crawls or `git worktree list` dumps.
-> - **Loop-Breaker & Quota Protection**: Supervisory monitors (`Skoll Arbiter` and `the fleet court`) enforce context hygiene so slices never hit the 78% compaction cliff or drain fleet cache-read quota.
+> - **Loop-Breaker & Quota Protection**: Supervisory monitors (`Skoll Arbiter` and the fleet court) enforce context hygiene so slices never hit the 78% compaction cliff or drain fleet cache-read quota.
 >
 > **What the human architect keeps**:
 > - **Authoring Repository Law (`AGENTS.md`)**: Defining the authoritative purpose, architectural boundaries, and active constraints that `eat prime` extracts.

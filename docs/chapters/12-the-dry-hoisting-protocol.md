@@ -145,7 +145,7 @@ Principle **DP-15 (The Sovereign Consumption Rule)** closes this loophole:
 RDOM enforces consumption through two machine-readable contracts and an explicit exemption gate:
 
 1. **The Supply-Side Surface Catalog (`registry/library-surfaces.json`)**:
-   Enumerates the canonical, hoisted libraries and scaffolds across the estate (e.g., `Project Factory` authz routing, `OpenBao` AppRole client, `the knowledge substrate` indexing bindings, standard telemetry emitters).
+   Enumerates the canonical, hoisted libraries and scaffolds across the estate (e.g., `Project Factory` authz routing, `OpenBao` AppRole client, `EAT` indexing bindings, standard telemetry emitters).
 2. **The Demand-Side Lane Floor (`registry/lane-consumption.json`)**:
    Defines which canonical surfaces are mandatory for each class of repository (e.g., every K3s service on `prod-cluster` must consume the canonical health/metrics surface and `Project Factory` authz scaffold; every CLI tool on Rail B must consume the standard version/provenance surface).
 3. **The Explicit `consumes_exemption` Declaration**:
@@ -211,7 +211,7 @@ The DRY Hoisting Protocol links **RLOM** portfolio hygiene to **RROM** artifact 
 > **Augmentation Surface - Anti-Snowflake Compilation**
 >
 > **Where an agent layer transforms this practice:**
-> 1. **Pre-Wave DAG Duplication Scan**: Before Wave 0 opens, an architecture agent scans the `Produces` and file-path targets across every task in the draft plan alongside the `the knowledge substrate` knowledge graph (`eat find`, `eat connections`). It flags any capability being built in two or more places and checks whether an existing surface in `library-surfaces.json` or a diagnosed defect (like the **the reference service** `routes.ts` receipts) already defines the interface.
+> 1. **Pre-Wave DAG Duplication Scan**: Before Wave 0 opens, an architecture agent scans the `Produces` and file-path targets across every task in the draft plan alongside the `EAT` knowledge graph (`eat find`, `eat connections`). It flags any capability being built in two or more places and checks whether an existing surface in `library-surfaces.json` or a diagnosed defect (like the **the reference service** `routes.ts` receipts) already defines the interface.
 > 2. **Automated Hoist / Extraction Graph Rewiring**: Based on the Hoist-vs-Defer classification, the planner agent rewrites the DAG table of contents - either inserting the upstream hoist node in Wave $W_{k-1}$ or inserting the explicit extraction node between Consumer 1 and Consumer 2.
 > 3. **Advisory & CI Consumption Gate (`the CI bot`)**: During pull request review, `the CI bot` inspects diffs for hand-rolled authz, HTTP, or database boilerplate that duplicates a canonical estate surface, blocking silent snowflake proliferation before merge (**DP-15**, **DP-23**).
 >

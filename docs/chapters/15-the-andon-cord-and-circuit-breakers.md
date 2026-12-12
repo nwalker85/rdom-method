@@ -164,7 +164,7 @@ set -euo pipefail
 QUERY="${1:?Usage: rdom-absence-sweep.sh <pattern> [repo_bare_root]}"
 REPO_ROOT="${2:-$(pwd)}"
 
-echo "==> [Tier 1] Sweeping live the agent runner slice momentum & dirty worktrees..."
+echo "==> [Tier 1] Sweeping live the runner slice momentum & dirty worktrees..."
 doom momentum --quiet || true
 
 for wt in $(git -C "${REPO_ROOT}" worktree list --porcelain | awk '/^worktree /{print $2}'); do
@@ -220,7 +220,7 @@ An Andon stop is mandatory the instant any of six conditions appear:
 
 ##### Step 2: Pull the Cord (Structured Escalation)
 
-The worker immediately stops typing implementation code, marks its tracked issue `Blocked`, and raises a high-priority court card to `the fleet court`:
+The worker immediately stops typing implementation code, marks its tracked issue `Blocked`, and raises a high-priority court card to the fleet court:
 
 ```yaml
 andon_event:
@@ -276,7 +276,7 @@ Once the upstream fix lands on `origin/main` and clears its wave gate (**DP-7**)
 
 #### 2. Misreading `sessions=0` as Unused (`2026-10-08`)
 
-- **The Pathology**: Looking at a tmux or `the fleet court` summary metric showing `sessions=0` (zero attached terminal clients) and closing two live windows that were actively holding running worker panes and context.
+- **The Pathology**: Looking at a tmux or the fleet court summary metric showing `sessions=0` (zero attached terminal clients) and closing two live windows that were actively holding running worker panes and context.
 - **The Destruction**: Active agent slices are killed mid-flight, severing running processes and stranding dirty worktree state.
 - **The RDOM Remedy**: Check attached windows, live pane PIDs, and worktree dirtiness before tearing down any workspace container.
 
@@ -337,7 +337,7 @@ When an Andon cord is pulled on a wave in RDOM, downstream RROM promotion is fro
 > **Augmentation Surface - AI Agent & Human Roles**
 >
 > **Where an agent layer transforms this practice**:
-> - **Automated Pre-Park Momentum Sweeps**: Before `the fleet court` parks or recycles any worker slice, it automatically runs `doom momentum`, checks `git status --porcelain`, and commits any dirty lines to a `wip/<issue>-<slug>` branch (**DP-22**) so uncommitted fixes like the `owl` hardware JPEG encoder are never buried.
+> - **Automated Pre-Park Momentum Sweeps**: Before the fleet court parks or recycles any worker slice, it automatically runs `doom momentum`, checks `git status --porcelain`, and commits any dirty lines to a `wip/<issue>-<slug>` branch (**DP-22**) so uncommitted fixes like the `owl` hardware JPEG encoder are never buried.
 > - **Four-Tier Absence Search**: Research agents querying whether a capability or fix exists automatically sweep dirty worktrees, `~/.claude/projects/-Users-nate/*.jsonl` transcripts, `.bare` reflogs, and remote refs before reporting findings.
 > - **Instant Blast-Radius Circuit Breaking**: If a `Bounded Implementer` attempts to touch a file outside its declared $\mathcal{B}(v)$ or import an internal mock library across a wave boundary, the harness trips **DP-5** immediately.
 >

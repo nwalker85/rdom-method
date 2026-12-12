@@ -3,7 +3,7 @@
 
 ## Chapter 18 - The Sovereign Engineering Organization: Operating Human-Agent Fleets
 
-On 2026-09-14, court decision card `dr-8` landed on the supervisor docket in `the fleet court` with a seemingly innocent architectural question about **Draupnir** (the estate's cryptographic signing and credential issuance ring): how should Draupnir be configured to allow *"unattended issuance with no human signer"* so autonomous pipelines could mint production trust anchors without waiting on an operator?
+On 2026-09-14, court decision card `dr-8` landed on the supervisor docket in the fleet court with a seemingly innocent architectural question about **Draupnir** (the estate's cryptographic signing and credential issuance ring): how should Draupnir be configured to allow *"unattended issuance with no human signer"* so autonomous pipelines could mint production trust anchors without waiting on an operator?
 
 The ruling came back in sequence `859` in two sentences that define the entire boundary between human authority and machine execution: **"the entire point is accountability being attributed to the human actor. this shouldnt have even been a question."**
 
@@ -25,7 +25,7 @@ Both failed under real estate load in September 2026:
 
 1. **Why Homogeneous Frontier Swarms Drain the Tank (`anthropic-quota-drain-is-fable-and-fleet-cache-reads.md`)**: Running Opus/Fable-class models on twenty parallel coding slices simultaneously replay-reading bloated context windows drained API rate-limit quotas in hours while producing no better bounded code than a properly primed Sonnet worker. Worse, giving a worker slice open-ended architectural latitude caused the "seed thinker's branch-down trap": a slice asked to fix a supervisor boundary descended into PKI, branched out through an identity stack, drafted a platform rewrite, and never returned to the root task.
 2. **Why Model Stratification Works (`fable-supervisor-sonnet-workers.md`)**: The fix separated the **Supervisor / Architect Seat** from the **Bounded Implementer Slice**:
-   - **Fable holds the Supervisor Seat (`the fleet court`)**: Responsible for cross-estate DAG compilation, topological wave gating, court card escalation, planning-time DRY hoisting, and cross-repo hyperedge synthesis.
+   - **Fable holds the Supervisor Seat (the fleet court)**: Responsible for cross-estate DAG compilation, topological wave gating, court card escalation, planning-time DRY hoisting, and cross-repo hyperedge synthesis.
    - **Sonnet runs the Bounded Implementer Slices**: Placed inside a single `.bare` sibling worktree (**DP-19**), primed in $<800$ tokens via `eat prime` (**DP-20**), constrained to a disjoint spatial blast radius $\mathcal{B}(v)$ (**DP-3**), and executing a tight Red-Green-Refactor loop (**DP-8**).
 3. **Why Agents Never Click the Merge or Cutover Button (`dr-8` seq 859 & `2026-09-21` Yggdrasil Gate)**: On 2026-09-21, two Yggdrasil ADRs and `WALKER` round two flipped to `Done` in the tracker, and the fleet supervisor declared the architectural gate cleared. The operator stopped the line immediately: *"not cleared by a long shot"* - a ratified decision document is not a running runtime. An agent may author the diff, run the live testcontainers, and attach the Triad of Proof receipt, but **accountability is non-delegably attributed to the human actor**. Only the human architect approves a merge to `main` (**DP-23**), authorizes a production cutover, or signs a elevation-broker elevation token.
 
@@ -50,7 +50,7 @@ The Sovereign Engineering Organization is built on one architectural thesis: **d
         ┌─────────────────────────────┼─────────────────────────────┐
         ▼                             ▼                             ▼
 [ BOUNDED IMPLEMENTERS ]   [ RESEARCH / DOC AGENTS ]   [ INCIDENT RESPONDERS ]
-  (Sonnet Worker Slices)     (Read-Only the knowledge substrate & Log        (Hotfix & Quarantine
+  (Sonnet Worker Slices)     (Read-Only EAT & Log        (Hotfix & Quarantine
   1 Worktree / PR (DP-19)     Reconnaissance)             Slices under DP-12)
   eat prime <800t (DP-20)    4-Tier Absence Sweeps       Live System Probes
   Disjoint B(v) (DP-3)       ADR & Runbook Sync          Digest Rollback Prep
@@ -89,8 +89,8 @@ Old Norse *dómr* and Old English *dōm* (*doom*) are the same root word: *"what
 ```
 
 1. **Book I - RLOM (The Work Graph)**: Governs intent across the **Topological Work Hierarchy** - from **Strategic Invariants** and **Quarterly Engineering Contracts** down through **Deliverables**, **Issues (`RAV-<id>`)**, and **Atomic Commits**. It prevents the backlog from drifting into 14 workflow states and ~160 ad-hoc labels, and enforces the `Validation` gate so no issue transitions to `Done` until code is proven running in production.
-2. **Book II - RDOM (The Factory Floor)**: Governs concurrent human and agent execution under **The Ehwaz Doctrine (ᛖ)** (ratified 2026-09-16). It compiles work into a Directed Acyclic Graph $G = (V, E)$, partitions tasks into collision-free topological waves $W_0 \dots W_K$, hoists shared foundations at planning time (`2026-09-21`), isolates every pull request in a disposable `.bare` sibling worktree, primes context in $<800$ tokens via `the knowledge substrate`, and gates every wave transition behind falsifiable Six Sigma checks.
-3. **Book III - RROM (The Custody Gate)**: Governs artifact custody, deployment, and security elevation under **ADR-0007 ("Builds are the unit; releases are names")** and **Action-Hash Elevation **. Every merge to `main` builds once into an immutable Harbor OCI image (`:b<N>`); releases promote that exact digest across K3s (`platform-gitops`), workstation CLIs (`homebrew-tap`), and edge appliances (`desktop-app`) without ever rebuilding source code.
+2. **Book II - RDOM (The Factory Floor)**: Governs concurrent human and agent execution under **The Ehwaz Doctrine (ᛖ)** (ratified 2026-09-16). It compiles work into a Directed Acyclic Graph $G = (V, E)$, partitions tasks into collision-free topological waves $W_0 \dots W_K$, hoists shared foundations at planning time (`2026-09-21`), isolates every pull request in a disposable `.bare` sibling worktree, primes context in $<800$ tokens via `EAT`, and gates every wave transition behind falsifiable Six Sigma checks.
+3. **Book III - RROM (The Custody Gate)**: Governs artifact custody, deployment, and security elevation under **ADR-0007 ("Builds are the unit; releases are names")** and **Action-Hash Elevation**. Every merge to `main` builds once into an immutable Harbor OCI image (`:b<N>`); releases promote that exact digest across K3s (`platform-gitops`), workstation CLIs (`homebrew-tap`), and edge appliances (`desktop-app`) without ever rebuilding source code.
 
 #### The Four Operational Contracts (Replacing Tribal Lore)
 
@@ -101,7 +101,7 @@ Every repository and agent slice in the organization is governed by **The Four O
 | **1. Repository Law** | Root `AGENTS.md` + `.agents/` | Authoritative build/test commands, forbidden patterns (no `sed -i`, no `tail -5` pipe masking, no `git stash`), and local subsystem invariants. Travels with code in PRs. |
 | **2. The Cadence Ledger** | Work Graph + **13-Week Engineering Cadence** | Binds every branch and PR to a tracked `RAV-<id>` issue, tracks critical-chain buffer consumption, and governs the **Quarterly Invariant Review**, **Monthly Architecture Review**, and **Daily Fleet Sweep (Morning Muster)**. |
 | **3. The Architecture Record** | `docs/adr/` + Outline Runbooks | Ratified Architecture Decision Records (ADRs) required before any cutover or substrate change (ADR-011), paired with executable operational runbooks. |
-| **4. Fleet Custody & Routing** | `skills/dispatch` + `.bare` Custody + `the fleet court` | Maps logical responsibilities (`Supervisor`, `Bounded Implementer`, `Independent Verifier`, `Delivery Closer`) to audited harness bindings and isolated `.bare` sibling worktrees. |
+| **4. Fleet Custody & Routing** | `skills/dispatch` + `.bare` Custody + the fleet court | Maps logical responsibilities (`Supervisor`, `Bounded Implementer`, `Independent Verifier`, `Delivery Closer`) to audited harness bindings and isolated `.bare` sibling worktrees. |
 
 #### The Canonical Dispatch Roster & Separation of Powers
 
@@ -109,7 +109,7 @@ Why does RDOM enforce strict role separation across its agent bindings rather th
 
 In RDOM, work routes through five canonical logical roles enforced by the `dispatch` matrix:
 
-1. **Supervisor / Architect (`the fleet court` / Fable + Human Operator)**: Owns topological DAG compilation (**DP-1**), wave scheduling (**DP-2**), planning-time DRY hoisting (**DP-13**), court card adjudication, and **exclusive, non-delegable merge execution** (**DP-23**). Because only the session that received human approval first-hand can verify that approval, merge execution is never delegated to a downstream worker.
+1. **Supervisor / Architect (the fleet court / Fable + Human Operator)**: Owns topological DAG compilation (**DP-1**), wave scheduling (**DP-2**), planning-time DRY hoisting (**DP-13**), court card adjudication, and **exclusive, non-delegable merge execution** (**DP-23**). Because only the session that received human approval first-hand can verify that approval, merge execution is never delegated to a downstream worker.
 2. **Bounded Implementer (`coding-agent` / Sonnet Worker Slice)**: Operates inside a dedicated `.bare` sibling worktree (`One Worktree Per PR`, **DP-19**) with a disjoint file blast radius $\mathcal{B}(v)$ (**DP-3**). Primes via `eat prime` (**DP-20**), writes failing tests first (**DP-8**), verifies against live containers (**DP-10**), checkpoints via `WIP:` commits (**DP-22**), and opens the PR. Never merges its own PR; never self-certifies `Done`.
 3. **Documentation & Research Agent (`research` / Read-Only Slice)**: Executes 4-tier absence sweeps (dirty worktrees, `~/.claude/projects/-Users-nate/*.jsonl` transcripts, `.bare` reflogs, remote refs), traverses `eat connections`, and synchronizes `AGENTS.md`, OpenAPI/Protobuf specs, and Outline runbooks (**DP-11**). Runs in read-only custody so reconnaissance can never mutate production state.
 4. **Independent Verifier / Gatekeeper (`the CI bot` + Wave Gate Runner)**: Audits the pull request from an independent context window that shares zero conversational history with the author slice. Runs 2-argument `git merge-tree --write-tree`, verifies harness calibration, checks caller-to-symbol entrypoint reachability (`2026-09-09` Ten Ghosts guard), and attests the Triad of Proof (**DP-7**, **DP-11**).
@@ -119,7 +119,7 @@ In RDOM, work routes through five canonical logical roles enforced by the `dispa
 flowchart TD
     subgraph Intake["1. Strategic Demand & Cadence Ledger (RLOM)"]
         A_Inv["Strategic Invariant / Quarterly Contract"] --> A_Issue["Topological Decomposition to Issues (RAV-ID)"]
-        A_Issue --> A_DoR{"Definition of Ready (DoR)\n+ the knowledge substrate Entity Pinning"}
+        A_Issue --> A_DoR{"Definition of Ready (DoR)\n+ EAT Entity Pinning"}
     end
 
     subgraph Planning["2. Ehwaz Doctrine Wave Compilation (the fleet court Supervisor)"]
@@ -175,7 +175,7 @@ To keep the Four-Dimensional Scorecard anchored in physical reality without drow
 
 1. **The Quarterly Invariant Review**: Aligns **Strategic Invariants** and **Quarterly Engineering Contracts** across the 13-Week Engineering Cadence. Audits the estate's Four-Dimensional Scorecard, retires obsolete subsystems, and ratifies cross-platform roadmap waves.
 2. **The Monthly Architecture Review**: Audits the **Architecture Record** (`docs/adr/`), reviews cutover readiness under ADR-011 (never replacing a deployed service's architecture, datastore, or transport without a ratified ADR, data-migration plan, and loud decommission), and reconciles `.bare` custody health across all 222+ repository units.
-3. **The Daily Fleet Sweep (Morning Muster)**: The operator and `the fleet court` supervisor sweep the active factory floor:
+3. **The Daily Fleet Sweep (Morning Muster)**: The operator and the fleet court supervisor sweep the active factory floor:
    - Drain and act on every answered court decision card immediately (`act-on-card-answers-the-turn-they-arrive.md`, preventing the 16-hour stall of `2026-10-01`).
    - Run `doom momentum --quiet` across all active worktrees to rescue uncommitted silicon (`fleet-cli/rav-1541-dashboard` 277 lines; `owl` hardware JPEG diff) before parking or pruning any slice.
    - Verify that every PR merged in the last 24 hours has completed its **merge-then-deploy** rail (`platform-gitops` and `homebrew-tap`) and is proven reachable in production.
@@ -194,7 +194,7 @@ To keep the Four-Dimensional Scorecard anchored in physical reality without drow
 
    ┌──────────────────────────────┐         ┌──────────────────────────────┐
    │ Homogeneous Frontier Swarms  │         │ Fable Supervisor + Sonnet    │
-   │ 20 Opus slices crawling dirs │ ======> │ Workers + <800t the knowledge substrate Priming  │
+   │ 20 Opus slices crawling dirs │ ======> │ Workers + <800t EAT Priming  │
    │ & draining API cache quota   │         │ in disjoint .bare worktrees  │
    └──────────────────────────────┘         └──────────────────────────────┘
 
@@ -215,7 +215,7 @@ To keep the Four-Dimensional Scorecard anchored in physical reality without drow
 
 - **The Pathology**: Designing an automated pipeline or agent role that issues production trust anchors, approves its own elevation requests, or merges its own pull requests without a human signer in the loop.
 - **The Destruction**: When an autonomous loop hallucinates or compromises a boundary, accountability evaporates into "the model did it," and blast radius is unbounded.
-- **The Sovereign Antidote**: **Accountability is always attributed to the human actor.** Agents prepare diffs, run falsifiable checks, and assemble receipts; the human architect holds non-delegable merge sovereignty (**DP-23**) and cryptographically signs privileged mutations via **Action-Hash Elevation **.
+- **The Sovereign Antidote**: **Accountability is always attributed to the human actor.** Agents prepare diffs, run falsifiable checks, and assemble receipts; the human architect holds non-delegable merge sovereignty (**DP-23**) and cryptographically signs privileged mutations via **Action-Hash Elevation**.
 
 #### 2. The Uncontested Cutover (The Bifröst Lesson - ADR-011)
 
@@ -235,8 +235,8 @@ To keep the Four-Dimensional Scorecard anchored in physical reality without drow
 
 From a single sovereign architect operating a thirty-slice workstation fleet to a two-hundred-engineer enterprise running across multi-region clusters, the loop is identical:
 
-1. **Intent Enters the Work Graph (RLOM)**: A **Strategic Invariant** decomposes into a **Quarterly Engineering Contract**, a **Deliverable**, and a dependency-linked set of **Issues (`RAV-<id>`)** with pinned the knowledge substrate entity IDs.
-2. **Waves Open on the Factory Floor (RDOM)**: `the fleet court` (Fable on the supervisor seat) compiles the Tarjan DAG (**DP-1**), hoists shared foundations via the **Hoist-vs-Defer Test** (**DP-13**, **DP-14**), and dispatches Wave $W_k$ across **Bounded Implementer** slices (Sonnet) in isolated `.bare` sibling worktrees (**DP-19**).
+1. **Intent Enters the Work Graph (RLOM)**: A **Strategic Invariant** decomposes into a **Quarterly Engineering Contract**, a **Deliverable**, and a dependency-linked set of **Issues (`RAV-<id>`)** with pinned EAT entity IDs.
+2. **Waves Open on the Factory Floor (RDOM)**: the fleet court (Fable on the supervisor seat) compiles the Tarjan DAG (**DP-1**), hoists shared foundations via the **Hoist-vs-Defer Test** (**DP-13**, **DP-14**), and dispatches Wave $W_k$ across **Bounded Implementer** slices (Sonnet) in isolated `.bare` sibling worktrees (**DP-19**).
 3. **Silicon Is Cut & Falsifiably Verified (RDOM)**: Each slice primes in $<800$ tokens via `eat prime` (**DP-20**), executes Red-Green-Refactor TDD (**DP-8**) with zero-cost `Granularity::Exact` test runs (**DP-9**), and clears the 5-Phase Six Sigma Wave Boundary Gate (**DP-7**, **DP-10**, **DP-11**).
 4. **Human Merge Triggers Immutable Custody (RROM)**: The human architect inspects the Triad of Proof receipt and squash-merges the PR to `main` (**DP-23**). The worktree is custody-proved and pruned (**DP-24**). Merge to `main` triggers `.forgejo/workflows/build.yml` to compile the immutable Harbor OCI artifact `:b<N>` (**ADR-0007**), promotes it through `platform-gitops` and `homebrew-tap`, proves the live daemon running in production, and only then transitions the RLOM issue from `Validation` to `Done`.
 
@@ -245,7 +245,7 @@ From a single sovereign architect operating a thirty-slice workstation fleet to 
 > **Augmentation Surface - The Sovereign Architect & The Fleet**
 >
 > **Where an agent layer transforms this practice**:
-> - **Fable on the Supervisor Seat (`the fleet court`)**: Maintains the cross-estate DAG, monitors critical-chain buffers, sweeps worktree momentum (`doom momentum`), and enforces zero-collision blast radii across parallel waves.
+> - **Fable on the Supervisor Seat (the fleet court)**: Maintains the cross-estate DAG, monitors critical-chain buffers, sweeps worktree momentum (`doom momentum`), and enforces zero-collision blast radii across parallel waves.
 > - **Sonnet on the Bounded Worker Slices**: Executes surgical AST edits via `eat read`, writes failing tests first, and attaches live container execution receipts within isolated `.bare` sibling worktrees.
 > - **Independent Gatekeepers (`the CI bot` & CI Airlocks)**: Verify 2-arg `git merge-tree --write-tree`, harness calibration, and entrypoint-to-symbol reachability before requesting human review.
 >

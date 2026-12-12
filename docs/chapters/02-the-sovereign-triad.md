@@ -13,7 +13,7 @@ Those three failures happened at three different seams of the engineering lifecy
 
 Most organizations try to paper over these seams with standup rituals, release-train spreadsheets, and post-mortem action items nobody reads twice. When you introduce autonomous AI coding slices into that gap, the failure rate goes vertical. An agent has no intuition for whether a feature is actually reachable by a user; it optimizes for the literal boundary you gave it. Give it an unverified work item and it will write code against a fantasy. Give it a unit-test gate without a reachability gate and it will ship 46 KB of dead weight with 100% test coverage.
 
-The **Sovereign Triad** closes those seams by treating intent, execution, and release custody as three interlocking law codes - three *dōmbócs*. Old Norse *dómr* and Old English *dōm* (doom) are the exact same word: *"what is laid down; the judgment."* When King Alfred compiled the laws of Wessex, he called the book the *dōmbōc*. In the Ravenhelm estate, a the agent runner worker slice is literally a bounded container of judgment, and the three books of this trilogy are the three *dōmbócs* that govern the work from the first intake ticket to the live production pod:
+The **Sovereign Triad** closes those seams by treating intent, execution, and release custody as three interlocking law codes - three *dōmbócs*. Old Norse *dómr* and Old English *dōm* (doom) are the exact same word: *"what is laid down; the judgment."* When King Alfred compiled the laws of Wessex, he called the book the *dōmbōc*. In the Ravenhelm estate, a worker slice is literally a bounded container of judgment, and the three books of this trilogy are the three *dōmbócs* that govern the work from the first intake ticket to the live production pod:
 
 ```
        BOOK I: INTENT                  BOOK II: EXECUTION                 BOOK III: CUSTODY
@@ -90,17 +90,17 @@ Governed by twenty-nine principles (`P-1` through `P-29`), the **Ravenhelm Linea
 
 #### 2. Book II: RDOM - Execution, Concurrency, and the Factory Floor
 
-Governed by twenty-four principles (**DP-1** through **DP-24**), the **Ravenhelm Development Operations Methodology (RDOM)** owns the factory floor where human architects and the agent runner worker slices turn ready tickets into verified commits.
+Governed by twenty-four principles (**DP-1** through **DP-24**), the **Ravenhelm Development Operations Methodology (RDOM)** owns the factory floor where human architects and worker slices turn ready tickets into verified commits.
 
 - **The Core Axiom:** *"Concurrency is earned through topological proof; quality is gated by verified green."* Wave $W_{k+1}$ never opens on a promise; only on verified green (**DP-7**).
-- **Jurisdiction & Boundary:** RDOM owns *how* code is planned, isolated, written, and proven before it touches `main`. It takes a batch of ready RLOM issues, runs a planning-time DRY scan to hoist shared crates (**DP-13**, **DP-14**), partitions the DAG into collision-free Ehwaz waves (**DP-2**, **DP-3**), dispatches workers into isolated `.bare/` worktrees primed with `<800`-token the knowledge substrate digests (**DP-19**, **DP-20**), and blocks every PR that lacks passing live-system tests, updated docs, and a showcase transcript (**DP-10**, **DP-11**, **DP-23**). RDOM stops at the squash-merge to `main`. It never SSHes into `ops-host` to edit a running container (**DP-21**).
+- **Jurisdiction & Boundary:** RDOM owns *how* code is planned, isolated, written, and proven before it touches `main`. It takes a batch of ready RLOM issues, runs a planning-time DRY scan to hoist shared crates (**DP-13**, **DP-14**), partitions the DAG into collision-free Ehwaz waves (**DP-2**, **DP-3**), dispatches workers into isolated `.bare/` worktrees primed with `<800`-token EAT digests (**DP-19**, **DP-20**), and blocks every PR that lacks passing live-system tests, updated docs, and a showcase transcript (**DP-10**, **DP-11**, **DP-23**). RDOM stops at the squash-merge to `main`. It never SSHes into `ops-host` to edit a running container (**DP-21**).
 
 #### 3. Book III: RROM - Release, Artifact Custody, and the Three Rails
 
 Governed by sixteen release principles (`RP-1` through `RP-16`) anchored in **ADR-0007**, the **Ravenhelm Release Operations Methodology (RROM)** takes over the instant a commit lands on `main`.
 
 - **The Core Axiom:** *"Builds are the unit; releases are names."*
-- **Jurisdiction & Boundary:** RROM owns *artifact custody, promotion, and live runtime truth*. On merge to `main`, `.forgejo/workflows/build.yml` compiles the source once and pushes an immutable image to Harbor with a monotonic build tag (`:b<N>@sha256:...`). When a release is cut, RROM never rebuilds from source; it retags the proven `:b<N>` digest and promotes it across three physical rails: **Rail A** (prod-cluster K3s via `platform-gitops` Argo CD, modeled on **the reference service**), **Rail B** (workstation CLI formulae in `homebrew-tap` via sandbox `inreplace`, modeled on **telemetry-cli/fleet-cli**), and **Rail C** (Minisign-verified OTA tarballs, modeled on **the desktop application**). RROM also enforces zero-ambient privilege via **Action-Hash Elevation ** and OpenBao AppRoles.
+- **Jurisdiction & Boundary:** RROM owns *artifact custody, promotion, and live runtime truth*. On merge to `main`, `.forgejo/workflows/build.yml` compiles the source once and pushes an immutable image to Harbor with a monotonic build tag (`:b<N>@sha256:...`). When a release is cut, RROM never rebuilds from source; it retags the proven `:b<N>` digest and promotes it across three physical rails: **Rail A** (prod-cluster K3s via `platform-gitops` Argo CD, modeled on **the reference service**), **Rail B** (workstation CLI formulae in `homebrew-tap` via sandbox `inreplace`, modeled on **telemetry-cli/fleet-cli**), and **Rail C** (Minisign-verified OTA tarballs, modeled on **the desktop application**). RROM also enforces zero-ambient privilege via **Action-Hash Elevation** and OpenBao AppRoles.
 
 #### The Law of Non-Overlapping Sovereignty
 
@@ -162,7 +162,7 @@ When any one of the three *dōmbócs* is missing or bypassed, the remaining two 
 
 - **The Incident (2026-09-21):** Two Yggdrasil ADRs and the round-two `WALKER` design issues were marked `Done` in the tracker. The supervisor treated `Done` on the design tickets as proof that the upstream substrate existed, and prepared to launch the dependent implementation wave in RDOM.
 - **The Mechanism of Corruption:** RLOM failed to separate *Decision Ratified* (an ADR merged to markdown) from *Substrate Running* (a crate compiled and serving). Because RDOM trusts upstream `Done` edges to unlock Wave $W_{k+1}$, a lie in the RLOM graph tricks RDOM into dispatching workers into a void where they either stall or invent fake stubs.
-- **The Structural Fix:** RLOM issues that produce paper decisions cannot sit as the sole blocker on a code consumer; an explicit implementation issue must sit between the ADR and the downstream wave, and `the fleet court` verifies the artifact exists before opening Wave $W_{k+1}$.
+- **The Structural Fix:** RLOM issues that produce paper decisions cannot sit as the sole blocker on a code consumer; an explicit implementation issue must sit between the ADR and the downstream wave, and the fleet court verifies the artifact exists before opening Wave $W_{k+1}$.
 
 #### Forensic Case 2: The Ten Ghosts of 2026-09-09 (RDOM Corrupting RROM)
 
@@ -192,8 +192,8 @@ Running three rigorous *dōmbócs* by hand across 217 repositories would drown a
 >
 > Where an agent layer transforms this practice:
 >
-> 1. **RLOM $\to$ RDOM Compilation:** `the fleet court` inspects tracked issues in `Ready`, verifies that upstream dependencies are genuinely running (not merely merged on paper), synthesizes the Ehwaz wave DAG ($G = (V, E)$), and flags duplicate capabilities for planning-time DRY hoisting (**DP-1**, **DP-13**).
-> 2. **RDOM Worktree & Context Provisioning:** For every task in the open wave $W_k$, `the agent runner` creates an isolated worktree off `.bare/` (**DP-19**) and injects an `<800`-token `eat prime` topological digest so the worker slice starts coding in seconds without directory crawling (**DP-20**).
+> 1. **RLOM $\to$ RDOM Compilation:** the fleet court inspects tracked issues in `Ready`, verifies that upstream dependencies are genuinely running (not merely merged on paper), synthesizes the Ehwaz wave DAG ($G = (V, E)$), and flags duplicate capabilities for planning-time DRY hoisting (**DP-1**, **DP-13**).
+> 2. **RDOM Worktree & Context Provisioning:** For every task in the open wave $W_k$, `the runner` creates an isolated worktree off `.bare/` (**DP-19**) and injects an `<800`-token `eat prime` topological digest so the worker slice starts coding in seconds without directory crawling (**DP-20**).
 > 3. **Six Sigma Gate & Caller Parity:** Before a PR can be marked ready for human merge approval, CI and **the CI bot** verify live-system tests (**DP-10**), check that new symbols have real callers outside `tests/`, and confirm the Triad of Proof (**DP-11**).
 > 4. **RROM Promotion & RLOM Closure:** Once the human supervisor merges the PR, Forgejo Actions builds `:b<N>@sha256:...` in Harbor, promotes the digest across Rail A (`platform-gitops`) and Rail B (`homebrew-tap`), executes the live reachability probe, and posts the receipt back to the tracker so the issue can close from `Validation` to `Done`.
 >
@@ -201,7 +201,7 @@ Running three rigorous *dōmbócs* by hand across 217 repositories would drown a
 >
 > - **Intent Ratification (RLOM):** Deciding which Strategic Invariants and Quarterly Engineering Contracts get funded and built.
 > - **Hoist & Merge Authority (RDOM):** Ruling on Hoist-vs-Defer boundaries (**DP-14**) and personally approving and merging every pull request (**DP-23**).
-> - **Cutover & Elevation Authority (RROM):** Authorizing architectural cutovers (ADR-011) and signing cryptographic **Action-Hash Elevation ** grants when a release requires privileged execution.
+> - **Cutover & Elevation Authority (RROM):** Authorizing architectural cutovers (ADR-011) and signing cryptographic **Action-Hash Elevation** grants when a release requires privileged execution.
 
 <!-- RUBRIC_CHECK:
   structural: pass

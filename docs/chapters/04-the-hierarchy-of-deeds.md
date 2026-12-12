@@ -85,14 +85,14 @@ A **Strategic Invariant** defines the multi-year architectural boundary and comm
 
 #### Level 2: Program Initiative (Annual Horizon)
 
-A **Program Initiative** spans 12 months and translates a Strategic Invariant into a concrete platform spine across the 11-office Ravenhelm model: standing up the `prod-cluster` 3-node HA K3s cluster (`prod-a`, `prod-b`, `prod-c`), unifying the `mcp-gateway` MCP tool gateway, or dissolving the estate filesystem into the `the knowledge substrate` knowledge substrate. Every Program Initiative is anchored by a ratified Architecture Decision Record (ADR) and an explicit decommission plan for whatever legacy surface it replaces (ADR-011).
+A **Program Initiative** spans 12 months and translates a Strategic Invariant into a concrete platform spine across the 11-office Ravenhelm model: standing up the `prod-cluster` 3-node HA K3s cluster (`prod-a`, `prod-b`, `prod-c`), unifying the `mcp-gateway` MCP tool gateway, or dissolving the estate filesystem into the EAT knowledge substrate. Every Program Initiative is anchored by a ratified Architecture Decision Record (ADR) and an explicit decommission plan for whatever legacy surface it replaces (ADR-011).
 
 #### Level 3: Quarterly Engineering Contract (13-Week Cadence)
 
 The **Quarterly Engineering Contract** is the binding 13-week operational commitment ratified at the **Quarterly Invariant Review**. It replaces vague roadmap slides and story-point velocity theater with measurable targets across all four dimensions of the **Four-Dimensional Engineering Scorecard** (Chapter 6):
 
 - **Faster:** Lead time, PR cycle time, and Critical Chain wave latency (e.g., *Cut markdown and docs CI verification time from 9m23s to <15s via path filtering*).
-- **Bigger:** Fleet concurrency and wave width (e.g., *Sustain 12 concurrent the agent runner worker slices across disjoint worktrees with zero RAM swap thrash*).
+- **Bigger:** Fleet concurrency and wave width (e.g., *Sustain 12 concurrent worker slices across disjoint worktrees with zero RAM swap thrash*).
 - **Cheaper:** Token efficiency, context scrap reduction, and compute unit cost (e.g., *Enforce `<800`-token `eat prime` orientation across 100% of coding slices, cutting fleet cache-read quota drain by 65%*).
 - **Effective:** Zero wave-boundary defect escapes, 100% caller reachability, and verified backup coverage (e.g., *Expand logical PostgreSQL backups on `hub-host` from 1 database to all 8 live databases with automated restore hash checks*).
 
@@ -108,7 +108,7 @@ A Project is never an ongoing department or a permanent bucket (`0 of 45 project
 
 #### Level 5: Deliverable / Issue (`RAV-<id>`, 2-to-8-Hour Horizon)
 
-The **Deliverable** (tracked as an Issue or Sub-Issue `RAV-<id>`) is the unit of dispatch for a human engineer or a bounded the agent runner worker slice. A valid Deliverable fits within a single day's execution window (2 to 8 hours), touches a bounded file manifest disjoint from every sibling Deliverable in the same open wave (**DP-3**), and executes inside its own dedicated `.bare/` git worktree (**DP-19**).
+The **Deliverable** (tracked as an Issue or Sub-Issue `RAV-<id>`) is the unit of dispatch for a human engineer or a bounded the worker slice. A valid Deliverable fits within a single day's execution window (2 to 8 hours), touches a bounded file manifest disjoint from every sibling Deliverable in the same open wave (**DP-3**), and executes inside its own dedicated `.bare/` git worktree (**DP-19**).
 
 When an issue requires multiple sequential or component pull requests, child sub-issues (`RAV-<id>`) are minted so that each PR binds 1-to-1 with an atomic worktree and never triggers GitHub's premature parent-issue auto-close trap (`linear-auto-closes-the-issue-when-any-github-pr-titled-with-its-id-merges.md`).
 
@@ -158,7 +158,7 @@ Here is how a concrete piece of work travels down and back up the six levels wit
 2. **Level 4 (Compiling the Project Waves):** Following the discovery that `hub-host`'s nightly backup had run green for seven months while dumping only `-d platform` out of eight live databases (`postgres-dump-covers-one-database-of-eight.md`) and that the work item compared two empty strings (`"" == ""`) on a broken restore, the architect compiles the Ehwaz DAG (**DP-1**):
    - **Wave $W_0$:** Fix the restore verifier so empty checksums fail hard (**DP-7**), and hoist the multi-database enumeration contract (**DP-13**).
    - **Wave $W_1$:** Roll out per-database dump lanes for `outline`, `harbor`, `keycloak_dev`, and sibling schemas across `hub-host` and `prod-cluster` (`postgres-backup` with explicit `activeDeadlineSeconds` so an `ImagePullBackOff` under `concurrencyPolicy: Forbid` never wedges the lane for 17 days).
-3. **Level 5 (Provisioning the Deliverable Worktree):** When Wave $W_0$ opens, `the fleet court` dispatches the work item into an isolated `.bare/` worktree (**DP-19**):
+3. **Level 5 (Provisioning the Deliverable Worktree):** When Wave $W_0$ opens, the fleet court dispatches the work item into an isolated `.bare/` worktree (**DP-19**):
 
    ```bash
    # Projected from the canonical .bare repository - one worktree per PR
@@ -223,7 +223,7 @@ The Topological Work Hierarchy is the spine that threads all three books togethe
 > Where an agent layer transforms this practice:
 >
 > 1. **Inline Reference Gate:** Forgejo and GitHub CI guards (`linear-ref-guard`) inspect the inline PR payload on every push, blocking any branch that lacks a valid `RAV-<id>` Deliverable key.
-> 2. **Altitude Scope Lock:** `the fleet court` compares each active worker slice's `git diff --stat` against the file manifest declared on its `RAV-<id>` brief. If a worker begins editing PKI or auth crates outside its wave slice, `the fleet court` flags the scope breach before the branch contaminates its PR.
+> 2. **Altitude Scope Lock:** the fleet court compares each active worker slice's `git diff --stat` against the file manifest declared on its `RAV-<id>` brief. If a worker begins editing PKI or auth crates outside its wave slice, the fleet court flags the scope breach before the branch contaminates its PR.
 > 3. **Worktree Lifecycle Hygiene:** When a PR merges, `doom` checks the corresponding worktree for uncommitted diffs (`git status --porcelain`), rescues any dirty state before pruning (**DP-24**), and provisions a clean worktree for the next wave's Deliverable.
 >
 > What the human architect keeps: Setting Level 1 Strategic Invariants, ratifying Level 3 Quarterly Engineering Contracts, deciding when an uncovered rabbit hole warrants halting the wave versus filing a deferred ticket, and personally approving every Level 6 Pull Request merge.

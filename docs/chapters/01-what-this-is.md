@@ -71,7 +71,7 @@ RDOM replaces calendar sprints with **Topological Wave Partitioning** (DP-2). Ev
 
 $$\text{level}(v) = \begin{cases} 0 & \text{if } \text{InEdges}(v) = \emptyset \\ 1 + \max_{(u, v) \in E} \text{level}(u) & \text{otherwise} \end{cases}$$
 
-The DAG partitions into ordered waves $W_k = \{ v \in V \mid \text{level}(v) = k \}$. Every prerequisite for any task in $W_k$ lives strictly in $\bigcup_{j < k} W_j$. Within a single open wave $W_k$, no two tasks share a causal edge. Once we verify that their file-system write surfaces are disjoint, every task in $W_k$ can be dispatched to concurrent the agent runner worker slices simultaneously with zero collision risk by construction (DP-1, DP-3).
+The DAG partitions into ordered waves $W_k = \{ v \in V \mid \text{level}(v) = k \}$. Every prerequisite for any task in $W_k$ lives strictly in $\bigcup_{j < k} W_j$. Within a single open wave $W_k$, no two tasks share a causal edge. Once we verify that their file-system write surfaces are disjoint, every task in $W_k$ can be dispatched to concurrent worker slices simultaneously with zero collision risk by construction (DP-1, DP-3).
 
 #### The Mathematics of Defect Amplification
 
@@ -106,7 +106,7 @@ From that spine, RDOM enforces twenty-four numbered principles (`DP-1` through `
 
 #### 1. Topological Concurrency & The Ehwaz Wavefront (`DP-1`..`DP-6`)
 
-Velocity is a property of graph topology, not how many agent terminals you can tile on a monitor. Every initiative compiles into an explicit DAG before a single branch is cut (DP-1). Tasks partition into topological waves (DP-2) with disjoint write surfaces so concurrent the agent runner slices never touch the same file in the same wave (DP-3). The Critical Chain sets the delivery floor (DP-4). If a worker in Wave 2 discovers it needs to mutate a Wave 0 contract, it is barred from jumping upstream silently; it trips the circuit breaker and forces a graph replan (DP-5). Only the open wave is detailed down to line-by-line TDD steps (DP-6).
+Velocity is a property of graph topology, not how many agent terminals you can tile on a monitor. Every initiative compiles into an explicit DAG before a single branch is cut (DP-1). Tasks partition into topological waves (DP-2) with disjoint write surfaces so concurrent worker slices never touch the same file in the same wave (DP-3). The Critical Chain sets the delivery floor (DP-4). If a worker in Wave 2 discovers it needs to mutate a Wave 0 contract, it is barred from jumping upstream silently; it trips the circuit breaker and forces a graph replan (DP-5). Only the open wave is detailed down to line-by-line TDD steps (DP-6).
 
 #### 2. Six Sigma Defect Prevention & Quality at the Source (`DP-7`..`DP-12`)
 
@@ -118,7 +118,7 @@ Three autonomous slices asked to build three web services will happily invent th
 
 #### 4. Workspace Custody & The Anti-Thrash Substrate (`DP-19`..`DP-24`)
 
-When `git-estate` audited the workstation on 2026-08-14, 215 of 217 repositories were non-conformant with clean custody. Pillar IV enforces the **Checkout Custody Standard**: history lives once inside a canonical `.bare/` directory, and every active PR works inside its own disposable git worktree (DP-19). Agents are barred from blind `list_dir` and whole-file `read_file` crawls that burn 78% of the context window and trigger lossy compaction; they orient in under 800 tokens via the Entity-Attribute-Tag (the knowledge substrate) substrate (`eat prime`, `eat digest`) and pull surgical AST byte ranges in under 10 milliseconds with `eat read` (DP-20). Direct edits on production hosts like `ops-host` or `hub-host` via SSH are forbidden (DP-21). Work checkpoints via atomic WIP commits rather than `git stash` (DP-22), crosses the protected Pull Request boundary (DP-23), and disposes of its worktree only after custody proof confirms the commits are merged or archived (DP-24).
+When `git-estate` audited the workstation on 2026-08-14, 215 of 217 repositories were non-conformant with clean custody. Pillar IV enforces the **Checkout Custody Standard**: history lives once inside a canonical `.bare/` directory, and every active PR works inside its own disposable git worktree (DP-19). Agents are barred from blind `list_dir` and whole-file `read_file` crawls that burn 78% of the context window and trigger lossy compaction; they orient in under 800 tokens via the Entity-Attribute-Tag (EAT) substrate (`eat prime`, `eat digest`) and pull surgical AST byte ranges in under 10 milliseconds with `eat read` (DP-20). Direct edits on production hosts like `ops-host` or `hub-host` via SSH are forbidden (DP-21). Work checkpoints via atomic WIP commits rather than `git stash` (DP-22), crosses the protected Pull Request boundary (DP-23), and disposes of its worktree only after custody proof confirms the commits are merged or archived (DP-24).
 
 ### What This Is and What This Is Not
 
@@ -130,7 +130,7 @@ When `git-estate` audited the workstation on 2026-08-14, 215 of 217 repositories
 | **Quality Gate** | Post-hoc QA lot and sprint review demos | LLM self-certification and mock unit tests | Six Sigma wave gates against live systems + Triad of Proof |
 | **Architecture** | Emergent refactorings pitched as "tech debt" | Three slices inventing three incompatible parsers | Planning-Time DRY Hoisting: hoist known interfaces, schedule guessed ones |
 | **Workspace Custody** | Single mutable clone, `git stash` roulette | 20+ orphaned worktrees and 81 reflog tips | Canonical `.bare/` repo + 1 disposable worktree per active PR |
-| **Context Ingestion** | Tribal memory and stale wiki pages | Full-file dumps burning 78% of context window | Surgical the knowledge substrate digests (`eat prime` <800 tokens, `eat read` AST slices) |
+| **Context Ingestion** | Tribal memory and stale wiki pages | Full-file dumps burning 78% of context window | Surgical EAT digests (`eat prime` <800 tokens, `eat read` AST slices) |
 
 RDOM is not a prompt pack, not Scrum with Norse stickers, and not an excuse to let an AI fleet grade its own homework. If your agents can mark an issue `Done` without a merged PR, a live showcase, and a verified deployment receipt, you do not have an autonomous engineering organization. You have a fiction generator with commit rights.
 
@@ -151,12 +151,12 @@ Old Norse *dómr* and Old English *dōm* (doom) are the same word: *"what is lai
                                     by verified green."
 ```
 
-- **Upstream (RLOM $\to$ RDOM):** Book I, the **Ravenhelm Linear Operating Method (RLOM)**, governs the work graph so the ledger never lies about what is needed or what is done. Work crosses from RLOM into RDOM only when an issue (`RAV-<id>`) clears the **Definition of Ready**: explicit parentage up to a Strategic Invariant, testable acceptance criteria, and named dependencies. RDOM compiles those ready issues into an Ehwaz dependency graph ($G = (V, E)$), hoists shared substrates into Wave 0, and dispatches bounded the agent runner worker slices.
+- **Upstream (RLOM $\to$ RDOM):** Book I, the **Ravenhelm Linear Operating Method (RLOM)**, governs the work graph so the ledger never lies about what is needed or what is done. Work crosses from RLOM into RDOM only when an issue (`RAV-<id>`) clears the **Definition of Ready**: explicit parentage up to a Strategic Invariant, testable acceptance criteria, and named dependencies. RDOM compiles those ready issues into an Ehwaz dependency graph ($G = (V, E)$), hoists shared substrates into Wave 0, and dispatches bounded the worker slices.
 - **Downstream (RDOM $\to$ RROM):** RDOM ends at the Pull Request merge gate (DP-23). The moment an approved PR carrying the Triad of Proof squash-merges to `main`, Book III - the **Ravenhelm Release Operations Methodology (RROM)** - takes custody under ADR-0007 (*"Builds are the unit; releases are names"*). Forgejo Actions (`build.yml`) compiles the commit once into an immutable OCI image in Harbor pinned to a monotonic build tag (`:b<N>@sha256:...`), promotes the digest through `platform-gitops` (Argo CD on prod-cluster) or the `homebrew-tap` Homebrew tap without ever rebuilding, and proves live reachability before RLOM flips the issue from `Validation` to `Done`.
 
 > **Augmentation Surface - The the fleet court Wave Governor**
 >
-> Where an agent layer transforms this practice: `the fleet court` reads the ratified Ehwaz plan directly, identifies which wave is currently open, verifies that every task in $W_k$ has disjoint file custody, provisions isolated worktrees off the `.bare/` hub, primes each slice with an `<800`-token `eat prime` digest, and monitors live pane telemetry. When a worker hits an upstream contract mismatch or a failing gate, `the fleet court` halts downstream wave dispatch and surfaces a court decision card to the human supervisor.
+> Where an agent layer transforms this practice: the fleet court reads the ratified Ehwaz plan directly, identifies which wave is currently open, verifies that every task in $W_k$ has disjoint file custody, provisions isolated worktrees off the `.bare/` hub, primes each slice with an `<800`-token `eat prime` digest, and monitors live pane telemetry. When a worker hits an upstream contract mismatch or a failing gate, the fleet court halts downstream wave dispatch and surfaces a court decision card to the human supervisor.
 >
 > What the human architect keeps: The supervisor seat. Tools and slices deliver evidence; the human architect ratifies the dependency graph, rules on Hoist-vs-Defer boundaries, approves every PR merge first-hand, and clicks the accept or reject button on production cutovers.
 

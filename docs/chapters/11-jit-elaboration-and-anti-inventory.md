@@ -28,7 +28,7 @@ In physical manufacturing, excess work-in-process inventory hides defective mach
 | **1. Inventory** | Six hundred pre-groomed backlog stories and fifty-page PRDs sitting unbuilt for a quarter. | Writing 2,000 lines of step-by-step code for Waves 1-3 before Wave 0 has compiled or merged. |
 | **2. Overproduction** | Building generic plugin frameworks for hypothetical next-year use cases. | Worker slices generating speculative helper traits or unrequested CLI flags outside their task brief. |
 | **3. Waiting** | Engineers blocked on review queues, environment provisioning, or unacted decision cards. | Worker slices sitting idle for 16 hours on answered court cards or 47 minutes behind wedged CI runners. |
-| **4. Transport** | Handing vague requirements across Product $\to$ Architecture $\to$ Dev $\to$ QA silos. | Dumping raw multi-file transcripts across agent prompts instead of passing surgical `the knowledge substrate` entity IDs. |
+| **4. Transport** | Handing vague requirements across Product $\to$ Architecture $\to$ Dev $\to$ QA silos. | Dumping raw multi-file transcripts across agent prompts instead of passing surgical `EAT` entity IDs. |
 | **5. Over-processing** | Debating Fibonacci story points in two-hour backlog grooming meetings. | Rewriting markdown code blocks across future waves every time an upstream struct changes a field. |
 | **6. Motion** | Developers hunting through stale wiki pages and Slack threads to find an API contract. | Agents burning 78% of their context window running `list_dir` and `read_file` across whole directories. |
 | **7. Defects** | Regressions escaping to staging because unit tests ran against stale mocks. | Literal-minded agents implementing dead code snippets from a stale plan instead of reading `main`. |
@@ -126,14 +126,14 @@ Here is the exact structural template for a future-wave node in an Ehwaz plan be
 - **JIT Elaboration Gate**: Step-by-step TDD blocks to be elaborated via `eat read` immediately after the work item merges to `main` and passes Wave 1 verification.
 ```
 
-Notice why this works: the architect and the `the fleet court` scheduler have 100% clarity on what `Task 2.1` consumes, what files it is permitted to touch, and what exact three acceptance properties prove it is done. Yet if `Task 1.1` in Wave 1 changes the Rust method name from `verify_action_token` to `verify_bound_grant` during Wave 1 implementation, zero lines of pre-written Wave 2 code have to be rewritten.
+Notice why this works: the architect and the fleet court scheduler have 100% clarity on what `Task 2.1` consumes, what files it is permitted to touch, and what exact three acceptance properties prove it is done. Yet if `Task 1.1` in Wave 1 changes the Rust method name from `verify_action_token` to `verify_bound_grant` during Wave 1 implementation, zero lines of pre-written Wave 2 code have to be rewritten.
 
 #### Protocol 1: The Wave-Boundary JIT Pull Ritual
 
 When Wave $W_{k-1}$ finishes its last pull request merge and clears the Six Sigma wave exit gate (**DP-7**), the planner executes a four-step pull ritual to open Wave $W_k$:
 
 1. **Ingest the New Silicon Baseline (`eat ingest`)**:
-   Dissolve the newly merged `main` branch into the **Entity-Attribute-Tag (the knowledge substrate)** substrate (**DP-20**):
+   Dissolve the newly merged `main` branch into the **Entity-Attribute-Tag (EAT)** substrate (**DP-20**):
 
    ```bash
    git -C ~/src/platforms/platform/mcp-gateway/main pull --ff-only origin main
@@ -187,7 +187,7 @@ Violating JIT plan elaboration produces four recurring failure modes on the benc
 
 - **The Corpse of v1**: A developer or supervisor creates git worktrees for Wave 1 and Wave 2 tasks at the same time Wave 0 launches, letting idle slices start scaffolding files early.
 - **The Mechanism of Failure**: Those Wave 1 and Wave 2 worktrees are branched off a pre-Wave-0 `main` commit. They lack every file Wave 0 is building, forcing the worker slices to invent mock stubs (**DP-5** violation) and guaranteeing nasty rebase collisions when Wave 0 merges.
-- **The RDOM Poka-Yoke**: Worktrees are provisioned Just-In-Time per wave (**DP-19**). `the fleet court` refuses to run `git worktree add` for any node in Wave $W_k$ until Wave $W_{k-1}$ is merged to `main`.
+- **The RDOM Poka-Yoke**: Worktrees are provisioned Just-In-Time per wave (**DP-19**). the fleet court refuses to run `git worktree add` for any node in Wave $W_k$ until Wave $W_{k-1}$ is merged to `main`.
 
 #### 4. The Backlog Grooming Séance
 
@@ -210,7 +210,7 @@ Just-In-Time Elaboration governs how intent flows from **RLOM** into **RDOM** an
 
 ### Augmentation Surface - Automated Wave-Boundary Elaboration
 
-> **Augmentation Surface - JIT Brief Synthesis via `the knowledge substrate`**
+> **Augmentation Surface - JIT Brief Synthesis via `EAT`**
 >
 > **Where an agent layer transforms this practice:**
 > 1. **Instant Post-Merge AST Extraction**: The moment Wave $W_{k-1}$ merges to `main` and passes its live gate (**DP-7**), an orchestration agent runs `eat ingest` and `eat read` across all artifacts listed in Wave $W_{k-1}$'s `Produces` blocks (**DP-20**).
@@ -219,7 +219,7 @@ Just-In-Time Elaboration governs how intent flows from **RLOM** into **RDOM** an
 >
 > **What the human architect keeps:**
 > - **Contract & Acceptance Ownership**: The human architect ratifies the non-placeholder acceptance criteria and interface contracts across all waves before Wave 0 starts.
-> - **Wave Boundary Sign-Off**: When Wave $W_{k-1}$ forces an architectural change during execution, the human architect reviews the updated Wave $W_k$ interface contract before `the fleet court` dispatches the next wave of slices.
+> - **Wave Boundary Sign-Off**: When Wave $W_{k-1}$ forces an architectural change during execution, the human architect reviews the updated Wave $W_k$ interface contract before the fleet court dispatches the next wave of slices.
 
 ---
 

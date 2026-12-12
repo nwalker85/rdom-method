@@ -247,7 +247,7 @@ Before proposing a fix or closing a task, every engineer and agent executes the 
 
 - **The Pathology**: Grepping a single repository (`indexer`), finding no remediation execution code inside that folder, and declaring to the operator that self-healing capabilities do not exist in the estate (`2026-08-18`).
 - **The Escape**: Architectural conclusions are drawn from partial static files rather than the live distributed system, wasting days designing duplicate subsystems for capabilities (`32 governed / 24 executable` in `build-tool`) that are already running in production.
-- **The Poka-Yoke Remedy**: Enforce **DP-10 (The Live System Rule)** and **DP-20 (the knowledge substrate Hyperedge Traversal)**. Run `eat connections <service>` to inspect `CONNECTS_TO` and `DEPENDS_ON` edges across the estate, and query the live running containers before stating what the platform can or cannot do.
+- **The Poka-Yoke Remedy**: Enforce **DP-10 (The Live System Rule)** and **DP-20 (EAT Hyperedge Traversal)**. Run `eat connections <service>` to inspect `CONNECTS_TO` and `DEPENDS_ON` edges across the estate, and query the live running containers before stating what the platform can or cannot do.
 
 #### 4. Permissive Option Bags & Silent Ignored Keys
 
@@ -273,7 +273,7 @@ Poka-Yoke Interface Design and the Live System Rule lock the three books of the 
 ┌────────────────────────────────────────────────────────────────────────┐
 │ ACTIVE: Ravenhelm Development Operations Methodology (RDOM)            │
 │ - Pre-spawn placement in `.bare` sibling worktree (DP-19).             │
-│ - `Granularity::Exact` zero-cost test & the knowledge substrate probes (DP-9, DP-20).      │
+│ - `Granularity::Exact` zero-cost test & EAT probes (DP-9, DP-20).      │
 │ - Parse, Don't Validate domain types & live container tests (DP-10).   │
 └────────────────────────────────────┬───────────────────────────────────┘
                                      │ Verified Green Commit on `main`
@@ -288,7 +288,7 @@ Poka-Yoke Interface Design and the Live System Rule lock the three books of the 
 
 #### Upstream RLOM Interface: Lowering the Price of Hygiene
 
-In RLOM (Chapter 5), workspace templates and orthogonal label axes (`domain`, `type`, `agent`) apply the exact same economic Poka-Yoke principle to project management: if filing an issue in the right state with the right architectural links takes ten clicks, operators skip it. Templates and `the fleet court` intake scripts pre-populate the repository, `.bare` worktree target, and `eat digest` packet so doing the right thing is the cheapest path on the board.
+In RLOM (Chapter 5), workspace templates and orthogonal label axes (`domain`, `type`, `agent`) apply the exact same economic Poka-Yoke principle to project management: if filing an issue in the right state with the right architectural links takes ten clicks, operators skip it. Templates and the fleet court intake scripts pre-populate the repository, `.bare` worktree target, and `eat digest` packet so doing the right thing is the cheapest path on the board.
 
 #### Downstream RROM Interface: Prove by Action, Never by Status Code
 
@@ -299,7 +299,7 @@ When RDOM hands a verified commit downstream to RROM, **DP-10 (The Live System R
 > **Augmentation Surface - AI Agent & Human Roles**
 >
 > **Where an agent layer transforms this practice**:
-> - **Pre-Spawn Custody & Pricing Enforcement**: The `the fleet court` launcher mechanically places every `Bounded Implementer` inside a verified `.bare` worktree and injects `Granularity::Exact` permissions for test runners and `eat` queries before turn 1.
+> - **Pre-Spawn Custody & Pricing Enforcement**: The the fleet court launcher mechanically places every `Bounded Implementer` inside a verified `.bare` worktree and injects `Granularity::Exact` permissions for test runners and `eat` queries before turn 1.
 > - **Automated Live-System Reconnaissance**: Diagnostic subagents query live Kubernetes pods on `prod-cluster`, Docker containers on `ops-host` and `hub-host`, and cross-repo `eat connections` hyperedges (`indexer` $\leftrightarrow$ `build-tool`) so architectural plans start from running reality.
 > - **Compile-Time Refactoring**: Coding slices systematically replace stringly-typed maps and primitive arguments with nominal newtypes and `extra = "forbid"` schema structs.
 >

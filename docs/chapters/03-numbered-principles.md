@@ -80,12 +80,12 @@ Ratified on 2026-09-16 (`ehwaz-doctrine.md`), Pillar I governs how plans are str
 
 - **Canonical Axiom:** Every multi-task plan opens with an explicit Directed Acyclic Graph $G = (V, E)$ naming every deliverable node and every causal edge. A flat checklist without an edge set $E$ is an unverified hypothesis.
 - **Bench Mechanism:** Before writing step-by-step prompts, compile the full dependency network as the plan's table of contents. Reject cycles, orphan tasks, and implicit assumptions before cutting a single branch.
-- **The Estate Receipt:** Prior to ratifying the Ehwaz Doctrine on `mfaa-spec` (2026-09-16), plans carried only per-task `Consumes`/`Produces` blocks buried inside prose. Supervisors had to hold the graph in their heads to guess which the agent runner slices could launch concurrently, repeatedly dispatching consumers before their producers had landed.
+- **The Estate Receipt:** Prior to ratifying the Ehwaz Doctrine on `mfaa-spec` (2026-09-16), plans carried only per-task `Consumes`/`Produces` blocks buried inside prose. Supervisors had to hold the graph in their heads to guess which worker slices could launch concurrently, repeatedly dispatching consumers before their producers had landed.
 
 #### DP-2: Topological Wave Partitioning
 
 - **Canonical Axiom:** Given DAG $G = (V, E)$, group all tasks into topological generations $W_0, W_1, \dots, W_K$ where $(u, v) \in E \implies k(u) < k(v)$. Wave $W_0$ has zero unmet dependencies; Wave $W_k$ opens only when every task it depends on in $\bigcup_{j < k} W_j$ has passed its exit gate.
-- **Bench Mechanism:** `the fleet court` reads the plan's currently open wave to determine what is launchable right now. Tasks in closed future waves remain locked in the tracker (`Backlog` / `Ready`) and cannot be assigned an active worktree lease.
+- **Bench Mechanism:** the fleet court reads the plan's currently open wave to determine what is launchable right now. Tasks in closed future waves remain locked in the tracker (`Backlog` / `Ready`) and cannot be assigned an active worktree lease.
 - **The Estate Receipt:** When two Yggdrasil ADRs flipped to `Done` on 2026-09-21, naive status polling tried to launch the next wave before the runtime substrate was built. Grouping waves by verified physical artifacts rather than paper checkboxes prevents premature wave launch.
 
 #### DP-3: Zero Collision by Construction
@@ -208,7 +208,7 @@ Pillar IV prevents concurrent human and agent sessions from corrupting git histo
 - **Bench Mechanism:** Provision one worktree per PR from `.bare/`, verify `git config remote.origin.fetch` is set to `+refs/heads/*:refs/remotes/origin/*` so the bare repo is never blind to remote branches, and resolve symlinks with `realpath()` rather than `abspath()`.
 - **The Estate Receipt:** On 2026-08-14, 215 of 217 local repositories failed custody checks. On 2026-08-24, we found `.bare` hubs created without a fetch refspec, leaving 5 repos completely blind and 21 with a "hollow origin," while an `abspath()` vs `realpath()` symlink bug injected null bytes into `git-estate`.
 
-#### DP-20: Anti-Thrash Context Priming (The the knowledge substrate Substrate)
+#### DP-20: Anti-Thrash Context Priming (The EAT Substrate)
 
 - **Canonical Axiom:** Never crawl directory trees blindly with `list_dir` or dump whole source files into an agent's context window. Orient in `<800` tokens with `eat prime <repo>` (or `eat digest <repo>`) and retrieve surgical AST byte slices in `<10ms` with `eat read <entity_id>`.
 - **Bench Mechanism:** Enforce the Priming Contract: run `eat prime`, state the mental model in three bullets (Purpose, Architecture, Active Constraints), and yield or execute surgically via `eat read` and `eat connections`.
@@ -252,7 +252,7 @@ The twenty-four principles are load-bearing walls of a single structure. Knock o
 | **DP-13** (Planning-Time DRY) | **DP-14** (Hoist vs. Defer) | Scans the DAG upfront to hoist known interfaces (`routes.ts`) and schedule guessed ones. | Three slices invent three incompatible auth middlewares in parallel. |
 | **DP-7** (Verified Green) | **DP-10** (Live System Truth) | Wave gates require checks that can fail plus caller reachability from `main()`. | 73 passing unit tests on 10 dead features with zero callers (2026-09-09). |
 | **DP-9** (Poka-Yoke Design) | **DP-8** (Red-Green-Refactor) | Making `bash` tests frictionless (`Granularity::Exact`) keeps agents in the TDD loop. | Agents skip tests to avoid approval prompts and ship a `NameError`. |
-| **DP-20** (Anti-Thrash the knowledge substrate) | **DP-18** (Locality `AGENTS.md`) | Root `AGENTS.md` feeds `<800`-token `eat prime` packets and `<10ms` `eat read` slices. | Agents burn 78% of context crawling directories and drain API quota. |
+| **DP-20** (Anti-Thrash EAT) | **DP-18** (Locality `AGENTS.md`) | Root `AGENTS.md` feeds `<800`-token `eat prime` packets and `<10ms` `eat read` slices. | Agents burn 78% of context crawling directories and drain API quota. |
 | **DP-23** (PR Boundary) | **DP-24** (Clean Disposal) | One-worktree-per-PR + dirty-diff checks prove custody before worktree deletion. | 277 uncommitted lines of `TurnPhase` work stranded in a merged worktree. |
 
 ---
@@ -266,7 +266,7 @@ These twenty-four principles bind RDOM cleanly to its sibling *dōmbócs*:
 
 > **Augmentation Surface - Mechanical Enforcement Over Social Trust**
 >
-> Where an agent layer transforms this practice: `the fleet court`, Forgejo Actions, `git-estate`, and **the CI bot** enforce `DP-1` through `DP-24` as physical gates rather than polite suggestions. `eat prime` delivers the `<800`-token orientation packet automatically (**DP-20**); `git merge-tree --write-tree` verifies zero write-surface collision before wave launch (**DP-3**); CI blocks any PR lacking a `RAV-<id>` binding or caller reachability (**DP-7**, **DP-10**, **DP-23**); and `doom` refuses to prune a worktree carrying uncommitted lines (**DP-24**).
+> Where an agent layer transforms this practice: the fleet court, Forgejo Actions, `git-estate`, and **the CI bot** enforce `DP-1` through `DP-24` as physical gates rather than polite suggestions. `eat prime` delivers the `<800`-token orientation packet automatically (**DP-20**); `git merge-tree --write-tree` verifies zero write-surface collision before wave launch (**DP-3**); CI blocks any PR lacking a `RAV-<id>` binding or caller reachability (**DP-7**, **DP-10**, **DP-23**); and `doom` refuses to prune a worktree carrying uncommitted lines (**DP-24**).
 >
 > What the human architect keeps: Ratifying the Ehwaz DAG (**DP-1**), ruling on Hoist-vs-Defer boundaries (**DP-14**), acting on Andon court cards (**DP-12**), and personally approving and merging every pull request (**DP-23**).
 

@@ -11,11 +11,11 @@ Traditional software organizations fail in the exact same geometry, merely slowe
 
 When we first replaced human standups with autonomous AI agent coordination, our v1 design repeated the error in silicon. We built a passive supervisor seat that waited for worker slices to post completion messages and checked only the high-level docket registry. On September 13, 2026, the `ops-host's Runes` implementation lane sat wedged at an interactive directory-trust prompt for eight hours while idle sessions thrashed the workstation into swap. Passive reporting fails for the same reason human standups fail: a blocked actor cannot reliably report the shape of its own cage, and a summary view is a lossy transform that hides whatever fell off the happy path. Status is never a self-reported string.
 
-The **Ravenhelm Development Operations Methodology (RDOM)** replaces theatrical status meetings and passive docket polling with four **Ceremonies of Truth**: the **Quarterly Invariant Review**, the **Monthly Architecture Review** (coupled with **Wave Boundary Gate Reviews**), the **Daily Fleet Sweep (Morning Muster)**, and the **the agent runner Verification Gate**. Every ceremony is a closed-loop mechanical governor with one job: force declared intent in the ledger to confront physical state on the machine.
+The **Ravenhelm Development Operations Methodology (RDOM)** replaces theatrical status meetings and passive docket polling with four **Ceremonies of Truth**: the **Quarterly Invariant Review**, the **Monthly Architecture Review** (coupled with **Wave Boundary Gate Reviews**), the **Daily Fleet Sweep (Morning Muster)**, and the **the runner Verification Gate**. Every ceremony is a closed-loop mechanical governor with one job: force declared intent in the ledger to confront physical state on the machine.
 
 ### The Theoretical & Mechanical Foundation
 
-Taiichi Ohno established in the Toyota Production System that management drift begins the moment supervisors read paper summaries in an office instead of walking the shop floor (*Gemba*) where parts are stamped. In a hybrid human-agent software factory, the shop floor is made of git object databases, live `tmux` panes, container registry digests in `Harbor`, court dockets in `the fleet court`, and running pods on the `prod-cluster` cluster.
+Taiichi Ohno established in the Toyota Production System that management drift begins the moment supervisors read paper summaries in an office instead of walking the shop floor (*Gemba*) where parts are stamped. In a hybrid human-agent software factory, the shop floor is made of git object databases, live `tmux` panes, container registry digests in `Harbor`, court dockets in the fleet court, and running pods on the `prod-cluster` cluster.
 
 A summary compresses two independent measurements into a single soothing lie. If an engineer or a supervisor agent compresses *"the RF sweep is alive at 2,400 samples per second"* and *"the database write path is dead"* into *"RF detection is in progress,"* the receiver cannot diagnose the fault. The Ceremonies of Truth forbid lossy verbal compression by anchoring every cadence to raw system telemetry across four operational horizons:
 
@@ -45,9 +45,9 @@ flowchart TD
         M_Q -- "Verified PR Ready (DP-11)" --> M_Trunk["Review & Trunk Merge (DP-23)"]
     end
 
-    subgraph PROMOTION["4. the agent runner Verification Gate (Wave Exit)"]
+    subgraph PROMOTION["4. the runner Verification Gate (Wave Exit)"]
         M_Trunk --> D_Done{"All Wave Tasks Merged?"}
-        D_Done -- "Yes" --> D_Doom["the agent runner Verification Gate"]
+        D_Done -- "Yes" --> D_Doom["the runner Verification Gate"]
         D_Doom --> D_Aud{"100% Live Green (DP-10)?\nTriad Attached (DP-11)?"}
         D_Aud -- "Fail" --> D_Andon["Sound Andon (DP-12)\nKeep Wave N+1 Locked"]
         D_Andon --> M_Sweep
@@ -106,9 +106,9 @@ The **Daily Fleet Sweep** (executed synchronously as the **Morning Muster** by h
      - *What Andon cord is pulled or what upstream dependency is broken?* (**DP-5**, **DP-12**).
 - **Inviolable Truth Criterion**: **The Ban on Promissory Status and Partial Sweeps**. Phrases like *"90% done"* or *"wrapping up tests"* are inadmissible. A task is either merged with receipts ($1$) or unmerged ($0$). A sweep that checks the docket summary without reading the panes is a failed sweep.
 
-#### 4. The the agent runner Verification Gate (Wave Boundary Acceptance)
+#### 4. The the runner Verification Gate (Wave Boundary Acceptance)
 
-The **the agent runner Verification Gate** is the airlock between topological waves. When every task in Wave $W_k$ claims completion, the gatekeeper verifies that the integrated trunk actually works on live infrastructure before Wave $W_{k+1}$ is permitted to open.
+The **the runner Verification Gate** is the airlock between topological waves. When every task in Wave $W_k$ claims completion, the gatekeeper verifies that the integrated trunk actually works on live infrastructure before Wave $W_{k+1}$ is permitted to open.
 
 - **Cadence**: Triggered at the completion of every topological wave $W_k$.
 - **Required Inputs**: Full integration test battery executed against live, unmocked containers and databases (**DP-10**); the Triad of Proof (**DP-11**: green tests, updated living documentation in `docs/` and `AGENTS.md`, and a witnessed execution showcase); and a worktree custody audit proving zero orphaned or dirty checkouts remain (**DP-24**).
@@ -124,7 +124,7 @@ To keep human engineers and autonomous agent slices synchronized without bureauc
 | **Quarterly Invariant Review** | Every 13 weeks | Strategic intent ratification; scorecard audit | 4D Scorecard (*Faster, Bigger, Cheaper, Effective*), RCAs, RLOM Initiatives | Quarterly Engineering Contract, 20% Buffer Allocation | Topological feasibility and runner headroom proven (**DP-4**). |
 | **Monthly Architecture & Wave Review** | Monthly & per wave boundary | Wave DAG validation; DRY hoisting; ADR governance | Candidate DAG $G=(V,E)$, Interface Contracts, Blast Radii $\mathcal{B}(v)$ | Ratified Wave DAG, Hoisted Wave $W_{k-1}$ Tasks, ADRs | Disjoint blast radii ($\mathcal{B}(u) \cap \mathcal{B}(v) = \emptyset$) (**DP-3**, **DP-13**). |
 | **Daily Fleet Sweep (Morning Muster)** | Daily (15m) & continuous seat loop | Drain answered cards; sweep all live panes; unblock lanes | `court-state read --json`, `doom ps`, read-only `tmux` pane captures, git reflogs | Executed Rulings, Classified Lanes, Court Cards, Closed Idle Slices | Zero unacted card answers; status admitted only via merged PRs (**DP-11**). |
-| **the agent runner Verification Gate** | Every wave exit ($W_k \to W_{k+1}$) | Live integration proof; worktree custody cleanup | Live test runs (**DP-10**), Triad of Proof packages, `git worktree list` | Wave Attestation, Pruned Worktrees, Wave $W_{k+1}$ Unlock | 100% live green; zero promissory promotion (**DP-7**, **DP-24**). |
+| **the runner Verification Gate** | Every wave exit ($W_k \to W_{k+1}$) | Live integration proof; worktree custody cleanup | Live test runs (**DP-10**), Triad of Proof packages, `git worktree list` | Wave Attestation, Pruned Worktrees, Wave $W_{k+1}$ Unlock | 100% live green; zero promissory promotion (**DP-7**, **DP-24**). |
 
 #### The Mathematics of Binary Task State
 
@@ -169,7 +169,7 @@ Four operational failures recur whenever teams relax the Ceremonies of Truth.
 
 #### Anti-Pattern 1: The Docket-Only Supervisor Blindfold
 
-- **The Corpse of v1**: On September 30, 2026, the fleet supervisor reviewed only the `the fleet court` docket assignment table and reported the estate healthy while `onyx.summit.trace` sat finished and ignored for fifteen hours in its terminal pane and a 2,400-line `fleet-cli` PR waited unreviewed.
+- **The Corpse of v1**: On September 30, 2026, the fleet supervisor reviewed only the fleet court docket assignment table and reported the estate healthy while `onyx.summit.trace` sat finished and ignored for fifteen hours in its terminal pane and a 2,400-line `fleet-cli` PR waited unreviewed.
 - **The Mechanism of Failure**: The docket tracks only slices formally bound to the supervisor's launch roster. Direct operator sessions, detached helper slices, and backgrounded commands fall outside the summary index. Watching the index while ignoring `doom ps` and live `tmux` panes leaves completed work stranded and security gaps open.
 - **The RDOM Poka-Yoke**: `doom sweep` enumerates every live `tmux` socket on the host, captures the last 120 lines of every non-closed pane read-only, pairs pane output with session-log write age, and refuses to certify a sweep complete until every live slice is classified.
 
@@ -189,7 +189,7 @@ Four operational failures recur whenever teams relax the Ceremonies of Truth.
 
 - **The Corpse of v1**: Under schedule pressure, a lead declares Wave 1 *"95% done"* because all PRs are open and unit tests pass against mocks, unlocking Wave 2 while a database migration in Wave 1 is still failing against live PostgreSQL.
 - **The Mechanism of Failure**: Violating **DP-7** (*Verified Green Precedes Promotion*) exports a broken foundation into every parallel consumer in Wave 2. Five downstream slices immediately build workarounds against broken schemas, multiplying rework tenfold.
-- **The RDOM Poka-Yoke**: Wave $W_{k+1}$ dispatch is gated by the the agent runner Verification attestation. Until every task in Wave $W_k$ is merged to `main` and passes integration tests against live infrastructure (**DP-10**), `the fleet court` holds Wave $W_{k+1}$ locked.
+- **The RDOM Poka-Yoke**: Wave $W_{k+1}$ dispatch is gated by the runner Verification attestation. Until every task in Wave $W_k$ is merged to `main` and passes integration tests against live infrastructure (**DP-10**), the fleet court holds Wave $W_{k+1}$ locked.
 
 ### Upstream & Downstream Integration (The Sovereign Triad)
 
@@ -200,7 +200,7 @@ The Ceremonies of Truth serve as the synchronization gears linking **RLOM** (Int
    - During the **Monthly Architecture & Wave Review**, RLOM issues (`RAV-<id>`) are compiled into topological wave nodes with explicit blast radius contracts.
    - During the **Daily Fleet Sweep**, merged commits and Triad of Proof receipts (**DP-11**) synchronize back to the tracker automatically, ensuring no issue transitions to `Done` without a live verification receipt.
 2. **Downstream Integration (RDOM $\to$ RROM)**:
-   - When a wave clears the **the agent runner Verification Gate**, the merged `main` commit triggers RROM's immutable build pipeline (`.forgejo/workflows/build.yml`), producing a monotonic `:b<N>` OCI artifact pinned by `sha256` digest in `Harbor`.
+   - When a wave clears the **the runner Verification Gate**, the merged `main` commit triggers RROM's immutable build pipeline (`.forgejo/workflows/build.yml`), producing a monotonic `:b<N>` OCI artifact pinned by `sha256` digest in `Harbor`.
    - When the operator approves a release or deployment card during the **Daily Fleet Sweep**, the supervisor executes the release promotion across Rail A (`platform-gitops` / Argo CD) and Rail B (`homebrew-tap` Homebrew tap) in the same turn and proves the new digest running on live silicon.
 
 ### Augmentation Surface - Automated Fleet Sweep & Gate Verification
@@ -210,7 +210,7 @@ The Ceremonies of Truth serve as the synchronization gears linking **RLOM** (Int
 > **Where an agent layer transforms this practice:**
 > 1. **Deterministic Fleet Sweep (`doom sweep`)**: Designed on September 13, 2026 to run as a deterministic Rust control loop (and executed by the Fable supervisor seat), the sweep daemon cycles through every live slice on the machine and across the `prod-cluster` K3s COO pod (`ARCH-0027`). It inspects `tmux` panes read-only, verifies session-log liveness, checks `because / here / next / blocker` metadata, nudges benign prompts, closes finished slices to reclaim memory, and compiles a factual digest without human polling.
 > 2. **Automated Blast Radius & Hoisting Audit**: Ahead of each Wave Boundary Review, an analyzer parses the candidate wave's `Consumes`/`Produces` blocks and file allowlists, flags spatial intersections ($\mathcal{B}(u) \cap \mathcal{B}(v) \neq \emptyset$), and surfaces repeated capabilities across tasks for Planning-Time DRY Hoisting (**DP-13**).
-> 3. **Adversarial the agent runner Gatekeeper**: When all tasks in Wave $W_k$ merge, an independent verification agent runs the end-to-end test battery against live ephemeral infrastructure, checks that every new feature has live runtime callers, verifies `AGENTS.md` and runbook updates, and certifies the wave gate (**DP-7**, **DP-10**, **DP-11**).
+> 3. **Adversarial the runner Gatekeeper**: When all tasks in Wave $W_k$ merge, an independent verification agent runs the end-to-end test battery against live ephemeral infrastructure, checks that every new feature has live runtime callers, verifies `AGENTS.md` and runbook updates, and certifies the wave gate (**DP-7**, **DP-10**, **DP-11**).
 >
 > **What the human architect keeps:**
 > - **Sovereign Contract Ratification**: Humans alone set the Quarterly Engineering Contract, weigh the Four-Dimensional Scorecard, and allocate strategic buffers during the Quarterly Invariant Review.

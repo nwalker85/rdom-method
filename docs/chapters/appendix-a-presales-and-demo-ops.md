@@ -243,7 +243,7 @@ When the PoC concludes:
 >
 > **Where an agent layer transforms this practice**:
 > - **Automated Sandbox Spin-Up & Daemon Pre-Flight**: Before a scheduled technical showcase, a DemoOps worker slice provisions the `.bare` sibling worktree, pulls the pinned Harbor `:b<N>` containers, seeds the vertical synthetic fixture, and executes the 5-step daemon-first pre-flight probe (verifying `lsof`, `/healthz`, zero mock fallback, and a live UUID mutation receipt).
-> - **RFQ-to-DAG Feasibility Mapping**: Research agents parse incoming technical RFPs against the the knowledge substrate substrate (`eat find`, `eat connections`), mapping which requirements are already satisfied by live capabilities in production and which require new candidate nodes in the delivery DAG.
+> - **RFQ-to-DAG Feasibility Mapping**: Research agents parse incoming technical RFPs against EAT substrate (`eat find`, `eat connections`), mapping which requirements are already satisfied by live capabilities in production and which require new candidate nodes in the delivery DAG.
 > - **Custody-Proved Teardown**: After the call, the closer archives telemetry logs to the RLOM deal record, wipes ephemeral container volumes, and prunes the worktree under **DP-24**.
 >
 > **What the human architect keeps**:

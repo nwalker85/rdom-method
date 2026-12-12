@@ -33,7 +33,7 @@ flowchart TD
         end
         
         subgraph BottomAxis["Economics & Zero-Defect Axis"]
-            C["CHEAPER (Token, Runner & RAM Discipline)\n• the knowledge substrate Priming <800 Tokens (DP-20)\n• Supervisor vs Worker Tier Routing\n• Runner & Memory Budget Headroom"]
+            C["CHEAPER (Token, Runner & RAM Discipline)\n• EAT Priming <800 Tokens (DP-20)\n• Supervisor vs Worker Tier Routing\n• Runner & Memory Budget Headroom"]
             E["EFFECTIVE (Zero-Escape & Reachability)\n• Zero Wave Gate Escapes (DP-7)\n• 100% Caller Reachability (DP-10)\n• Complete Triad of Proof (DP-11)"]
         end
         
@@ -60,10 +60,10 @@ The *Faster* quadrant measures the wall-clock time required to turn a `Ready` RL
 The *Bigger* quadrant measures the horizontal width of the factory floor: how many independent Deliverables (`RAV-<id>`) the organization can execute in parallel without merge collisions, database trampling, or workstation memory exhaustion.
 
 - **Wave Width ($|W_k|$):** The number of causally independent tasks in open wave $W_k$ unlocked by planning-time DRY hoisting (**DP-2**, **DP-13**). Hoisting shared schemas and scaffolds (`routes.ts`) into Wave $W_0$ widens Wave $W_1$ so ten consumers can run in parallel.
-- **Bounded Fleet Concurrency ($C_{\text{fleet}}$):** The number of simultaneous the agent runner worker slices executing across isolated `.bare/` worktrees (**DP-19**), strictly capped by physical host memory and runner container budgets (`forgejo-runner-scheduler`) so the machine never repeats the 33-slice / 26 MB free RAM swap cliff.
+- **Bounded Fleet Concurrency ($C_{\text{fleet}}$):** The number of simultaneous the worker slices executing across isolated `.bare/` worktrees (**DP-19**), strictly capped by physical host memory and runner container budgets (`forgejo-runner-scheduler`) so the machine never repeats the 33-slice / 26 MB free RAM swap cliff.
 - **Verified Deliverable Throughput ($|\mathcal{D}_{\text{done}}|$):** The count of `RAV-<id>` issues transitioned through `Validation` to `Done` with a complete Triad of Proof (**DP-11**) and a live RROM deployment receipt.
 
-#### 3. Cheaper (Token Efficiency, the knowledge substrate Priming & Runner Economics)
+#### 3. Cheaper (Token Efficiency, EAT Priming & Runner Economics)
 
 The *Cheaper* quadrant eradicates manufacturing waste (*Muda*) across three physical budgets: LLM context tokens, CI runner minutes, and workstation RAM/CPU.
 
@@ -181,7 +181,7 @@ Once a month, the **Monthly Architecture Review** inspects empirical distributio
 
 #### 3. The Daily Fleet Sweep / Morning Muster (Daily Bench Check)
 
-Every day on the floor begins with the **Daily Fleet Sweep (Morning Muster)** using `doom momentum --quiet`, the `the fleet court` docket, and tracker health views:
+Every day on the floor begins with the **Daily Fleet Sweep (Morning Muster)** using `doom momentum --quiet`, the fleet court docket, and tracker health views:
 
 - **Flush the Docket First:** Answer and act on every pending court decision card on the current turn so zero worker slices idle waiting on human rulings.
 - **Inspect Live Panes and Uncommitted Diffs:** Before parking or pruning any stalled slice, inspect its attached tmux windows (`zero-sessions-is-not-unused-check-attached-windows.md`) and read its uncommitted `git diff` so an in-flight hardware fix like the 2026-09-07 owl `PIXFORMAT_JPEG` patch is never thrown away.
@@ -220,7 +220,7 @@ The Four-Dimensional Engineering Scorecard links all three *dōmbócs* into a si
 
 > **Augmentation Surface - Real-Time Scorecard Telemetry**
 >
-> Where an agent layer transforms this practice: `the fleet court`, `forgejo-runner-scheduler`, and the the knowledge substrate substrate measure all four quadrants continuously without human spreadsheet maintenance. `eat prime` enforces the `<800`-token orientation ceiling automatically (**DP-20**); `forgejo-runner-scheduler` tracks runner queue depth and active container budgets; `the fleet court` enforces host slice concurrency caps and checks caller reachability before flagging a PR for merge.
+> Where an agent layer transforms this practice: the fleet court, `forgejo-runner-scheduler`, and EAT substrate measure all four quadrants continuously without human spreadsheet maintenance. `eat prime` enforces the `<800`-token orientation ceiling automatically (**DP-20**); `forgejo-runner-scheduler` tracks runner queue depth and active container budgets; the fleet court enforces host slice concurrency caps and checks caller reachability before flagging a PR for merge.
 >
 > What the human architect keeps: Setting the quarterly trade-off envelope across Faster, Bigger, Cheaper, and Effective at the **Quarterly Invariant Review**, ruling on architectural escalations during the **Daily Fleet Sweep**, and holding non-delegable merge and cutover authority.
 

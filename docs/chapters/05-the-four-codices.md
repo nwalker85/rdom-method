@@ -36,7 +36,7 @@ Each contract governs one orthogonal axis of the engineering floor so an enginee
     +------------------+ +------------------+ +------------------+ +------------------+
     Local Authority,     Topological Waves,   ADR-0007 / ADR-011,  Dispatch Matrix,
     Build/Test Recipes,  Critical Chain,      Wire Schemas,        .bare Worktrees,
-    the knowledge substrate Priming Packet   Court Cards, the agent runner    Live Runbooks        Supervisor Merge
+    EAT Priming Packet   Court Cards, the runner    Live Runbooks        Supervisor Merge
 ```
 
 ```mermaid
@@ -45,7 +45,7 @@ flowchart TD
         direction TB
         subgraph C1["1. Repository Law (AGENTS.md)"]
             L_Root["Root AGENTS.md Authority (DP-18)"]
-            L_EAT["the knowledge substrate Priming Manifest (<800 Tokens, DP-20)"]
+            L_EAT["EAT Priming Manifest (<800 Tokens, DP-20)"]
             L_Cmd["Exact Build, Test & Lint Commands"]
             L_Rail["Forge & Release Rail Declaration (Rail A/B/C)"]
         end
@@ -54,7 +54,7 @@ flowchart TD
             D_DAG["Ehwaz Wave Graph: G=(V,E) (DP-1, DP-2)"]
             D_Crit["Critical Chain & Wave Gates (DP-4, DP-7)"]
             D_Score["4D Scorecard Targets (Faster/Bigger/Cheaper/Effective)"]
-            D_Doom["the agent runner Slice Checkpoints & Court Cards (DP-22)"]
+            D_Doom["the runner Slice Checkpoints & Court Cards (DP-22)"]
         end
 
         subgraph C3["3. The Architecture Record (ADRs & Runbooks)"]
@@ -74,7 +74,7 @@ flowchart TD
 
     subgraph Fleet["Human + Agent Execution Fleet"]
         Sup["Human Supervisor / Architect"]
-        Slice["Bounded the agent runner Worker Slices"]
+        Slice["Bounded the runner Worker Slices"]
     end
 
     C1 -->|"eat prime <repo>"| Slice
@@ -204,9 +204,9 @@ The Four Operational Contracts wire RDOM directly into RLOM upstream and RROM do
 >
 > Where an agent layer transforms this practice:
 >
-> 1. **Instant Orientation (`eat prime`):** The the knowledge substrate substrate compiles Contract I (`AGENTS.md`), subsystem topology, and Contract III (active ADRs) into a deterministic `<800`-token digest (**DP-20**), eliminating blind directory crawls.
+> 1. **Instant Orientation (`eat prime`):** The EAT substrate compiles Contract I (`AGENTS.md`), subsystem topology, and Contract III (active ADRs) into a deterministic `<800`-token digest (**DP-20**), eliminating blind directory crawls.
 > 2. **Automated Advisory Review (`the CI bot`):** On every Forgejo PR, **the CI bot** audits the diff against root `AGENTS.md`, checks for unacknowledged duplication (**DP-15**), and flags missing tests or runbook drift before the human supervisor reviews.
-> 3. **Custody & Dispatch Guards (`the fleet court` & `git-estate`):** `git-estate` verifies `.bare/` refspec and worktree custody across all 217 repositories (**DP-19**), while `the fleet court` enforces the `dispatch` role matrix and surfaces court cards immediately.
+> 3. **Custody & Dispatch Guards (the fleet court & `git-estate`):** `git-estate` verifies `.bare/` refspec and worktree custody across all 217 repositories (**DP-19**), while the fleet court enforces the `dispatch` role matrix and surfaces court cards immediately.
 >
 > What the human architect keeps: Authoring and ratifying ADRs (Contract III), answering court escalation cards (Contract II), approving exceptions to the Hoist-vs-Defer rule, and executing every Pull Request squash-merge first-hand (Contract IV).
 

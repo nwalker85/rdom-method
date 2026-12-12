@@ -24,7 +24,7 @@ In the Elder Futhark, **Ehwaz (ᛖ)** is the rune for the horse - specifically t
 
 ### The Theoretical & Mechanical Foundation
 
-Before the Ehwaz Doctrine was ratified on September 16, 2026, our v1 implementation plans listed tasks sequentially from `Task 1` to `Task 15`, attaching a local `Consumes` and `Produces` metadata block inside each task description. That v1 format failed under fleet concurrency. Because the dependency edges were buried inside fifteen separate prose blocks, neither the human operator nor the `the fleet court` dispatcher could see the topology at a glance. Supervisors had to read the entire document and mentally reconstruct which tasks had zero unmet prerequisites, which tasks touched the same files, and which path controlled the critical delivery date.
+Before the Ehwaz Doctrine was ratified on September 16, 2026, our v1 implementation plans listed tasks sequentially from `Task 1` to `Task 15`, attaching a local `Consumes` and `Produces` metadata block inside each task description. That v1 format failed under fleet concurrency. Because the dependency edges were buried inside fifteen separate prose blocks, neither the human operator nor the fleet court dispatcher could see the topology at a glance. Supervisors had to read the entire document and mentally reconstruct which tasks had zero unmet prerequisites, which tasks touched the same files, and which path controlled the critical delivery date.
 
 The Ehwaz Doctrine fixes this by making the explicit dependency graph the mandatory table of contents at the top of every implementation plan.
 
@@ -208,10 +208,10 @@ Output: Waves W_0..W_K, Critical Chain CC(G, R), Buffer Schedule (FB, WCB, PB)
 
 #### Protocol 3: Critical Chain Priority Discipline (Protecting the Constraint)
 
-Goldratt's second rule of Critical Chain is absolute: **subordinate everything else to the constraining chain**. In day-to-day fleet execution across `the fleet court`, this translates into three hard scheduling laws:
+Goldratt's second rule of Critical Chain is absolute: **subordinate everything else to the constraining chain**. In day-to-day fleet execution across the fleet court, this translates into three hard scheduling laws:
 
 1. **Review Queue Preemption**: During the Daily Fleet Sweep, pull requests belonging to tasks on `CC(G, R)` jump to the top of the `the CI bot` and human review queue. An operator never reviews three off-chain documentation or telemetry PRs while a Critical Chain PR sits waiting for merge approval.
-2. **Runner & Quota Throttling**: When `Forgejo` runner queues build up or Anthropic/model token cache windows tighten (`anthropic-quota-drain-is-fable-and-fleet-cache-reads`), `the fleet court` pauses dispatch of off-chain feeder tasks that still have positive slack ($LF(v) - EF(v) > 0$) and reserves runner slots exclusively for Critical Chain slices.
+2. **Runner & Quota Throttling**: When `Forgejo` runner queues build up or Anthropic/model token cache windows tighten (`anthropic-quota-drain-is-fable-and-fleet-cache-reads`), the fleet court pauses dispatch of off-chain feeder tasks that still have positive slack ($LF(v) - EF(v) > 0$) and reserves runner slots exclusively for Critical Chain slices.
 3. **Zero Multitasking Within a Slice**: A worker slice (or human engineer) assigned to a Critical Chain task works that single task to merged green before touching any other issue. Splitting an actor across two concurrent chains doubles cycle time on both chains without increasing throughput.
 
 #### Protocol 4: Buffer Fever Chart Telemetry
@@ -286,8 +286,8 @@ The Dependency DAG and Critical Chain connect strategic planning in **RLOM** to 
 > **Augmentation Surface - DAG Synthesis & Constraint Protection**
 >
 > **Where an agent layer transforms this practice:**
-> 1. **Automated Dependency & Blast Radius Extraction**: During plan authoring, an architecture agent inspects repository ASTs via the `the knowledge substrate` substrate (`eat prime`, `eat connections`), SQL migration sequences, and crate manifests to verify that every true causal dependency edge $(u, v) \in E$ is declared in the plan header and that concurrent wave nodes satisfy $\mathcal{B}(u) \cap \mathcal{B}(v) = \emptyset$ (**DP-3**).
-> 2. **the fleet court Wave-Aware Dispatch**: Rather than a supervisor guessing which tasks can run right now, `the fleet court` reads the plan's open wave directly from the DAG header, checks live host RAM and `Forgejo` runner queue depth, and dispatches Critical Chain tasks first.
+> 1. **Automated Dependency & Blast Radius Extraction**: During plan authoring, an architecture agent inspects repository ASTs via the EAT substrate (`eat prime`, `eat connections`), SQL migration sequences, and crate manifests to verify that every true causal dependency edge $(u, v) \in E$ is declared in the plan header and that concurrent wave nodes satisfy $\mathcal{B}(u) \cap \mathcal{B}(v) = \emptyset$ (**DP-3**).
+> 2. **the fleet court Wave-Aware Dispatch**: Rather than a supervisor guessing which tasks can run right now, the fleet court reads the plan's open wave directly from the DAG header, checks live host RAM and `Forgejo` runner queue depth, and dispatches Critical Chain tasks first.
 > 3. **Real-Time Drift & Blindspot Interception**: While collaborating with the human architect, the supervisor seat holds the stated goal list and actively watches for the **Hal Problem** (downward scope spiral) and the **Upstream Jump** (outward branching onto unbuilt dependencies), naming the blindspot in one sentence and pointing back to the active Critical Chain node.
 >
 > **What the human architect keeps:**
