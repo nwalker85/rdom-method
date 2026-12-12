@@ -1,15 +1,15 @@
-<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed material. -->
+<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). See NOTICE and TRADEMARK.md. -->
 <!-- All rights reserved except as granted in LICENSE. Inquiries: nate@ravenhelm.co -->
 
 ## Chapter 17 - The Zero-Waste Context Substrate (Topological Priming vs. Directory Dumps)
 
-Three turns into a routine bug investigation, the coding session was already brain-dead. Dispatched to fix a seventeen-line boundary check inside a core service, the agent opened by running a recursive `list_dir` across the repository root, followed by an unsolicited `git worktree list` on a repository (`freyr`) carrying over twenty sibling worktrees, and then dumped six entire source files (`read_file` without line bounds) into its prompt window. Within three turns, **78% of its 200,000-token context budget was gone**.
+Three turns into a routine bug investigation, the coding session was already brain-dead. Dispatched to fix a seventeen-line boundary check inside a core service, the agent opened by running a recursive `list_dir` across the repository root, followed by an unsolicited `git worktree list` on a repository (`api-service`) carrying over twenty sibling worktrees, and then dumped six entire source files (`read_file` without line bounds) into its prompt window. Within three turns, **78% of its 200,000-token context budget was gone**.
 
 Watch what happened next on the bench:
 
 1. **The Skoll Arbiter Loop Breaker Tripped**: Saturated with 156,000 tokens of unindexed file paths, protobuf boilerplate, and stale worktree listings, the model's attention distribution flattened across the middle of the window. It forgot which worktree it was standing in, re-read the same 2,400-line file twice, and tripped the Skoll Arbiter loop breaker.
-2. **Lossy Compaction Erased the Law**: Before the session halted, the harness crossed its auto-compaction threshold and summarized the first three turns. That lossy compaction preserved the conversational narrative ("investigating session validation") while silently erasing the concrete architectural constraints from `AGENTS.md` (no raw HTTP outside `Bifrost`, no `git stash`, strict merge-base diffs). Stripped of its guardrails mid-task, the compacted agent began hallucinating forbidden imports and rewriting working modules from memory.
-3. **Cache-Read Quota Drain Across the Fleet**: Multiplied across a concurrent fleet where Fable sits on the `Doomcourt` supervisor seat and multiple Sonnet worker slices execute in parallel (`anthropic-quota-drain-is-fable-and-fleet-cache-reads.md`), carrying a 150,000-token bloated context window across forty tool turns replays 6,000,000 cached input tokens per task. Context bloat does not just make an agent stupid; it drains API rate-limit quotas across the entire estate.
+2. **Lossy Compaction Erased the Law**: Before the session halted, the harness crossed its auto-compaction threshold and summarized the first three turns. That lossy compaction preserved the conversational narrative ("investigating session validation") while silently erasing the concrete architectural constraints from `AGENTS.md` (no raw HTTP outside `mcp-gateway`, no `git stash`, strict merge-base diffs). Stripped of its guardrails mid-task, the compacted agent began hallucinating forbidden imports and rewriting working modules from memory.
+3. **Cache-Read Quota Drain Across the Fleet**: Multiplied across a concurrent fleet where Fable sits on the fleet court supervisor seat and multiple Sonnet worker slices execute in parallel (`anthropic-quota-drain-is-fable-and-fleet-cache-reads.md`), carrying a 150,000-token bloated context window across forty tool turns replays 6,000,000 cached input tokens per task. Context bloat does not just make an agent stupid; it drains API rate-limit quotas across the entire estate.
 
 Treating a codebase as an unindexed flat directory tree that every new session must crawl with `list_dir` and slurp with `read_file` is pure manufacturing scrap (*Muda*). A human engineer who opens every file in a repository before fixing one function gets fired; an autonomous agent will do it on every single ticket unless the substrate physically replaces directory crawling with surgical retrieval.
 
@@ -24,7 +24,7 @@ Before we built the **Entity-Attribute-Tag (EAT)** substrate, we gave agents sta
 Polite instructions failed completely against three physical realities of LLM tool loops:
 
 1. **The Orientation Blindfold**: When an agent lands in an unfamiliar repository without a pre-computed topological digest, it does not know which file holds the entrypoint or which ADR governs the subsystem. To reduce uncertainty, it issues broad `list_dir` and `grep` calls. One broad call returns 400 matches; the agent reads five 2,000-line files to disambiguate them, and 78% of the context window is burned before a single test runs.
-2. **The Unsolicited `git worktree list` Compaction Bomb**: When asked to "get up to speed" or "orient on `<repo>`", naive agents habitually ran `git status`, `git log -n 50`, and `git worktree list` across the repo. On repositories like `freyr` (20+ worktrees) or `gjallarhorn` (17 worktrees), dumping worktree states and branch logs injected thousands of tokens of irrelevant git metadata, triggering immediate compaction before the human operator even asked a question.
+2. **The Unsolicited `git worktree list` Compaction Bomb**: When asked to "get up to speed" or "orient on `<repo>`", naive agents habitually ran `git status`, `git log -n 50`, and `git worktree list` across the repo. On repositories like `api-service` (20+ worktrees) or `gjallarhorn` (17 worktrees), dumping worktree states and branch logs injected thousands of tokens of irrelevant git metadata, triggering immediate compaction before the human operator even asked a question.
 3. **The 2,000-Line Tax for a 15-Line Symbol**: Source files are packaging containers for human editors, not atomic semantic units. Reading all 2,500 lines of `reconciler.go` just to inspect the 18 lines of `ReconcileAccount()` forces the transformer to pay an 85% syntactic tax of imports, struct tags, and unrelated methods on every subsequent turn's KV-cache read.
 
 What killed v1 was recognizing that **files are the wrong unit of retrieval for an attention mechanism**. The right unit of orientation is a bounded $<800$-token topological digest (`eat prime`), and the right unit of code retrieval is an exact AST byte-range slice (`eat read`).
@@ -82,18 +82,18 @@ EAT Silicon Knowledge Substrate (Surgical, Content-Addressed, <10ms):
 └──────────────┘             └──────────────┘             └──────────────┘
 ```
 
-Formally, the EAT substrate models the estate as a directed hypergraph:
+Formally, EAT substrate models the estate as a directed hypergraph:
 
 $$\mathcal{H}_{\text{EAT}} = (\mathcal{E}, \mathcal{A}, \mathcal{T}, \mathcal{R})$$
 
 Where:
 - **Entities ($\mathcal{E}$)**: Discrete silicon nodes - AST symbols (`symbol:...`), documentation and ADRs (`doc:...`), subsystems, and configuration units - each anchored by a content-addressed hash and a durable filesystem extended attribute (`dev.ravenhelm.editor.id`) that survives file renames and moves.
 - **Attributes ($\mathcal{A}$)**: Exact physical coordinates on disk (`StartByte`, `EndByte`, `StartLine`, `EndLine`, `sha256` digest, AST grammar node kind).
-- **Tags ($\mathcal{T}$)**: Orthogonal discovery facets (`#auth`, `#critical-path`, `#norns-service`).
+- **Tags ($\mathcal{T}$)**: Orthogonal discovery facets (`#auth`, `#critical-path`, `#prod-service`).
 - **Relationships ($\mathcal{R}$ - Yggdrasil Hyperedges)**: Typed semantic edges linking entities across repositories:
   - `CONTAINS`: Package/module/struct containment hierarchy.
   - `DEPENDS_ON`: Compile-time or runtime dependency edges.
-  - `CONNECTS_TO`: Network, gRPC, NATS, or MCP transport couplings (for example, linking `Vidar` anomaly detectors to `Mjolnir` remediation executors across repos).
+  - `CONNECTS_TO`: Network, gRPC, NATS, or MCP transport couplings (for example, linking `indexer` anomaly detectors to `build-tool` remediation executors across repos).
   - `GOVERNS`: Policy and ADR governance links (`doc:adr-0007` $\xrightarrow{\text{GOVERNS}}$ `build.yml`).
   - `SUPERSEDES`: Architectural lineage and deprecation chains.
 
@@ -145,26 +145,26 @@ Every engineer and coding agent navigates the estate through five deterministic 
 Run at session start or when entering a repository:
 
 ```bash
-eat prime yager
+eat prime fleet-cli
 # or for a specific path:
-eat digest ~/src/platforms/ravenmaskos/bifrost
+eat digest ~/src/platforms/platform/mcp-gateway
 ```
 
 Returns a deterministic $<800$-token manifest:
 
 ```yaml
-repo: yager
-authority: /Users/nate/src/hrafngud.ravenmask.net/nate/yager/main/AGENTS.md
-purpose: "Sovereign terminal harness and multi-slice agent execution runtime (Ullr/Yager)"
+repo: fleet-cli
+authority: /Users/nate/src/build.ravenhelm.dev/platform/fleet-cli/main/AGENTS.md
+purpose: "Sovereign terminal harness and multi-slice agent execution runtime (telemetry-cli/fleet-cli)"
 subsystems:
   - name: harness-core
-    path: crates/yager-core
+    path: crates/fleet-cli-core
     summary: "TurnPhase state machine, Granularity::Exact tool pricing, and slice dispatch"
   - name: cli
-    path: crates/yager-cli
+    path: crates/fleet-cli-cli
     summary: "Workstation CLI binary distributed via nate/tools Homebrew tap"
 active_adrs:
-  - ADR-0007: "Unified Release Doctrine: Builds are the unit (:b<N>), releases are names; dual-surface repos execute Rail A (Norns) and Rail B (Homebrew inreplace)"
+  - ADR-0007: "Unified Release Doctrine: Builds are the unit (:b<N>), releases are names; dual-surface repos execute Rail A (prod-cluster) and Rail B (Homebrew inreplace)"
 constraints:
   - "Work from dedicated .bare sibling worktrees; one worktree per PR (DP-19)"
   - "Never price verification above guessing: keep read-only tests at Granularity::Exact (DP-9)"
@@ -179,7 +179,7 @@ eat read symbol:yager_core.TurnPhase
 ```
 
 ```rust
-// Path: crates/yager-core/src/turn.rs:42-58 (bytes: 1420-1890 | 112 tokens)
+// Path: crates/fleet-cli-core/src/turn.rs:42-58 (bytes: 1420-1890 | 112 tokens)
 // xattr: dev.ravenhelm.editor.id=9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TurnPhase {
@@ -197,15 +197,15 @@ pub enum TurnPhase {
 Inspects inbound and outbound Yggdrasil relationships (`CONTAINS`, `DEPENDS_ON`, `CONNECTS_TO`, `GOVERNS`, `SUPERSEDES`) across repositories:
 
 ```bash
-eat connections service:vidar
+eat connections service:indexer
 ```
 
 ```yaml
-entity: service:vidar
+entity: service:indexer
 outbound_edges:
   - relation: CONNECTS_TO
-    to: service:mjolnir
-    note: "Dispatches anomaly events to Mjolnir (32 governed capabilities / 24 executable)"
+    to: service:build-tool
+    note: "Dispatches anomaly events to build-tool (32 governed capabilities / 24 executable)"
 inbound_edges:
   - relation: GOVERNED_BY
     from: doc:adr-019-self-healing-custody
@@ -225,7 +225,7 @@ eat find "release" --subtype adr
 Dissolves any repository, notes folder (`~/notes`), or docs tree (`~/docs`) into content-addressed silicon entities, stamping durable `dev.ravenhelm.editor.id` xattrs and building Yggdrasil hyperedges:
 
 ```bash
-eat ingest ~/src/hrafngud.ravenmask.net/nate/yager/main --tag runestack --stamp
+eat ingest ~/src/build.ravenhelm.dev/platform/fleet-cli/main --tag runestack --stamp
 ```
 
 #### Context Budget Arithmetic: Raw Crawling vs. EAT Substrate
@@ -250,13 +250,13 @@ eat ingest ~/src/hrafngud.ravenmask.net/nate/yager/main --tag runestack --stamp
 
 #### 2. The Priming Monologue & `git worktree list` Compaction Bomb
 
-- **The Pathology**: When asked to "prime on `<repo>`" or "orient on `<repo>`", an agent runs `git worktree list` (dumping 20+ worktrees on `freyr`), runs `cargo check` or `pytest`, reads ten files, and writes a 1,500-word essay instead of yielding the turn.
+- **The Pathology**: When asked to "prime on `<repo>`" or "orient on `<repo>`", an agent runs `git worktree list` (dumping 20+ worktrees on `api-service`), runs `cargo check` or `pytest`, reads ten files, and writes a 1,500-word essay instead of yielding the turn.
 - **The Destruction**: The session burns thousands of tokens and triggers compaction before the operator can even state the task.
 - **The RDOM Poka-Yoke**: Enforce the **Priming Contract**: run `eat prime <repo>`, output **3 bullets (Purpose, Architecture, Active Constraints)**, and **YIELD THE TURN IMMEDIATELY**.
 
 #### 3. Cross-Repo Blindness (Ignoring `eat connections`)
 
-- **The Pathology**: Inspecting a single repository's source tree without checking its outbound `CONNECTS_TO` and `DEPENDS_ON` hyperedges in Yggdrasil (as in the 2026-08-18 `Vidar` audit that missed `Mjolnir`'s 32 governed capabilities).
+- **The Pathology**: Inspecting a single repository's source tree without checking its outbound `CONNECTS_TO` and `DEPENDS_ON` hyperedges in Yggdrasil (as in the 2026-08-18 `indexer` audit that missed `build-tool`'s 32 governed capabilities).
 - **The Destruction**: Agents declare existing production capabilities missing or break downstream consumers located in sibling repositories.
 - **The RDOM Poka-Yoke**: Always traverse `eat connections <entity_id>` before modifying shared interfaces or making estate capability claims.
 
@@ -295,7 +295,7 @@ The EAT substrate is the shared memory spine across **RLOM**, **RDOM**, and **RR
 
 #### Upstream RLOM Interface: Entity-Pinned Work Items
 
-When `Doomcourt` or an architect intakes a tracked issue (`RAV-<id>`), the issue specification names the exact EAT entity identifiers (`symbol:...`, `doc:adr-...`) and blast radius paths $\mathcal{B}(v)$. When a `Bounded Implementer` slice launches, it does not search for where to start; it calls `eat read` on the pinned entity ID on turn 1.
+When the fleet court or an architect intakes a tracked issue (`RAV-<id>`), the issue specification names the exact EAT entity identifiers (`symbol:...`, `doc:adr-...`) and blast radius paths $\mathcal{B}(v)$. When a `Bounded Implementer` slice launches, it does not search for where to start; it calls `eat read` on the pinned entity ID on turn 1.
 
 #### Downstream RROM Interface: Post-Merge Silicon Re-Indexing
 
@@ -308,7 +308,7 @@ When a pull request squash-merges to `main` (**DP-23**) and triggers the immutab
 > **Where an agent layer transforms this practice**:
 > - **Continuous AST & Hyperedge Indexing**: Background ingestion workers run `eat ingest --stamp` across all 222+ `.bare` repositories, maintaining `<10ms` byte-range maps and cross-repo Yggdrasil edges.
 > - **Disciplined Turn-Yield Orientation**: Worker slices prime in `<800` tokens, report the 3-bullet mental model, and wait for operator steering without wasting a single token on unsolicited directory crawls or `git worktree list` dumps.
-> - **Loop-Breaker & Quota Protection**: Supervisory monitors (`Skoll Arbiter` and `Doomcourt`) enforce context hygiene so slices never hit the 78% compaction cliff or drain fleet cache-read quota.
+> - **Loop-Breaker & Quota Protection**: Supervisory monitors (`Skoll Arbiter` and the fleet court) enforce context hygiene so slices never hit the 78% compaction cliff or drain fleet cache-read quota.
 >
 > **What the human architect keeps**:
 > - **Authoring Repository Law (`AGENTS.md`)**: Defining the authoritative purpose, architectural boundaries, and active constraints that `eat prime` extracts.

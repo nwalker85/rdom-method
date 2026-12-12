@@ -3,7 +3,7 @@
 > **Book II of the Ravenhelm Operations Methodology.** A tiered operating methodology for software delivery with human and agent workers on the same factory floor: dependency graphs instead of sprints, verified-green wave gates instead of exit promises, and twenty-four numbered principles.
 
 Authored by **[Nathan Walker](https://nwalker.cc)** · Published by **[Ravenhelm LLC](https://ravenhelm.co)**  
-Current Release: **v1.0.0** · [PDF (Light)](RDOM-v1.0.0.pdf) · [PDF (Dark)](RDOM-v1.0.0-dark.pdf) · [Changelog](CHANGELOG.md) · [Principles](docs/_shared/PRINCIPLES.md) · [Start Reading ->](docs/chapters/01-what-this-is.md)
+Current Release: **v1.0.1** · [PDF (Light)](RDOM-v1.0.1.pdf) · [PDF (Dark)](RDOM-v1.0.1-dark.pdf) · [Changelog](CHANGELOG.md) · [Principles](docs/_shared/PRINCIPLES.md) · [Start Reading ->](docs/chapters/01-what-this-is.md)
 
 Every principle in this book is tied to a named failure in a running estate. The commits, diffs, manifests, and postmortems appear in the chapters themselves.
 
@@ -91,5 +91,5 @@ Contact **[nate@ravenhelm.co](mailto:nate@ravenhelm.co)** · [ravenhelm.co](http
 
 - **Author:** [Nathan Walker](https://nwalker.cc)
 - **Publisher:** [Ravenhelm LLC](https://ravenhelm.co)
-- **License:** RDOM Community License 1.0. RDOM is free to read, copy verbatim, and implement internally. Commercial redistribution, publication of derivative works, third-party RDOM services, training, and certification are reserved by Ravenhelm LLC. See [LICENSE](LICENSE) for the operative terms.
+- **License:** Apache License 2.0. RDOM may be read, copied, modified, and redistributed, including commercially, provided [LICENSE](LICENSE) and [NOTICE](NOTICE) are preserved. Certification and training programs, and use of the Ravenhelm names and marks, are governed separately by [TRADEMARK.md](TRADEMARK.md).
 - **Commercial licensing & implementation:** [nate@ravenhelm.co](mailto:nate@ravenhelm.co)

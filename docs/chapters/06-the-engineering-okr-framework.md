@@ -1,4 +1,4 @@
-<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed material. -->
+<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). See NOTICE and TRADEMARK.md. -->
 <!-- All rights reserved except as granted in LICENSE. Inquiries: nate@ravenhelm.co -->
 
 ## Chapter 6 - The Four-Dimensional Engineering Scorecard: Faster, Bigger, Cheaper, Effective
@@ -7,9 +7,9 @@ On 2026-09-16, we opened a pull request that touched a single markdown documenta
 
 Look at what would have happened if we had governed that floor with a conventional single-scalar engineering metric:
 
-- If you optimize purely for **ticket count or PR volume**, thirty autonomous slices will happily churn out fifty tiny, fragmented pull requests an hour while each one triggers a 9-minute-23-second test matrix that starves the `eikthyrnir` runner pool.
+- If you optimize purely for **ticket count or PR volume**, thirty autonomous slices will happily churn out fifty tiny, fragmented pull requests an hour while each one triggers a 9-minute-23-second test matrix that starves the `build-host` runner pool.
 - If you optimize purely for **concurrency**, you launch 33 slices on one machine, exhaust physical RAM into 5.4 GB of swap, and watch every slice grind to a halt.
-- If you optimize purely for **speed** by turning off verification prompts or skipping integration checks, agents ship module-level `NameError` exceptions (`RAV-1962`) or merge 46 KB of dead protocol code with 73 passing unit tests and zero callers (`2026-09-09`).
+- If you optimize purely for **speed** by turning off verification prompts or skipping integration checks, agents ship module-level `NameError` exceptions or merge 46 KB of dead protocol code with 73 passing unit tests and zero callers (`2026-09-09`).
 - If you optimize purely for **cost** by starving workers of tools rather than fixing context priming, slices guess at interfaces and double your rework bill.
 
 You cannot steer a high-concurrency human-and-agent factory floor with a one-dimensional speedometer. Story points are fiction, raw commit counts are inventory waste (*Muda*), and slide-deck OKRs that cannot be computed from git, runner, and token telemetry are corporate theater.
@@ -60,7 +60,7 @@ The *Faster* quadrant measures the wall-clock time required to turn a `Ready` RL
 The *Bigger* quadrant measures the horizontal width of the factory floor: how many independent Deliverables (`RAV-<id>`) the organization can execute in parallel without merge collisions, database trampling, or workstation memory exhaustion.
 
 - **Wave Width ($|W_k|$):** The number of causally independent tasks in open wave $W_k$ unlocked by planning-time DRY hoisting (**DP-2**, **DP-13**). Hoisting shared schemas and scaffolds (`routes.ts`) into Wave $W_0$ widens Wave $W_1$ so ten consumers can run in parallel.
-- **Bounded Fleet Concurrency ($C_{\text{fleet}}$):** The number of simultaneous Doom worker slices executing across isolated `.bare/` worktrees (**DP-19**), strictly capped by physical host memory and runner container budgets (`forgejo-runner-scheduler`) so the machine never repeats the 33-slice / 26 MB free RAM swap cliff.
+- **Bounded Fleet Concurrency ($C_{\text{fleet}}$):** The number of simultaneous the worker slices executing across isolated `.bare/` worktrees (**DP-19**), strictly capped by physical host memory and runner container budgets (`forgejo-runner-scheduler`) so the machine never repeats the 33-slice / 26 MB free RAM swap cliff.
 - **Verified Deliverable Throughput ($|\mathcal{D}_{\text{done}}|$):** The count of `RAV-<id>` issues transitioned through `Validation` to `Done` with a complete Triad of Proof (**DP-11**) and a live RROM deployment receipt.
 
 #### 3. Cheaper (Token Efficiency, EAT Priming & Runner Economics)
@@ -79,7 +79,7 @@ The *Effective* quadrant is the governor on the engine. Speed, concurrency, and 
 - **Zero Wave Boundary Escapes ($E_{\text{wave}} \equiv 0$, DP-7):** No broken contract, masked exit code (`unittest | tail -5`), or unverified mock crosses from Wave $W_k$ into Wave $W_{k+1}$.
 - **Zero Write-Surface or DB Collisions ($I_{\text{coll}} \equiv 0$, DP-3):** Verified upfront via `git merge-tree --write-tree` and per-worker isolated database schemas (preventing `pytest-xdist` workers from trampling the shared default database).
 - **100% Caller Reachability & Source-to-Artifact Parity (DP-10, DP-11):** Every merged feature must have real callers reachable from the production entrypoint (killing the 2026-09-09 failure where 10 features merged with 73 passing tests and zero callers) and pass `check-release-source-parity.sh` (killing the 2026-10-09 `DIS 1.8` fiction release).
-- **Falsifiable Coverage Audits:** Measuring what a system fails to cover, not merely that a cron job exited `0` - born of `hrafngud` dumping 1 database out of 8 for seven months (`postgres-dump-covers-one-database-of-eight.md`) and `RAV-2079` comparing `"" == ""` on a broken restore.
+- **Falsifiable Coverage Audits:** Measuring what a system fails to cover, not merely that a cron job exited `0` - born of `hub-host` dumping 1 database out of 8 for seven months (`postgres-dump-covers-one-database-of-eight.md`) and the work item comparing `"" == ""` on a broken restore.
 
 ---
 
@@ -101,7 +101,7 @@ $$L_w(W_k) = \max_{v \in W_k} t_{\text{live}}(v) - \min_{v \in W_k} t_{\text{bra
 
 #### 2. Bigger Equations
 
-Let $N_{\text{max\_safe}}$ be the host and runner concurrency ceiling (determined by physical RAM headroom and `eikthyrnir` container budgets), and let $\mathbb{I}_i(t) \in \{0, 1\}$ indicate whether worktree slot $i$ is actively executing at time $t$.
+Let $N_{\text{max\_safe}}$ be the host and runner concurrency ceiling (determined by physical RAM headroom and `build-host` container budgets), and let $\mathbb{I}_i(t) \in \{0, 1\}$ indicate whether worktree slot $i$ is actively executing at time $t$.
 
 **Instantaneous Fleet Concurrency** ($C_{\text{fleet}}(t)$) must satisfy the hard physical envelope:
 
@@ -176,16 +176,16 @@ Once a month, the **Monthly Architecture Review** inspects empirical distributio
 
 - Are any CI workflows missing `paths-ignore` or running redundant builds that violate ADR-0007?
 - Did any deferred scaffolds from last month's Hoist-vs-Defer tables (**DP-14**) gain a second consumer, triggering their scheduled extraction wave?
-- Are `forgejo-runner-scheduler` container budgets balanced between the Norns light lane and `eikthyrnir`, or are jobs queuing?
+- Are `forgejo-runner-scheduler` container budgets balanced between the prod-cluster light lane and `build-host`, or are jobs queuing?
 - Has any repository drifted from the Checkout Custody Standard (`git-estate`) or accumulated stale worktrees?
 
 #### 3. The Daily Fleet Sweep / Morning Muster (Daily Bench Check)
 
-Every day on the floor begins with the **Daily Fleet Sweep (Morning Muster)** using `doom momentum --quiet`, the `Doomcourt` docket, and tracker health views:
+Every day on the floor begins with the **Daily Fleet Sweep (Morning Muster)** using `doom momentum --quiet`, the fleet court docket, and tracker health views:
 
 - **Flush the Docket First:** Answer and act on every pending court decision card on the current turn so zero worker slices idle waiting on human rulings.
 - **Inspect Live Panes and Uncommitted Diffs:** Before parking or pruning any stalled slice, inspect its attached tmux windows (`zero-sessions-is-not-unused-check-attached-windows.md`) and read its uncommitted `git diff` so an in-flight hardware fix like the 2026-09-07 owl `PIXFORMAT_JPEG` patch is never thrown away.
-- **Check Wave Gate Readiness:** Verify which open wave tasks have cleared CI and **Snotra** review, execute first-hand squash merges (**DP-23**), trigger immediate RROM deployment (`merge-then-deploy`), and unlock the next topological wave.
+- **Check Wave Gate Readiness:** Verify which open wave tasks have cleared CI and **the CI bot** review, execute first-hand squash merges (**DP-23**), trigger immediate RROM deployment (`merge-then-deploy`), and unlock the next topological wave.
 
 ---
 
@@ -198,7 +198,7 @@ Every time a team drops one of the four dimensions, the floor breaks in a specif
 | **Drop *Cheaper* (Runner & CI Hygiene)** | **The 9-Minute Markdown Tax:** Trivial doc PRs run full integration suites; supervisor cache reads drain API quota. | 2026-09-16: 1-file markdown PR ran 380 tests for **9m23s** (`ci.yml` missing `paths-ignore`); Fable + fleet cache reads drained Anthropic quota. |
 | **Drop *Cheaper* (Host Envelope)** | **The Necromancer's Swap Cliff:** Spawning unbounded agent slices until kernel swap thrashing freezes every worker on the box. | 2026-09-14: **33 live slices** on one workstation drove free RAM to **26 MB** and swap to **5.4 GB**. |
 | **Drop *Effective* (Reachability & Parity)** | **The Ghost Feature & Fiction Release:** High PR velocity and 100% green unit tests on code that is never called in prod. | 2026-09-09: **10 merged features with 73 passing tests and zero callers**; 2026-10-09: `DIS 1.8` live site advertised 7 constructs with 0 hits in repo. |
-| **Drop *Faster* (Poka-Yoke Friction)** | **The Oversight-Price Bypass:** Making test execution cost an approval prompt so agents skip testing to move faster. | `WALKER-004J` / `RAV-1962`: `read_file` was free, `bash` cost a prompt -> agent ran zero tests and shipped a module-level `NameError`. |
+| **Drop *Faster* (Poka-Yoke Friction)** | **The Oversight-Price Bypass:** Making test execution cost an approval prompt so agents skip testing to move faster. | `WALKER-004J` / the work item: `read_file` was free, `bash` cost a prompt -> agent ran zero tests and shipped a module-level `NameError`. |
 
 ---
 
@@ -216,11 +216,11 @@ The Four-Dimensional Engineering Scorecard links all three *dōmbócs* into a si
 ```
 
 - **Upstream (RLOM $\to$ RDOM):** RLOM enforces that 100% of active projects carry a live health status (ending the `0 of 45 projects with health set` blindness) and that every project update separates raw measurement from conclusion before ending with an action-item table. Those project targets compile directly into RDOM's four scorecard quadrants.
-- **Downstream (RDOM $\to$ RROM):** RDOM's *Faster* and *Cheaper* metrics benefit directly from RROM's **ADR-0007** (*"Builds are the unit; releases are names"*): compiling once on merge to `main` and promoting immutable Harbor digests eliminates redundant release-time rebuilds. Conversely, RROM's live deployment probes and backup restore verifiers feed RDOM's *Effective* quadrant: any post-merge deployment failure, `PrometheusRule` RBAC rejection (`RAV-2086`), or parity mismatch halts the wavefront and registers as an escape until the gate is hardened.
+- **Downstream (RDOM $\to$ RROM):** RDOM's *Faster* and *Cheaper* metrics benefit directly from RROM's **ADR-0007** (*"Builds are the unit; releases are names"*): compiling once on merge to `main` and promoting immutable Harbor digests eliminates redundant release-time rebuilds. Conversely, RROM's live deployment probes and backup restore verifiers feed RDOM's *Effective* quadrant: any post-merge deployment failure, `PrometheusRule` RBAC rejection, or parity mismatch halts the wavefront and registers as an escape until the gate is hardened.
 
 > **Augmentation Surface - Real-Time Scorecard Telemetry**
 >
-> Where an agent layer transforms this practice: `Doomcourt`, `forgejo-runner-scheduler`, and the EAT substrate measure all four quadrants continuously without human spreadsheet maintenance. `eat prime` enforces the `<800`-token orientation ceiling automatically (**DP-20**); `forgejo-runner-scheduler` tracks runner queue depth and active container budgets; `Doomcourt` enforces host slice concurrency caps and checks caller reachability before flagging a PR for merge.
+> Where an agent layer transforms this practice: the fleet court, `forgejo-runner-scheduler`, and EAT substrate measure all four quadrants continuously without human spreadsheet maintenance. `eat prime` enforces the `<800`-token orientation ceiling automatically (**DP-20**); `forgejo-runner-scheduler` tracks runner queue depth and active container budgets; the fleet court enforces host slice concurrency caps and checks caller reachability before flagging a PR for merge.
 >
 > What the human architect keeps: Setting the quarterly trade-off envelope across Faster, Bigger, Cheaper, and Effective at the **Quarterly Invariant Review**, ruling on architectural escalations during the **Daily Fleet Sweep**, and holding non-delegable merge and cutover authority.
 

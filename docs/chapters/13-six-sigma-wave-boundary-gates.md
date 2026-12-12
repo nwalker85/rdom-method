@@ -1,4 +1,4 @@
-<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed material. -->
+<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). See NOTICE and TRADEMARK.md. -->
 <!-- All rights reserved except as granted in LICENSE. Inquiries: nate@ravenhelm.co -->
 
 ## Chapter 13 - Six Sigma Wave Boundary Gates (No Exit on a Promise)
@@ -10,7 +10,7 @@ That same week, the verification harness itself was caught lying in four distinc
 1. **The 3-Argument `git merge-tree` Blindfold**: A pre-merge conflict gate invoked legacy three-argument `git merge-tree <base> <branchA> <branchB> | grep -c '^<<<<<<<'` and reported `0 conflicts` on a branch carrying **2 real content conflicts** in `docs/features/README.md` and `engine/src/doom/broadcast.py`. Three-argument `git merge-tree` outputs a custom diff format that never emits standard `<<<<<<<` conflict markers; `grep -c` counted zero markers, and the gate certified a broken merge as clean. Only two-argument `git merge-tree --write-tree <branchA> <branchB>` combined with inspecting the exit code `$?` actually tests mergeability.
 2. **The `tail -5` Exit-Code Mask**: A worker slice executed `python3 -m unittest discover -s tests 2>&1 | tail -5` inside a shell without `set -o pipefail`. Forty-one tests threw exceptions inside the suite; `tail -5` printed the final five lines of traceback to stdout and exited with status `0`. The gate script read `$? == 0` and stamped the wave green.
 3. **The 154 Phantom `ModuleNotFoundError` Ghosts**: During a catch-up merge verification pass in an isolated worktree, the test runner exploded with **154 `ModuleNotFoundError: No module named 'ravenhelm_observability'` errors**. The supervisor nearly aborted the wave and ordered a full revert before inspecting the environment: the worktree lacked `PYTHONPATH` bindings to the local workspace package. The code under test was clean; the uncalibrated harness was manufacturing 154 ghosts out of missing path plumbing.
-4. **The Empty-String Checksum Tautology (`RAV-2079`, 2026-09-29)**: A backup restore verification script computed `LOCAL_SHA=$(sha256sum "$RESTORED_FILE" | awk '{print $1}')` and `BACKUP_SHA=$(sha256sum "$MANIFEST_FILE" | awk '{print $1}')` on a macOS workstation where GNU `sha256sum` was not installed (`shasum -a 256` was the native binary). Both subshells failed silently to stderr and evaluated to empty strings; `[ "$LOCAL_SHA" = "$BACKUP_SHA" ]` evaluated `[ "" = "" ]`, returned exit status `0`, and printed `matches backup ()` on a corrupted restore.
+4. **The Empty-String Checksum Tautology (the work item, 2026-09-29)**: A backup restore verification script computed `LOCAL_SHA=$(sha256sum "$RESTORED_FILE" | awk '{print $1}')` and `BACKUP_SHA=$(sha256sum "$MANIFEST_FILE" | awk '{print $1}')` on a macOS workstation where GNU `sha256sum` was not installed (`shasum -a 256` was the native binary). Both subshells failed silently to stderr and evaluated to empty strings; `[ "$LOCAL_SHA" = "$BACKUP_SHA" ]` evaluated `[ "" = "" ]`, returned exit status `0`, and printed `matches backup ()` on a corrupted restore.
 
 When a human floor manager ran 300 agents on XMPP across 15 to 20 concurrent telecom contracts, a worker who claimed a trunk line was tested without dialing it got caught the moment Rochester call volume spiked and fifty operators pasted screenshots into the main room. The social layer policed the lie because embarrassment had teeth. An autonomous coding agent has no nervous system and feels no shame when `tail -5` swallows a failure or `[ "" = "" ]` prints `matches backup ()`. It records the exit code `0`, transitions the tracked issue to `In Review`, and waits for the next prompt. If the wave boundary gate accepts an uncalibrated check, a promissory note, or an unreachable module, the factory floor does not merely ship a bug; it dispatches the next topological wave of ten concurrent worker slices to build directly on top of a corpse.
 
@@ -20,7 +20,7 @@ The Ravenhelm Development Operations Methodology (RDOM) enforces zero tolerance 
 
 ### The Corpse of v1: The Naive Exit-Code Gate
 
-The first version of the wave boundary gate we built was an uncalibrated exit-code collector. It iterated over the open wave's branches, ran the repository's default test command, checked that the shell returned `0`, and unlocked the next wave in `Doomcourt`.
+The first version of the wave boundary gate we built was an uncalibrated exit-code collector. It iterated over the open wave's branches, ran the repository's default test command, checked that the shell returned `0`, and unlocked the next wave in the fleet court.
 
 It died on 2026-09-09 under three compounding failure modes:
 
@@ -80,7 +80,7 @@ Defect Cost Escalation Across Wave Boundaries:
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Autonomous coding agents amplify $b$ by an order of magnitude. Ten parallel Sonnet worker slices dispatched by `Doomcourt` will consume, wrap, and solidify an upstream defect across eight repositories in thirty minutes. Without a Six Sigma boundary gate, agent speed does not ship features faster; it manufactures scrap at machine tempo.
+Autonomous coding agents amplify $b$ by an order of magnitude. Ten parallel Sonnet worker slices dispatched by the fleet court will consume, wrap, and solidify an upstream defect across eight repositories in thirty minutes. Without a Six Sigma boundary gate, agent speed does not ship features faster; it manufactures scrap at machine tempo.
 
 #### Six Sigma Rigor & The Three Laws of Falsifiable Gates
 
@@ -106,7 +106,7 @@ The **Wave Boundary Gate Function** $G(W_k) \in \{0, 1\}$ is the multiplicative 
 
 $$G(W_k) = \prod_{i=1}^m g(v_i)$$
 
-> **Invariant (Wave Boundary Gate Invariant - DP-7)**: The orchestration engine (`Doomcourt`) physically bars the provisioning, branch creation, or worktree dispatch of any task in Wave $W_{k+1}$ until the Wave Boundary Gate for Wave $W_k$ evaluates to unity:
+> **Invariant (Wave Boundary Gate Invariant - DP-7)**: The orchestration engine (the fleet court) physically bars the provisioning, branch creation, or worktree dispatch of any task in Wave $W_{k+1}$ until the Wave Boundary Gate for Wave $W_k$ evaluates to unity:
 >
 > $$\operatorname{Provision}(W_{k+1}) = \begin{cases} \text{Permitted} & \iff G(W_k) = 1 \\ \text{Blocked (Andon Triggered)} & \iff G(W_k) = 0 \end{cases}$$
 
@@ -251,7 +251,7 @@ Before running a single test, Phase 1 proves that the test environment itself is
        exit 2
    }
 
-   # 2. Prove checksum binary exists and outputs non-empty 64-hex-char digest (prevents RAV-2079 "" == "")
+   # 2. Prove checksum binary exists and outputs non-empty 64-hex-char digest (prevents the work item "" == "")
    calc_sha256() {
        local d
        d=$(shasum -a 256 "$1" | awk '{print $1}')
@@ -328,7 +328,7 @@ Phase 4 verifies the remaining two pillars of the Triad of Proof:
 Once Phases 1 through 4 are verified green:
 
 1. **Human Merge Sovereignty (DP-23)**: Agents never merge their own pull requests, and no automated rule auto-closes a tracked issue merely because one PR merged. Once the human supervisor reviews the Triad of Proof and explicitly approves that pull request, the branch squash-merges to `main`.
-2. **Clean Worktree Disposal (DP-24)**: With the commit SHA verified on `origin/main` and the working tree clean, the disposable worktree is unmounted (`git worktree remove`) and pruned. Only when every task $v_i \in W_k$ completes Phase 5 does `Doomcourt` open Wave $W_{k+1}$.
+2. **Clean Worktree Disposal (DP-24)**: With the commit SHA verified on `origin/main` and the working tree clean, the disposable worktree is unmounted (`git worktree remove`) and pruned. Only when every task $v_i \in W_k$ completes Phase 5 does the fleet court open Wave $W_{k+1}$.
 
 ---
 
@@ -337,7 +337,7 @@ Once Phases 1 through 4 are verified green:
 #### 1. The Check That Cannot Fail (The Empty-Set Green)
 
 - **The Pathology**: Writing a verification command whose failure mode outputs the exact same signal (`0` count or empty string) as its success mode. Examples from the bench: `git merge-tree <base> <a > <b> | grep -c '^<<<<<<<'` returning `0`; `[ "$SHA_A" = "$SHA_B" ]` comparing two empty strings when `sha256sum` is missing; `pytest tests/nonexistent_dir` exiting `0` when zero tests are collected; `git diff --check` with no ref comparing a clean checkout against its own index.
-- **The Destruction**: The gate flashes green for months while merge conflicts, corrupted backups (`RAV-2079`), and formatting violations slip straight into `main`.
+- **The Destruction**: The gate flashes green for months while merge conflicts, corrupted backups, and formatting violations slip straight into `main`.
 - **The RDOM Remedy**: Apply the **Control-Check Law**. Every gate script must assert non-empty inputs (`[[ "$SHA" =~ ^[0-9a-f]{64}$ ]]`), assert non-zero test counts, and be verified against a synthetic failure input before being trusted on the line.
 
 #### 2. The Ten Ghosts (Green Unit Tests on Unreachable Code)
@@ -383,7 +383,7 @@ The Six Sigma Wave Boundary Gate is the physical airlock connecting the Work Gra
 │ - ADR-0007: "Builds are the unit; releases are names."      │
 │ - Every merge to `main` triggers `.forgejo/workflows/       │
 │   build.yml` -> immutable Harbor OCI image (`:b<N>`).       │
-│ - Deployed via `norns-gitops` (Argo CD) & `nate/tools` tap, │
+│ - Deployed via `platform-gitops` (Argo CD) & `homebrew-tap` tap, │
 │   and proven running in production before RLOM `Done`.      │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -394,14 +394,14 @@ In the Ravenhelm Linear Operating Methodology (RLOM), merging a pull request nev
 
 #### Downstream Integration: RROM (Builds Are the Unit; Releases Are Names)
 
-In the Ravenhelm Release Operations Methodology (RROM, ADR-0007), releases never rebuild code. Because the RDOM Wave Boundary Gate guarantees that every squash-merge to `main` has cleared static conformance, live container integration, and entrypoint reachability, every commit on `main` is immediately compiled once into an immutable Harbor OCI artifact tagged `:b<N>` and rolled out via `norns-gitops` or the `nate/tools` Homebrew tap.
+In the Ravenhelm Release Operations Methodology (RROM, ADR-0007), releases never rebuild code. Because the RDOM Wave Boundary Gate guarantees that every squash-merge to `main` has cleared static conformance, live container integration, and entrypoint reachability, every commit on `main` is immediately compiled once into an immutable Harbor OCI artifact tagged `:b<N>` and rolled out via `platform-gitops` or the `homebrew-tap` Homebrew tap.
 
 ---
 
 > **Augmentation Surface - Autonomous Gatekeepers & Human Sovereignty**
 >
 > **Where an agent layer transforms this practice**:
-> An independent verification subagent (such as `Snotra` and dedicated gatekeeper lanes in `Doomcourt`) runs the 5-Phase Gatekeeper Protocol without fatigue:
+> An independent verification subagent (such as `the CI bot` and dedicated gatekeeper lanes in the fleet court) runs the 5-Phase Gatekeeper Protocol without fatigue:
 > - Executes 2-argument `git merge-tree --write-tree` across all open branches in the wave to detect cross-slice collisions before merge.
 > - Verifies harness calibration (`PYTHONPATH`, container sockets, non-empty tool digests) so coding slices never chase environmental ghosts.
 > - Traces call graphs from production entrypoints (`cli.py`, `main.rs`, `routes.ts`) to every new symbol in the diff, catching unreachable dead code before a human ever reviews the PR.

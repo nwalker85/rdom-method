@@ -1,4 +1,4 @@
-<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed material. -->
+<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). See NOTICE and TRADEMARK.md. -->
 <!-- All rights reserved except as granted in LICENSE. Inquiries: nate@ravenhelm.co -->
 
 ## Chapter 11: Just-In-Time Elaboration - Eradicating Inventory Waste (Muda)
@@ -96,9 +96,9 @@ Compare what sits inside the plan document for a task in the **currently open wa
 
 | Specification Element | Open Wave ($W_k$ - Executing Now) | Future Wave ($W_{k+1 \dots K}$ - Locked Behind Gate) |
 |:---|:---|:---|
-| **Task ID & Tracker Binding** | Required (`Task 0.1 / RAV-2201`). | Required (`Task 2.1 / RAV-2206`). |
-| **Topological Edges** | Explicit `Consumes: (none)` / `Produces: crates/valkyrie-core/src/token.rs`. | Explicit `Consumes: Task 1.1 (valkyrie-signer), Task 1.2 (approle)` / `Produces: bifrost/src/mfaa.rs`. |
-| **Spatial Blast Radius ($\mathcal{B}(v)$)** | Exact file allowlist (`crates/valkyrie-core/**`). | Exact file allowlist (`services/bifrost/src/middleware/mfaa.rs`, `services/bifrost/tests/mfaa_test.rs`). |
+| **Task ID & Tracker Binding** | Required (`Task 0.1 / the work item`). | Required (`Task 2.1 / the work item`). |
+| **Topological Edges** | Explicit `Consumes: (none)` / `Produces: crates/elevation-core/src/token.rs`. | Explicit `Consumes: Task 1.1 (elevation-signer), Task 1.2 (approle)` / `Produces: mcp-gateway/src/mfaa.rs`. |
+| **Spatial Blast Radius ($\mathcal{B}(v)$)** | Exact file allowlist (`crates/elevation-core/**`). | Exact file allowlist (`services/mcp-gateway/src/middleware/mfaa.rs`, `services/mcp-gateway/tests/mfaa_test.rs`). |
 | **Falsifiable Acceptance Criteria** | Exact test command and expected live behavior. | Exact test command (`cargo test --test mfaa_test`) and exact boundary assertions that must hold. |
 | **Bite-Sized TDD Code Steps** | **Fully Elaborated**: Step 1 (write failing test with exact code), Step 2 (run test, verify RED), Step 3 (write minimal implementation), Step 4 (verify GREEN and commit). | **Deferred Until Wave $W_{k}$ Closes**: Marked `Elaborate JIT upon Wave 1 green gate`. Written against the real `main` AST when the wave opens. |
 
@@ -107,26 +107,26 @@ Here is the exact structural template for a future-wave node in an Ehwaz plan be
 ```markdown
 ### Wave 2: Gateway Enforcement (Closed - Opens on Wave 1 Green Gate)
 
-#### Task 2.1 (`RAV-2204`): Bifrost Action-Hash Elevation Interceptor
+#### Task 2.1: mcp-gateway Action-Hash Elevation Interceptor
 - **Chain Status**: CRITICAL CHAIN
 - **Consumes**:
-  - `Task 1.1 (RAV-2203)`: `valkyrie_signer::verify_action_token` trait & error variants
-  - `Task 0.2 (RAV-2202)`: `proto/valkyrie/mfaa.proto` (`ActionElevationRequest`)
+  - `Task 1.1`: `valkyrie_signer::verify_action_token` trait & error variants
+  - `Task 0.2`: `proto/elevation/mfaa.proto` (`ActionElevationRequest`)
 - **Produces**:
-  - `services/bifrost/src/middleware/mfaa.rs` (`MfaaInterceptor` Tower layer)
-  - `services/bifrost/tests/mfaa_integration.rs`
+  - `services/mcp-gateway/src/middleware/mfaa.rs` (`MfaaInterceptor` Tower layer)
+  - `services/mcp-gateway/tests/mfaa_integration.rs`
 - **Blast Radius (`file_allowlist`)**:
-  - `services/bifrost/src/middleware/mfaa.rs`
-  - `services/bifrost/src/middleware/mod.rs`
-  - `services/bifrost/tests/mfaa_integration.rs`
+  - `services/mcp-gateway/src/middleware/mfaa.rs`
+  - `services/mcp-gateway/src/middleware/mod.rs`
+  - `services/mcp-gateway/tests/mfaa_integration.rs`
 - **Acceptance Criteria (Non-Placeholder Contract)**:
-  1. Mutating MCP tool calls without an `X-Valkyrie-Action-Token` header return HTTP `403` with code `MFAA_REQUIRED` and the canonical `sha256` payload action hash.
+  1. Mutating MCP tool calls without an `X-elevation-broker-Action-Token` header return HTTP `403` with code `MFAA_REQUIRED` and the canonical `sha256` payload action hash.
   2. Requests carrying a valid token whose signed action hash mismatches the request body return HTTP `403` with code `MFAA_HASH_MISMATCH` (replay protection).
-  3. Requests carrying a valid, un-expired token matching the exact payload hash execute the downstream tool and emit an OpenTelemetry span `valkyrie.mfaa.verified=true`.
-- **JIT Elaboration Gate**: Step-by-step TDD blocks to be elaborated via `eat read` immediately after `RAV-2203` merges to `main` and passes Wave 1 verification.
+  3. Requests carrying a valid, un-expired token matching the exact payload hash execute the downstream tool and emit an OpenTelemetry span `elevation.mfaa.verified=true`.
+- **JIT Elaboration Gate**: Step-by-step TDD blocks to be elaborated via `eat read` immediately after the work item merges to `main` and passes Wave 1 verification.
 ```
 
-Notice why this works: the architect and the `Doomcourt` scheduler have 100% clarity on what `Task 2.1` consumes, what files it is permitted to touch, and what exact three acceptance properties prove it is done. Yet if `Task 1.1` in Wave 1 changes the Rust method name from `verify_action_token` to `verify_bound_grant` during Wave 1 implementation, zero lines of pre-written Wave 2 code have to be rewritten.
+Notice why this works: the architect and the fleet court scheduler have 100% clarity on what `Task 2.1` consumes, what files it is permitted to touch, and what exact three acceptance properties prove it is done. Yet if `Task 1.1` in Wave 1 changes the Rust method name from `verify_action_token` to `verify_bound_grant` during Wave 1 implementation, zero lines of pre-written Wave 2 code have to be rewritten.
 
 #### Protocol 1: The Wave-Boundary JIT Pull Ritual
 
@@ -136,8 +136,8 @@ When Wave $W_{k-1}$ finishes its last pull request merge and clears the Six Sigm
    Dissolve the newly merged `main` branch into the **Entity-Attribute-Tag (EAT)** substrate (**DP-20**):
 
    ```bash
-   git -C ~/src/platforms/ravenmaskos/bifrost/main pull --ff-only origin main
-   eat ingest ~/src/platforms/ravenmaskos/bifrost/main --stamp
+   git -C ~/src/platforms/platform/mcp-gateway/main pull --ff-only origin main
+   eat ingest ~/src/platforms/platform/mcp-gateway/main --stamp
    ```
 
 2. **Read the Exact Produced Symbols (`eat read`)**:
@@ -187,7 +187,7 @@ Violating JIT plan elaboration produces four recurring failure modes on the benc
 
 - **The Corpse of v1**: A developer or supervisor creates git worktrees for Wave 1 and Wave 2 tasks at the same time Wave 0 launches, letting idle slices start scaffolding files early.
 - **The Mechanism of Failure**: Those Wave 1 and Wave 2 worktrees are branched off a pre-Wave-0 `main` commit. They lack every file Wave 0 is building, forcing the worker slices to invent mock stubs (**DP-5** violation) and guaranteeing nasty rebase collisions when Wave 0 merges.
-- **The RDOM Poka-Yoke**: Worktrees are provisioned Just-In-Time per wave (**DP-19**). `Doomcourt` refuses to run `git worktree add` for any node in Wave $W_k$ until Wave $W_{k-1}$ is merged to `main`.
+- **The RDOM Poka-Yoke**: Worktrees are provisioned Just-In-Time per wave (**DP-19**). the fleet court refuses to run `git worktree add` for any node in Wave $W_k$ until Wave $W_{k-1}$ is merged to `main`.
 
 #### 4. The Backlog Grooming Séance
 
@@ -219,7 +219,7 @@ Just-In-Time Elaboration governs how intent flows from **RLOM** into **RDOM** an
 >
 > **What the human architect keeps:**
 > - **Contract & Acceptance Ownership**: The human architect ratifies the non-placeholder acceptance criteria and interface contracts across all waves before Wave 0 starts.
-> - **Wave Boundary Sign-Off**: When Wave $W_{k-1}$ forces an architectural change during execution, the human architect reviews the updated Wave $W_k$ interface contract before `Doomcourt` dispatches the next wave of slices.
+> - **Wave Boundary Sign-Off**: When Wave $W_{k-1}$ forces an architectural change during execution, the human architect reviews the updated Wave $W_k$ interface contract before the fleet court dispatches the next wave of slices.
 
 ---
 

@@ -1,4 +1,4 @@
-<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed material. -->
+<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). See NOTICE and TRADEMARK.md. -->
 <!-- All rights reserved except as granted in LICENSE. Inquiries: nate@ravenhelm.co -->
 
 ## Chapter 5 - The Four Operational Contracts: Repository Law, Cadence, Architecture, and Fleet Custody
@@ -7,7 +7,7 @@ During an estate custody sweep, an autonomous agent slice inspected `~/var/apps/
 
 None of those agents were malicious. Every one of them failed because it stepped onto a floor where the operational contract was either missing from the repository root or left to conversational folklore.
 
-A human engineer who has worked in a codebase for six months carries an unwritten mental map: they know `~/var/apps/` is an old runtime path and `~/src/platforms/` holds the canonical `.bare/` repository; they know which repos are Forgejo-primary and which remain on GitHub; they know `norns` runs a 3-node K3s cluster while `odin` runs Docker Compose. An autonomous AI session spawns with zero episodic memory of yesterday's Slack thread. If the operational law is not written down in a deterministic, machine-parsed contract at the exact coordinate where the agent lands, the agent will guess. And when twenty parallel slices guess at once, they manufacture chaos at machine speed.
+A human engineer who has worked in a codebase for six months carries an unwritten mental map: they know `~/var/apps/` is an old runtime path and `~/src/platforms/` holds the canonical `.bare/` repository; they know which repos are Forgejo-primary and which remain on GitHub; they know `prod` runs a 3-node K3s cluster while `ops-host` runs Docker Compose. An autonomous AI session spawns with zero episodic memory of yesterday's Slack thread. If the operational law is not written down in a deterministic, machine-parsed contract at the exact coordinate where the agent lands, the agent will guess. And when twenty parallel slices guess at once, they manufacture chaos at machine speed.
 
 RDOM replaces unwritten tribal lore with **The Four Operational Contracts**:
 
@@ -36,7 +36,7 @@ Each contract governs one orthogonal axis of the engineering floor so an enginee
     +------------------+ +------------------+ +------------------+ +------------------+
     Local Authority,     Topological Waves,   ADR-0007 / ADR-011,  Dispatch Matrix,
     Build/Test Recipes,  Critical Chain,      Wire Schemas,        .bare Worktrees,
-    EAT Priming Packet   Court Cards, Doom    Live Runbooks        Supervisor Merge
+    EAT Priming Packet   Court Cards, the runner    Live Runbooks        Supervisor Merge
 ```
 
 ```mermaid
@@ -54,7 +54,7 @@ flowchart TD
             D_DAG["Ehwaz Wave Graph: G=(V,E) (DP-1, DP-2)"]
             D_Crit["Critical Chain & Wave Gates (DP-4, DP-7)"]
             D_Score["4D Scorecard Targets (Faster/Bigger/Cheaper/Effective)"]
-            D_Doom["Doom Slice Checkpoints & Court Cards (DP-22)"]
+            D_Doom["the runner Slice Checkpoints & Court Cards (DP-22)"]
         end
 
         subgraph C3["3. The Architecture Record (ADRs & Runbooks)"]
@@ -74,7 +74,7 @@ flowchart TD
 
     subgraph Fleet["Human + Agent Execution Fleet"]
         Sup["Human Supervisor / Architect"]
-        Slice["Bounded Doom Worker Slices"]
+        Slice["Bounded the runner Worker Slices"]
     end
 
     C1 -->|"eat prime <repo>"| Slice
@@ -89,8 +89,8 @@ flowchart TD
 
 Per the **Locality Principle** (`locality-principle.md`, **DP-18**), every repository, platform, product, and project carries an authoritative `AGENTS.md` at its root. Global machine rules (`~/.config/agents/AGENTS.md`) hold cross-cutting estate laws - never push directly to `main`, never hardcode secrets, use Process Compose instead of deprecated PM2, use Hammerspoon for shortcuts, and check `~/.claude/context/repo-management.md` for Forgejo vs. GitHub remotes. Repository-root `AGENTS.md` holds everything specific to that codebase, travels with the code in pull requests, and feeds the `<800`-token `eat prime <repo>` packet (**DP-20**):
 
-- **Purpose & Architectural Role:** What the service or tool does, what upstream substrates it consumes (`Bifrost`, `OpenBao`, `Postgres`), and who calls it.
-- **Canonical Custody & Forge Remote:** The exact filesystem coordinate (`~/src/platforms/<platform>/<repo>/.bare`), whether the repository is Forgejo-primary (`hrafngud.ravenmask.net`) with GitHub as a passive mirror or GitHub-primary, and which RROM release rails it executes (Rail A `norns-gitops`, Rail B `nate/tools` Homebrew tap, Rail C `Idunn`, or dual-surface Rail A + B).
+- **Purpose & Architectural Role:** What the service or tool does, what upstream substrates it consumes (`mcp-gateway`, `OpenBao`, `Postgres`), and who calls it.
+- **Canonical Custody & Forge Remote:** The exact filesystem coordinate (`~/src/platforms/<platform>/<repo>/.bare`), whether the repository is Forgejo-primary (`build.ravenhelm.dev`) with GitHub as a passive mirror or GitHub-primary, and which RROM release rails it executes (Rail A `platform-gitops`, Rail B `homebrew-tap` Homebrew tap, Rail C `desktop-app`, or dual-surface Rail A + B).
 - **Exact Verification Commands:** Copy-pasteable commands to run the linter, unit suite, and live integration harness without piping through `tail` or masking exit codes (**DP-7**, **DP-10**).
 - **Active Local Constraints:** Known footguns in that specific codebase (for example, warning that macOS ships `openrsync` without `--chmod`, or noting required environment variables and `PYTHONPATH` roots).
 
@@ -101,7 +101,7 @@ When a pull request changes how a repo builds, tests, or deploys, updating `AGEN
 The second contract governs time, dependency order, and in-flight state across the floor:
 
 - **The Ehwaz Implementation Plan (`G = (V, E)`):** Every multi-slice effort has a written Ehwaz plan opening with the full dependency DAG (**DP-1**), the named Critical Chain (**DP-4**), the Hoist-vs-Defer scan table (**DP-13**, **DP-14**), and the partition into Wave $W_0, W_1, \dots, W_m$ (**DP-2**). Only the currently open wave carries bite-sized TDD detail (**DP-6**).
-- **The RLOM Issue & Docket Spine:** Every task in the open wave binds to a tracked Deliverable (`RAV-<id>`) in the 9-state workflow canon. When a worker slice hits an architectural question or a gate boundary, it raises a **Doomcourt Card** on the docket rather than guessing. And per our 2026-10-01 lesson (`act-on-card-answers-the-turn-they-arrive.md`, when 12 answered court cards sat unacted on for 16 hours), the supervisor acts on card answers the very turn they arrive.
+- **The RLOM Issue & Docket Spine:** Every task in the open wave binds to a tracked Deliverable (`RAV-<id>`) in the 9-state workflow canon. When a worker slice hits an architectural question or a gate boundary, it raises a **the fleet court Card** on the docket rather than guessing. And per our 2026-10-01 lesson (`act-on-card-answers-the-turn-they-arrive.md`, when 12 answered court cards sat unacted on for 16 hours), the supervisor acts on card answers the very turn they arrive.
 - **Session Momentum & Checkpoints (`doom` & `/quicksave`):** In-flight slice reality is tracked by `doom` (`doom momentum --quiet`, `doom checkpoint <slice> --message "<state + next action>"`) and `/quicksave` snapshots in `~/var/quicksaves/` (**DP-22**). Before any session resumes or prunes a branch, it reconciles the ledger against all worktrees (`git worktree list`) and live running services.
 
 #### 3. Contract III: The Architecture Record (ADRs & Runbooks)
@@ -111,7 +111,7 @@ The third contract prevents agents and engineers from silently replacing product
 - **Architecture Decision Records (`docs/adr/` & Outline):** Non-trivial architectural choices are governed by numbered ADRs. Two estate ADRs anchor every repository:
   - **ADR-0007 (*Builds Are the Unit; Releases Are Names*, ratified 2026-09-21):** Merges to `main` compile once into Harbor (`:b<N>@sha256:...`); releases never rebuild from source.
   - **ADR-011 (*Cutover Governance*, born of the Bifröst cutover crisis on 2026-07-18):** Never replace a deployed service's architecture, repo, datastore, or transport without a ratified ADR, a data-migration plan, explicit human cutover approval, and loud decommission of what it replaces. A cutover is not a routine deploy.
-- **Wire & Database Schemas (`Poka-Yoke`, DP-9):** Cross-service contracts live in versioned schemas (Protobuf, OpenAPI, Zod, SQL migrations with an explicit `schema_migrations` tracker). As learned from Heimdall, deploy workflows that pull new container images while skipping SQL migrations ship silently broken; migrations are part of the contract.
+- **Wire & Database Schemas (`Poka-Yoke`, DP-9):** Cross-service contracts live in versioned schemas (Protobuf, OpenAPI, Zod, SQL migrations with an explicit `schema_migrations` tracker). As learned from observability-stack, deploy workflows that pull new container images while skipping SQL migrations ship silently broken; migrations are part of the contract.
 - **Operational Runbooks (`docs/runbooks/` & `~/.claude/docs/runbooks.md`):** Step-by-step recipes verified against live infrastructure (**DP-16**). When we discovered that OPNsense Unbound DNSBL reloads break `A` record queries via CNAME spillover unless `configctl template reload OPNsense/Unbound/core` runs *before* `configctl unbound dnsbl` and `configctl unbound restart` (`unbound-dnsbl-reload.md`), that exact command sequence went straight into the runbook contract so no future operator ever repeats the outage.
 
 #### 4. Contract IV: Fleet Custody & Role Routing (`dispatch` Matrix)
@@ -172,14 +172,14 @@ Every clause in the Four Operational Contracts exists because an earlier, looser
 #### 3. The Unapproved Cutover & Stale Inode Bind Mount (`Contract III` Failure)
 
 - **The Corpse of v1:** Swapping service internals inside a normal PR without an ADR, or editing single-file bind mounts on Docker hosts without a runbook.
-- **What Happened:** The Bifröst cutover incident (2026-07-18) replaced a live production stack without an ADR or data migration plan, prompting ADR-011. On `odin`, editing a configuration file bound into a Docker container as a single-file mount swapped the host file's inode while leaving the container mounted to the dead inode, causing **287,838 of 287,879 Alertmanager webhooks to fail silently for four weeks**.
+- **What Happened:** The Bifröst cutover incident (2026-07-18) replaced a live production stack without an ADR or data migration plan, prompting ADR-011. On `ops-host`, editing a configuration file bound into a Docker container as a single-file mount swapped the host file's inode while leaving the container mounted to the dead inode, causing **287,838 of 287,879 Alertmanager webhooks to fail silently for four weeks**.
 - **The Bench Fix:** Enforce ADR-011 on every architectural replacement, and codify directory mounts and container recreate rules in repository runbooks (**DP-16**, **DP-21**).
 
 #### 4. Role Improvisation & Delegated Merges (`Contract IV` Failure)
 
 - **The Corpse of v1:** Allowing a supervisor to code inline when a worker binding is missing, or letting a subagent merge a pull request because the human approved an earlier plan.
 - **What Happened:** Unbounded inline coding by the supervisor burned top-tier model context and destroyed separation of powers between author and verifier. Meanwhile, treating plan approval as merge approval allowed unreviewed diffs to hit `main`.
-- **The Bench Fix:** Obey the `dispatch` responsibility matrix strictly (`ROUTE_UNDECIDED` / `ROUTE_UNAVAILABLE`), run advisory review through **Snotra**, and keep PR merge execution strictly in the hands of the human supervisor session that received explicit approval for that PR (**DP-23**).
+- **The Bench Fix:** Obey the `dispatch` responsibility matrix strictly (`ROUTE_UNDECIDED` / `ROUTE_UNAVAILABLE`), run advisory review through **the CI bot**, and keep PR merge execution strictly in the hands of the human supervisor session that received explicit approval for that PR (**DP-23**).
 
 ---
 
@@ -192,7 +192,7 @@ The Four Operational Contracts wire RDOM directly into RLOM upstream and RROM do
    +----------------------------+     +-----------------------------------+     +----------------------------+
    | Strategic Invariants       |     | 1. Repository Law (AGENTS.md)     |     | ADR-0007 Single OCI Build  |
    | Quarterly Contracts        | ==> | 2. Cadence & Docket Ledger        | ==> | (:b<N>@sha256:...)         |
-   | Ready Issues (RAV-<id>)    |     | 3. Architecture Record (ADRs)     |     | Rail A (Norns) / B (Tap)   |
+   | Ready Issues (RAV-<id>)    |     | 3. Architecture Record (ADRs)     |     | Rail A (prod-cluster) / B (Tap)   |
    +----------------------------+     | 4. Fleet Custody & Dispatch       |     | Action-Hash Elevation      |
                                       +-----------------------------------+     +----------------------------+
 ```
@@ -205,8 +205,8 @@ The Four Operational Contracts wire RDOM directly into RLOM upstream and RROM do
 > Where an agent layer transforms this practice:
 >
 > 1. **Instant Orientation (`eat prime`):** The EAT substrate compiles Contract I (`AGENTS.md`), subsystem topology, and Contract III (active ADRs) into a deterministic `<800`-token digest (**DP-20**), eliminating blind directory crawls.
-> 2. **Automated Advisory Review (`Snotra`):** On every Forgejo PR, **Snotra** audits the diff against root `AGENTS.md`, checks for unacknowledged duplication (**DP-15**), and flags missing tests or runbook drift before the human supervisor reviews.
-> 3. **Custody & Dispatch Guards (`Doomcourt` & `git-estate`):** `git-estate` verifies `.bare/` refspec and worktree custody across all 217 repositories (**DP-19**), while `Doomcourt` enforces the `dispatch` role matrix and surfaces court cards immediately.
+> 2. **Automated Advisory Review (`the CI bot`):** On every Forgejo PR, **the CI bot** audits the diff against root `AGENTS.md`, checks for unacknowledged duplication (**DP-15**), and flags missing tests or runbook drift before the human supervisor reviews.
+> 3. **Custody & Dispatch Guards (the fleet court & `git-estate`):** `git-estate` verifies `.bare/` refspec and worktree custody across all 217 repositories (**DP-19**), while the fleet court enforces the `dispatch` role matrix and surfaces court cards immediately.
 >
 > What the human architect keeps: Authoring and ratifying ADRs (Contract III), answering court escalation cards (Contract II), approving exceptions to the Hoist-vs-Defer rule, and executing every Pull Request squash-merge first-hand (Contract IV).
 

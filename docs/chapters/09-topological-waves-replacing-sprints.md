@@ -1,4 +1,4 @@
-<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed material. -->
+<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). See NOTICE and TRADEMARK.md. -->
 <!-- All rights reserved except as granted in LICENSE. Inquiries: nate@ravenhelm.co -->
 
 ## Chapter 9: Topological Waves - Replacing the Two-Week Sprint (The Ehwaz Doctrine, Part II)
@@ -7,7 +7,7 @@ On a hybrid human-agent factory floor, the two-week calendar sprint fails basic 
 
 Yet conventional software organizations still run their factories by the phase of the moon. Every second Monday, a team dumps twenty-eight heterogeneous issues into a two-week bucket called `"Sprint 42"`: a PostgreSQL schema migration, a Rust domain crate, an API gateway route, and a client dashboard view. Because the calendar sprint treats all twenty-eight tickets as peers within the same ten-day window, engineers start all of them on Monday morning. Since the database schema does not exist yet, the API engineer writes handlers against hand-rolled in-memory stubs, and the frontend engineer builds forms against a JSON payload copied from a Slack message. When the real schema migration finally lands on the second Thursday with different column names and stricter foreign-key constraints, the mocked downstream branches detonate on Friday afternoon. Five engineers push conflicting branches at 4:15 PM, CI turns solid red, tests are skipped to protect sprint velocity metrics, and unfinished tickets quietly roll over into `"Sprint 43"`.
 
-Our v1 attempt at multi-agent dispatch discarded the two-week calendar sprint, only to step into a faster trap: **supervisor guessing over a flat backlog**. Instead of a two-week bucket, we had a tracker project backlog and a supervisor session that picked whichever five unstarted issues looked independent and launched five `Doom` slices at once. Within an hour, Slice 3 was attempting to import a module that Slice 1 was still writing in another worktree, while Slice 4 and Slice 5 both edited the same central router table. Removing the calendar box without locking the causal generations simply compressed a two-week sprint collision into a twenty-minute worktree wreck.
+Our v1 attempt at multi-agent dispatch discarded the two-week calendar sprint, only to step into a faster trap: **supervisor guessing over a flat backlog**. Instead of a two-week bucket, we had a tracker project backlog and a supervisor session that picked whichever five unstarted issues looked independent and launched five `the runner` slices at once. Within an hour, Slice 3 was attempting to import a module that Slice 1 was still writing in another worktree, while Slice 4 and Slice 5 both edited the same central router table. Removing the calendar box without locking the causal generations simply compressed a two-week sprint collision into a twenty-minute worktree wreck.
 
 The **Ravenhelm Development Operations Methodology (RDOM)** replaces both the calendar sprint and ad-hoc backlog picking with **Topological Wave Execution** (**DP-2**), the second operational pillar of **The Ehwaz Doctrine (ᛖ)**. Work is never batched by calendar dates. It is partitioned by mathematical graph height into discrete topological generations: **Wave 0, Wave 1, ..., Wave $K$**.
 
@@ -74,7 +74,7 @@ Ehwaz Topological Wave Progression (Causal Generations & Six Sigma Gates):
                                     ▼
 ┌────────────────────────────────────────────────────────────────────────┐
 │ Wave 2 (Composite Wiring & Ingress Routing)                            │
-│ [Bifrost Gateway Routes]     [Webhook Dispatcher]     [Operator UI]    │
+│ [mcp-gateway Gateway Routes]     [Webhook Dispatcher]     [Operator UI]    │
 └────────────────────────────────────────────────────────────────────────┘
                                     │
                      Six Sigma Wave Exit Gate (DP-7)
@@ -102,7 +102,7 @@ Every Ehwaz wave $W_k$ satisfies two mathematical invariants by construction:
 
    $$\forall u, v \in W_k \ (u \neq v) \implies \mathcal{B}(u) \cap \mathcal{B}(v) = \emptyset$$
 
-   When both invariants hold, every task in Wave $W_k$ can be dispatched simultaneously across parallel `Doom` worker slices with zero mock guesswork and zero merge conflicts. That is the exact meaning of the rune **Ehwaz (ᛖ)**: a team of horses running abreast at full stride because each runs in its own lane on solid ground, neither waiting on nor colliding with the horse beside it.
+   When both invariants hold, every task in Wave $W_k$ can be dispatched simultaneously across parallel `the runner` worker slices with zero mock guesswork and zero merge conflicts. That is the exact meaning of the rune **Ehwaz (ᛖ)**: a team of horses running abreast at full stride because each runs in its own lane on solid ground, neither waiting on nor colliding with the horse beside it.
 
 ```mermaid
 flowchart LR
@@ -149,11 +149,11 @@ flowchart LR
 
 Waves do not advance when a calendar expires; they advance when an event-driven state machine clears the wave exit airlock (**DP-7**).
 
-#### How Doomcourt Reads the Open Wave Directly
+#### How the fleet court Reads the Open Wave Directly
 
-Per `ehwaz-doctrine.md`, **Doomcourt reads a plan's open wave directly to decide what is launchable right now, rather than a supervisor guessing.** The plan file is not passive documentation; its wave table is the dispatch manifest.
+Per `ehwaz-doctrine.md`, **the fleet court reads a plan's open wave directly to decide what is launchable right now, rather than a supervisor guessing.** The plan file is not passive documentation; its wave table is the dispatch manifest.
 
-When Wave $W_k$ is the active open wave, `Doomcourt` executes a deterministic six-phase wave lifecycle:
+When Wave $W_k$ is the active open wave, the fleet court executes a deterministic six-phase wave lifecycle:
 
 ```mermaid
 stateDiagram-v2
@@ -206,22 +206,22 @@ stateDiagram-v2
 
 ##### Phase 1: Selecting the Open Wave from the Plan Header
 
-`Doomcourt` inspects the plan's wave breakdown and identifies the lowest wave index $k$ containing tasks where $S(v) = 0$. Before launching any task in $W_k$, `Doomcourt` checks the git commit graph on `main` and the tracked issue states for every node in $W_0 \dots W_{k-1}$. If even one task in $W_{k-1}$ is still in review or failing CI, Wave $W_k$ remains sealed.
+the fleet court inspects the plan's wave breakdown and identifies the lowest wave index $k$ containing tasks where $S(v) = 0$. Before launching any task in $W_k$, the fleet court checks the git commit graph on `main` and the tracked issue states for every node in $W_0 \dots W_{k-1}$. If even one task in $W_{k-1}$ is still in review or failing CI, Wave $W_k$ remains sealed.
 
 ##### Phase 2: Capacity-Gated Worktree Provisioning & EAT Priming
 
-For each launchable task $v \in W_k$ (ordered with Critical Chain nodes first per **DP-4**), `Doomcourt` checks live workstation memory and CI runner queue depth. It then provisions a dedicated git worktree rooted in the repository's canonical `.bare/` store (**DP-19**, one worktree per PR) and primes the worker's context using the **Entity-Attribute-Tag (EAT)** substrate (**DP-20**):
+For each launchable task $v \in W_k$ (ordered with Critical Chain nodes first per **DP-4**), the fleet court checks live workstation memory and CI runner queue depth. It then provisions a dedicated git worktree rooted in the repository's canonical `.bare/` store (**DP-19**, one worktree per PR) and primes the worker's context using the **Entity-Attribute-Tag (EAT)** substrate (**DP-20**):
 
 ```bash
-# 1. Create an isolated worktree for Wave 1 task RAV-2203 from verified origin/main
-git -C /Users/nate/src/platforms/ravenmaskos/valkyrie/.bare fetch origin
-git -C /Users/nate/src/platforms/ravenmaskos/valkyrie/.bare worktree add \
+# 1. Create an isolated worktree for Wave 1 task the work item from verified origin/main
+git -C /Users/nate/src/platforms/platform/elevation/.bare fetch origin
+git -C /Users/nate/src/platforms/platform/elevation/.bare worktree add \
   -b feat/rav-2203-signing-engine \
-  /Users/nate/src/platforms/ravenmaskos/valkyrie/rav-2203-signing-engine \
+  /Users/nate/src/platforms/platform/elevation/rav-2203-signing-engine \
   origin/main
 
 # 2. Prime the worker with a deterministic <800-token topological manifest (DP-20)
-eat prime /Users/nate/src/platforms/ravenmaskos/valkyrie/rav-2203-signing-engine
+eat prime /Users/nate/src/platforms/platform/elevation/rav-2203-signing-engine
 ```
 
 Instead of burning 78% of its context window crawling directories with `list_dir` and `read_file`, the worker slice receives the exact AST symbols (`eat read symbol:...`) and wave contracts produced by Wave $W_{k-1}$.
@@ -230,13 +230,13 @@ Instead of burning 78% of its context window crawling directories with `list_dir
 
 Each worker slice executes the standard TDD step loop (**DP-8**: failing test, minimal implementation, passing test, atomic commit) inside its assigned blast radius $\mathcal{B}(v)$. When the slice opens its pull request against `main`, the wave supervisor does not blindly trust a "queued" or "running" badge.
 
-As learned on September 16 and October 10, 2026 (`forgejo-runs-on-docker-is-two-pools-prove-the-runner-from-action-task` and `forgejo-ci-log-missing-read-it-from-dbfs`), when `Forgejo` runners wedge for 47 minutes while reporting `active_oldest_seconds: 0`, waiting passively on a green checkmark stalls the entire wave. The supervisor proves which runner pool picked up the `action_task` (`Norns` light lane with DinD vs. `eikthyrnir` scheduler runner), checks real task progress, and pulls logs directly from Forgejo's `dbfs` table if the web UI drops the stream.
+As learned on September 16 and October 10, 2026 (`forgejo-runs-on-docker-is-two-pools-prove-the-runner-from-action-task` and `forgejo-ci-log-missing-read-it-from-dbfs`), when `Forgejo` runners wedge for 47 minutes while reporting `active_oldest_seconds: 0`, waiting passively on a green checkmark stalls the entire wave. The supervisor proves which runner pool picked up the `action_task` (`prod-cluster` light lane with DinD vs. `build-host` scheduler runner), checks real task progress, and pulls logs directly from Forgejo's `dbfs` table if the web UI drops the stream.
 
 ##### Phase 4: The Six Sigma Wave Boundary Gate & JIT Handoff
 
 Wave $W_k$ closes only when every constituent task has passed its test suite against live running dependencies (**DP-10**), satisfied the Triad of Proof (**DP-11**), received human merge approval (**DP-23**), and landed on `main`. Immediately upon merge:
 1. The merged worktrees for Wave $W_k$ are removed (`git worktree remove`) after verifying zero uncommitted drift (**DP-24**).
-2. Wave $W_{k+1}$ is elaborated Just-In-Time (**DP-6**) against the real, compiled interfaces now sitting on `main`, and `Doomcourt` opens Wave $W_{k+1}$.
+2. Wave $W_{k+1}$ is elaborated Just-In-Time (**DP-6**) against the real, compiled interfaces now sitting on `main`, and the fleet court opens Wave $W_{k+1}$.
 
 #### The Canonical Four-Wave Archetype
 
@@ -246,7 +246,7 @@ While a DAG may contain any number of waves $K$, most multi-service feature init
 |:---|:---|:---|:---|
 | **Wave 0: Foundations & Hoisted Substrates** | In-degree $0$ prerequisites and DRY-hoisted shared contracts (**DP-13**). | SQL DDL migrations, Protobuf/OpenAPI specs, hoisted authz/routing scaffolds, shared types crates. | Migrations apply and roll back cleanly on a live ephemeral database (**DP-10**); shared crates compile and pass contract tests on `main`. |
 | **Wave 1: Disjoint Core Engines** | Parallel domain services consuming Wave 0 contracts with $\mathcal{B}(u) \cap \mathcal{B}(v) = \emptyset$ (**DP-3**). | Domain state machines, storage repositories, cryptographic signers, background workers. | 100% unit and integration tests green against live Wave 0 tables/crates; zero file or schema collisions across sibling PRs. |
-| **Wave 2: Composite Wiring & Consumers** | End-to-end ingress routing, cross-service callers, and UI bindings. | `Bifrost` MCP/HTTP routes, `Traefik` ingress rules, CLI commands, frontend views. | Every Wave 1 engine has an active, verified caller on the live execution path (`reachability-is-not-correctness`); end-to-end integration tests green. |
+| **Wave 2: Composite Wiring & Consumers** | End-to-end ingress routing, cross-service callers, and UI bindings. | `mcp-gateway` MCP/HTTP routes, `Traefik` ingress rules, CLI commands, frontend views. | Every Wave 1 engine has an active, verified caller on the live execution path (`reachability-is-not-correctness`); end-to-end integration tests green. |
 | **Wave 3: Hardening, Docs & Showcase** | Adversarial verification, living documentation, and release readiness. | Chaos/boundary tests, updated `AGENTS.md` and runbooks, and the witnessed showcase artifact (**DP-11**). | Full Triad of Proof attached to tracked issues; zero dirty worktrees (**DP-24**); `main` ready for RROM `:b<N>` artifact promotion. |
 
 ---
@@ -265,7 +265,7 @@ Replacing calendar sprints with topological waves eliminates four chronic failur
 
 - **The Corpse of v1**: Opening downstream worker slices while the upstream producer PR in Wave 0 is *"in final review"* or *"passing local unit tests except for one migration tweak."*
 - **The Mechanism of Failure**: That final migration tweak changes a column type or function signature on `main` twenty minutes after five Wave 1 slices have already branched off the old commit. Every Wave 1 slice now sits on a stale base and fails at merge time.
-- **The RDOM Poka-Yoke**: Principle **DP-7** (*Verified Green Precedes Promotion*). `Doomcourt` branches Wave $W_k$ worktrees exclusively from `origin/main` *after* every Wave $W_{k-1}$ PR is squash-merged and green.
+- **The RDOM Poka-Yoke**: Principle **DP-7** (*Verified Green Precedes Promotion*). the fleet court branches Wave $W_k$ worktrees exclusively from `origin/main` *after* every Wave $W_{k-1}$ PR is squash-merged and green.
 
 #### 3. Substrate Smuggling (Editing Wave 0 Inside a Wave 2 Branch)
 
@@ -277,7 +277,7 @@ Replacing calendar sprints with topological waves eliminates four chronic failur
 
 - **The Corpse of v1**: On September 16, 2026, two `Forgejo` runners wedged for 47 minutes while reporting `active_oldest_seconds: 0`, freezing wave closure because the metric measured presence of an active job counter rather than actual task log advancement.
 - **The Mechanism of Failure**: A wave gate cannot close without green CI, so a dead runner silently halts the entire factory floor if the supervisor checks only summary gauges.
-- **The RDOM Poka-Yoke**: Wave boundary checks inspect actual `action_task` execution timestamps, runner pool assignment (`Norns` vs. `eikthyrnir`), and `dbfs` log byte growth, resetting wedged runner pods immediately rather than losing an hour to a broken counter.
+- **The RDOM Poka-Yoke**: Wave boundary checks inspect actual `action_task` execution timestamps, runner pool assignment (`prod-cluster` vs. `build-host`), and `dbfs` log byte growth, resetting wedged runner pods immediately rather than losing an hour to a broken counter.
 
 ---
 
@@ -290,16 +290,16 @@ Topological waves bind **RLOM** (Intent) and **RROM** (Custody) into a continuou
    - When an RLOM initiative is pulled into execution, its issues compile into Wave $W_0 \dots W_K$ in the implementation plan. tracked issue states update automatically as each wave's PRs merge and verify.
 2. **Downstream Integration (RDOM $\to$ RROM)**:
    - Every completed wave leaves `main` in a deterministic, deployable state.
-   - Under ADR-0007 (*"Builds are the unit; releases are names"*), each wave merge to `main` triggers `.forgejo/workflows/build.yml` to publish an immutable `:b<N>` OCI image in `Harbor`. When the final wave of an initiative passes the Doom Verification Gate (**DP-7**, **DP-11**), RROM promotes that exact verified `:b<N>` digest to production without rebuilding a single byte.
+   - Under ADR-0007 (*"Builds are the unit; releases are names"*), each wave merge to `main` triggers `.forgejo/workflows/build.yml` to publish an immutable `:b<N>` OCI image in `Harbor`. When the final wave of an initiative passes the runner Verification Gate (**DP-7**, **DP-11**), RROM promotes that exact verified `:b<N>` digest to production without rebuilding a single byte.
 
 ### Augmentation Surface - Wave-Driven Fleet Dispatch
 
-> **Augmentation Surface - Autonomous Wave Orchestration (`Doomcourt`)**
+> **Augmentation Surface - Autonomous Wave Orchestration (the fleet court)**
 >
 > **Where an agent layer transforms this practice:**
-> 1. **Direct Open-Wave Dispatch**: `Doomcourt` parses the Ehwaz plan header directly, identifies the currently open wave $W_k$, verifies that all nodes in $W_{k-1}$ are merged to `main`, and launches isolated worker slices for $W_k$ without a human scrum master moving cards across columns.
+> 1. **Direct Open-Wave Dispatch**: the fleet court parses the Ehwaz plan header directly, identifies the currently open wave $W_k$, verifies that all nodes in $W_{k-1}$ are merged to `main`, and launches isolated worker slices for $W_k$ without a human scrum master moving cards across columns.
 > 2. **Automated Worktree & EAT Lifecycle**: As each wave opens, orchestration tooling provisions `.bare/` worktrees (**DP-19**) and runs `eat prime` (**DP-20**). As each wave closes and merges, tooling prunes the completed worktrees (**DP-24**) so disk and memory stay flat across ten-wave initiatives.
-> 3. **Runner & Gate Watchdog**: The supervisor seat monitors CI task logs across `Norns` and `eikthyrnir`, detects wedged runners before they burn an hour of wave convergence buffer, and assembles the Triad of Proof receipts for gate review.
+> 3. **Runner & Gate Watchdog**: The supervisor seat monitors CI task logs across `prod-cluster` and `build-host`, detects wedged runners before they burn an hour of wave convergence buffer, and assembles the Triad of Proof receipts for gate review.
 >
 > **What the human architect keeps:**
 > - **Wave Topology & Hoisting Rulings**: The human architect approves the wave decomposition and decides which shared abstractions are hoisted into Wave 0 (**DP-13**, **DP-14**).

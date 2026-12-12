@@ -1,9 +1,9 @@
-<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed material. -->
+<!-- LICENSE: © 2026 Ravenhelm LLC. Licensed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0). See NOTICE and TRADEMARK.md. -->
 <!-- All rights reserved except as granted in LICENSE. Inquiries: nate@ravenhelm.co -->
 
 ## Chapter 8: The Dependency DAG and Critical Chain - The Ehwaz Doctrine (Part I)
 
-On September 16, 2026, a routine architectural question at the workbench asked who should hold the autonomous fleet-supervisor seat. Because the supervisor needed to sign operational rulings, the session branched downward into PKI root and intermediate certificate authority separation. From PKI, the thread branched outward into `Kanidm` versus `Keycloak` identity federation, then into `OpenBao` versus HashiCorp Vault licensing, then into the full `Valkyrie` multi-factor action-authorization (`mfaa-spec`) architecture, then into service naming tiers, and finally into a complete memory-substrate redesign. Every individual hop was technically sound. Not one line of the supervisor seat was shipped, and by the end of the afternoon the session was drafting downstream consumers for an action-signing authority whose root token schema had not been written yet.
+On September 16, 2026, a routine architectural question at the workbench asked who should hold the autonomous fleet-supervisor seat. Because the supervisor needed to sign operational rulings, the session branched downward into PKI root and intermediate certificate authority separation. From PKI, the thread branched outward into `Kanidm` versus `Keycloak` identity federation, then into `OpenBao` versus HashiCorp Vault licensing, then into the full `elevation-broker` multi-factor action-authorization (`mfaa-spec`) architecture, then into service naming tiers, and finally into a complete memory-substrate redesign. Every individual hop was technically sound. Not one line of the supervisor seat was shipped, and by the end of the afternoon the session was drafting downstream consumers for an action-signing authority whose root token schema had not been written yet.
 
 That afternoon produced two diagnostics that govern every plan in the Ravenhelm estate. Going down into the foundation until you forget why you picked up the wrench is the **Hal Problem** (*"Can you ship the root thing today, ugly, with what you already have?"*). Branching outward into an exciting implication and writing code against a prerequisite that does not yet exist on disk is the **Upstream Jump** (*"Is the thing this depends on actually built yet, or are we standing on an idea of it?"*).
 
@@ -24,7 +24,7 @@ In the Elder Futhark, **Ehwaz (ᛖ)** is the rune for the horse - specifically t
 
 ### The Theoretical & Mechanical Foundation
 
-Before the Ehwaz Doctrine was ratified on September 16, 2026, our v1 implementation plans listed tasks sequentially from `Task 1` to `Task 15`, attaching a local `Consumes` and `Produces` metadata block inside each task description. That v1 format failed under fleet concurrency. Because the dependency edges were buried inside fifteen separate prose blocks, neither the human operator nor the `Doomcourt` dispatcher could see the topology at a glance. Supervisors had to read the entire document and mentally reconstruct which tasks had zero unmet prerequisites, which tasks touched the same files, and which path controlled the critical delivery date.
+Before the Ehwaz Doctrine was ratified on September 16, 2026, our v1 implementation plans listed tasks sequentially from `Task 1` to `Task 15`, attaching a local `Consumes` and `Produces` metadata block inside each task description. That v1 format failed under fleet concurrency. Because the dependency edges were buried inside fifteen separate prose blocks, neither the human operator nor the fleet court dispatcher could see the topology at a glance. Supervisors had to read the entire document and mentally reconstruct which tasks had zero unmet prerequisites, which tasks touched the same files, and which path controlled the critical delivery date.
 
 The Ehwaz Doctrine fixes this by making the explicit dependency graph the mandatory table of contents at the top of every implementation plan.
 
@@ -54,7 +54,7 @@ Classical CPM works when resources are effectively infinite relative to the grap
 
 Suppose Wave 1 of a plan contains twelve technologically independent tasks with disjoint file footprints. You dispatch twelve `Sonnet` worker slices into twelve isolated git worktrees (**DP-19**). Each slice writes its implementation and unit tests in eighteen minutes and opens a pull request. At minute nineteen, all twelve pull requests hit the shared estate bottlenecks simultaneously:
 
-- **CI Runner Capacity ($r_{\text{ci}}$)**: As proven on September 17, 2026 (`ci-concurrency-is-measured-not-chosen`), the `Norns` light lane `forgejo-runners-light` ResourceQuota was capped at `count/jobs.batch: 6` and `pods: 7` with a `32Mi` `emptyDir` ceiling. Twelve simultaneous PR pushes saturate the runner pool and queue behind pod evictions.
+- **CI Runner Capacity ($r_{\text{ci}}$)**: As proven on September 17, 2026 (`ci-concurrency-is-measured-not-chosen`), the `prod-cluster` light lane `forgejo-runners-light` ResourceQuota was capped at `count/jobs.batch: 6` and `pods: 7` with a `32Mi` `emptyDir` ceiling. Twelve simultaneous PR pushes saturate the runner pool and queue behind pod evictions.
 - **Database Migration Locks ($r_{\text{mig}}$)**: Concurrent integration jobs attempting schema alterations against shared staging resources serialize on DDL locks.
 - **Sovereign Review & Merge Authority ($r_{\text{rev}}$)**: Under RDOM law, agents open pull requests and attach verification receipts, but only the human operator approves merges (**DP-23**). Dumping twelve unsequenced PRs onto the court docket at once creates a cognitive review queue where critical-path blockers sit behind trivial off-chain cleanup PRs.
 
@@ -85,7 +85,7 @@ When engineers estimate task durations in traditional sprint planning, they pad 
 The Ehwaz Doctrine strips local padding out of individual nodes and pools it into three explicit topological buffers:
 
 1. **Feeding Buffers ($\text{FB}$)**: Inserted wherever a non-critical feeder branch merges into a node on the Critical Chain. If an off-chain worker slice hits a compiler fault or a test retry loop, the Feeding Buffer absorbs the delay so the Critical Chain node never waits for its input.
-2. **Wave Convergence Buffers ($\text{WCB}$)**: Inserted at the airlock between Wave $W_k$ and Wave $W_{k+1}$ to absorb `Forgejo` CI execution, `Snotra` advisory review, and live environment verification (**DP-7**, **DP-10**).
+2. **Wave Convergence Buffers ($\text{WCB}$)**: Inserted at the airlock between Wave $W_k$ and Wave $W_{k+1}$ to absorb `Forgejo` CI execution, `the CI bot` advisory review, and live environment verification (**DP-7**, **DP-10**).
 3. **The Project Buffer ($\text{PB}$)**: Placed at the terminal end of the Critical Chain ahead of the production release cutover, sized using the square-root-of-sum-of-squares ($\text{RSS}$) of the variances along the Critical Chain:
 
 $$\Delta_{\text{PB}} = \sqrt{\sum_{v \in \text{CC}(G, R)} \left( D_{90}(v) - D_{50}(v) \right)^2}$$
@@ -93,8 +93,8 @@ $$\Delta_{\text{PB}} = \sqrt{\sum_{v \in \text{CC}(G, R)} \left( D_{90}(v) - D_{
 ```mermaid
 flowchart TD
     subgraph W0["Wave 0: Foundational Contracts (Maximally Parallel)"]
-        V1["Task 0.1 (RAV-2201): OpenBao AppRole Policy\n[Critical Chain |Produces: approle.hcl]"]
-        V2["Task 0.2 (RAV-2202): Action-Hash Protobuf Schema\n[Feeder Path | Produces: mfaa.proto]"]
+        V1["Task 0.1: OpenBao AppRole Policy\n[Critical Chain |Produces: approle.hcl]"]
+        V2["Task 0.2: Action-Hash Protobuf Schema\n[Feeder Path | Produces: mfaa.proto]"]
     end
 
     subgraph WCB0["Wave 0 Exit Gate (Six Sigma DMAIC Gate - DP-7)"]
@@ -104,11 +104,11 @@ flowchart TD
     subgraph W1["Wave 1: Core Engine & Verifier"]
         direction TB
         subgraph CRIT_PATH["Critical Chain (Protected Priority on Reviewer & Runners)"]
-            V3["Task 1.1 (RAV-2203): Valkyrie Signing Engine\n[Consumes: approle.hcl, mfaa.proto | Alloc: r_rev]"]
-            V4["Task 1.2 (RAV-2204): Bifrost Elevation Interceptor\n[Consumes: Valkyrie Engine | Alloc: r_rev]"]
+            V3["Task 1.1: elevation-broker Signing Engine\n[Consumes: approle.hcl, mfaa.proto | Alloc: r_rev]"]
+            V4["Task 1.2: mcp-gateway Elevation Interceptor\n[Consumes: elevation-broker Engine | Alloc: r_rev]"]
         end
         subgraph FEED_PATH["Off-Chain Feeder Branch (Genuine Slack)"]
-            V5["Task 1.3 (RAV-2205): Audit Webhook Emitter\n[Consumes: mfaa.proto | Alloc: Worker Slice]"]
+            V5["Task 1.3: Audit Webhook Emitter\n[Consumes: mfaa.proto | Alloc: Worker Slice]"]
             FB1["Feeding Buffer (FB-1)\nAbsorbs Off-Chain Variance"]
         end
     end
@@ -154,17 +154,17 @@ Per the September 16, 2026 ratification (`ehwaz-doctrine.md`), no implementation
 ```text
 Example Ehwaz Plan Header (Table of Contents):
 ================================================================================
-Initiative: Valkyrie Action-Hash Elevation (mfaa-spec)
+Initiative: elevation-broker Action-Hash Elevation (mfaa-spec)
 Critical Chain: T0.1 -> T1.1 -> T1.2 -> T2.1 (Floor: 4 waves, 14.5h aggressive)
 ================================================================================
 Wave  Task ID   Issue     Consumes              Produces                  Chain
 ----  -------   --------  --------------------  ------------------------  -----
-W0    T0.1      RAV-2201  (none)                openbao/approle.hcl       CRIT
-W0    T0.2      RAV-2202  (none)                proto/valkyrie/mfaa.proto FEED
-W1    T1.1      RAV-2203  T0.1, T0.2            crates/valkyrie-signer    CRIT
-W1    T1.3      RAV-2205  T0.2                  crates/valkyrie-audit     FEED
-W2    T1.2      RAV-2204  T1.1                  bifrost/middleware/mfaa   CRIT
-W3    T2.1      RAV-2206  T1.2, T1.3            norns-gitops/apps/valkyrie CRIT
+W0    T0.1      the work item  (none)                openbao/approle.hcl       CRIT
+W0    T0.2      the work item  (none)                proto/elevation/mfaa.proto FEED
+W1    T1.1      the work item  T0.1, T0.2            crates/elevation-signer    CRIT
+W1    T1.3      the work item  T0.2                  crates/elevation-audit     FEED
+W2    T1.2      the work item  T1.1                  mcp-gateway/middleware/mfaa   CRIT
+W3    T2.1      the work item  T1.2, T1.3            platform-gitops/apps/elevation CRIT
 ================================================================================
 ```
 
@@ -208,10 +208,10 @@ Output: Waves W_0..W_K, Critical Chain CC(G, R), Buffer Schedule (FB, WCB, PB)
 
 #### Protocol 3: Critical Chain Priority Discipline (Protecting the Constraint)
 
-Goldratt's second rule of Critical Chain is absolute: **subordinate everything else to the constraining chain**. In day-to-day fleet execution across `Doomcourt`, this translates into three hard scheduling laws:
+Goldratt's second rule of Critical Chain is absolute: **subordinate everything else to the constraining chain**. In day-to-day fleet execution across the fleet court, this translates into three hard scheduling laws:
 
-1. **Review Queue Preemption**: During the Daily Fleet Sweep, pull requests belonging to tasks on `CC(G, R)` jump to the top of the `Snotra` and human review queue. An operator never reviews three off-chain documentation or telemetry PRs while a Critical Chain PR sits waiting for merge approval.
-2. **Runner & Quota Throttling**: When `Forgejo` runner queues build up or Anthropic/model token cache windows tighten (`anthropic-quota-drain-is-fable-and-fleet-cache-reads`), `Doomcourt` pauses dispatch of off-chain feeder tasks that still have positive slack ($LF(v) - EF(v) > 0$) and reserves runner slots exclusively for Critical Chain slices.
+1. **Review Queue Preemption**: During the Daily Fleet Sweep, pull requests belonging to tasks on `CC(G, R)` jump to the top of the `the CI bot` and human review queue. An operator never reviews three off-chain documentation or telemetry PRs while a Critical Chain PR sits waiting for merge approval.
+2. **Runner & Quota Throttling**: When `Forgejo` runner queues build up or Anthropic/model token cache windows tighten (`anthropic-quota-drain-is-fable-and-fleet-cache-reads`), the fleet court pauses dispatch of off-chain feeder tasks that still have positive slack ($LF(v) - EF(v) > 0$) and reserves runner slots exclusively for Critical Chain slices.
 3. **Zero Multitasking Within a Slice**: A worker slice (or human engineer) assigned to a Critical Chain task works that single task to merged green before touching any other issue. Splitting an actor across two concurrent chains doubles cycle time on both chains without increasing throughput.
 
 #### Protocol 4: Buffer Fever Chart Telemetry
@@ -252,7 +252,7 @@ When engineering teams or AI orchestrators ignore the Dependency DAG and Critica
 
 #### 2. The Hal Problem (Unbounded Downward Decompression)
 
-- **The Corpse of v1**: On July 2, 2026 (`watch-nates-blindspots.md`), a request for a Slack/phone escalation notifier that was **already built and dry-run verified** against FreeIPA (`person.phone`) spiraled into a fifteen-turn identity re-platforming across `RIG`, `MIS`, `Mimir`, four ADRs, five cross-linked docs, and two PRs without shipping the notifier.
+- **The Corpse of v1**: On July 2, 2026 (`watch-nates-blindspots.md`), a request for a Slack/phone escalation notifier that was **already built and dry-run verified** against FreeIPA (`person.phone`) spiraled into a fifteen-turn identity re-platforming across `RIG`, `MIS`, `metrics-store`, four ADRs, five cross-linked docs, and two PRs without shipping the notifier.
 - **The Mechanism of Failure**: Because every technical dependency in a complex stack is genuinely connected, tracing downward without a bounded DAG anchor turns a one-hour operational wire-up into a three-week infrastructure rewrite.
 - **The RDOM Poka-Yoke**: Before adding a downward prerequisite edge to $G=(V,E)$, apply the Hal Diagnostic: *"Can we ship the root deliverable today, ugly, against the existing verified substrate?"* If yes, the downward re-platforming is rejected from the active DAG and logged as a separate future initiative in RLOM.
 
@@ -279,15 +279,15 @@ The Dependency DAG and Critical Chain connect strategic planning in **RLOM** to 
    - Issue `blocked_by` and `blocks` relations in the tracker are synchronized directly from the ratified plan DAG so the work graph and the execution plan never diverge.
 2. **Downstream Integration (RDOM $\to$ RROM)**:
    - The terminal Wave Convergence Buffer and Project Buffer feed directly into RROM's release gate.
-   - Once the final Critical Chain node merges to `main` and passes live verification (**DP-7**, **DP-10**), `.forgejo/workflows/build.yml` compiles the immutable `:b<N>` OCI image in `Harbor`, and RROM promotes that exact digest across `norns-gitops` and Homebrew without rebuilding.
+   - Once the final Critical Chain node merges to `main` and passes live verification (**DP-7**, **DP-10**), `.forgejo/workflows/build.yml` compiles the immutable `:b<N>` OCI image in `Harbor`, and RROM promotes that exact digest across `platform-gitops` and Homebrew without rebuilding.
 
 ### Augmentation Surface - Automated Graph Compilation & Critical Chain Protection
 
 > **Augmentation Surface - DAG Synthesis & Constraint Protection**
 >
 > **Where an agent layer transforms this practice:**
-> 1. **Automated Dependency & Blast Radius Extraction**: During plan authoring, an architecture agent inspects repository ASTs via the `EAT` substrate (`eat prime`, `eat connections`), SQL migration sequences, and crate manifests to verify that every true causal dependency edge $(u, v) \in E$ is declared in the plan header and that concurrent wave nodes satisfy $\mathcal{B}(u) \cap \mathcal{B}(v) = \emptyset$ (**DP-3**).
-> 2. **Doomcourt Wave-Aware Dispatch**: Rather than a supervisor guessing which tasks can run right now, `Doomcourt` reads the plan's open wave directly from the DAG header, checks live host RAM and `Forgejo` runner queue depth, and dispatches Critical Chain tasks first.
+> 1. **Automated Dependency & Blast Radius Extraction**: During plan authoring, an architecture agent inspects repository ASTs via the EAT substrate (`eat prime`, `eat connections`), SQL migration sequences, and crate manifests to verify that every true causal dependency edge $(u, v) \in E$ is declared in the plan header and that concurrent wave nodes satisfy $\mathcal{B}(u) \cap \mathcal{B}(v) = \emptyset$ (**DP-3**).
+> 2. **the fleet court Wave-Aware Dispatch**: Rather than a supervisor guessing which tasks can run right now, the fleet court reads the plan's open wave directly from the DAG header, checks live host RAM and `Forgejo` runner queue depth, and dispatches Critical Chain tasks first.
 > 3. **Real-Time Drift & Blindspot Interception**: While collaborating with the human architect, the supervisor seat holds the stated goal list and actively watches for the **Hal Problem** (downward scope spiral) and the **Upstream Jump** (outward branching onto unbuilt dependencies), naming the blindspot in one sentence and pointing back to the active Critical Chain node.
 >
 > **What the human architect keeps:**
